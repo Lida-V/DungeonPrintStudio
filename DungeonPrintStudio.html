@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLjg4Djg7Pjgrjjg6fjg7Pjg5fjg6rjg7Pjg4jjgrnjgr/jgrjjgqogLyBEdW5nZW9uIFByaW50IFN0dWRpbyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFiNTU5MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MWQzNiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZlOWIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY5ZDRkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGcgdHJhbnNmb3JtPSIiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSJ1cmwoI2JnKSIgc3Ryb2tlPSIjN2NjOGZmIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0xOCA2Vjk0TTYgMThIOTRNMjkgNlY5NE02IDI5SDk0TTQwIDZWOTRNNiA0MEg5NE01MSA2Vjk0TTYgNTFIOTRNNjIgNlY5NE02IDYySDk0TTczIDZWOTRNNiA3M0g5NE04NCA2Vjk0TTYgODRIOTQiIHN0cm9rZT0iIzdjYzhmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xNiIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTE4IDE4SDUyVjMwSDY2VjE4SDgyVjQ2SDcyVjU4SDUyVjQ2SDQ2VjU2SDE4WiIgZmlsbD0iIzJhNzBiNCIgc3Ryb2tlPSIjZWFmM2ZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNTIgMzNWNDNNMzAgNTZINDAiIHN0cm9rZT0iI2ZmYzk2YyIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNNzAgMjRINzhNNzAgMjlINzhNNzAgMzRINzgiIHN0cm9rZT0iI2ZmYzk2YyIgc3Ryb2tlLXdpZHRoPSIyLjQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMzIgMjlMMzggMzVMMzIgNDFMMjYgMzVaIiBmaWxsPSIjZmZjOTZjIi8+PHJlY3QgeD0iMjIiIHk9IjY2IiB3aWR0aD0iNTYiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNmZmQ5OGYiLz48cmVjdCB4PSIxOCIgeT0iNzUiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iI2ZmYjQ1NCIvPjxyZWN0IHg9IjE0IiB5PSI4NCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjZTk4YTNjIi8+PC9nPjwvc3ZnPgo=">
+<title>ダンジョンプリントスタジオ — Dungeon Print Studio</title>
+<style>
+:root{--bg:#0b2747;--panel:#0f3157;--panel2:#123a66;--line:#2a5585;--text:#eaf3ff;--sub:#9cc0e6;--amber:#ffc96c;--bad:#ff8098}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#081d36;color:var(--text);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:14px}
+body{display:grid;grid-template-rows:auto auto 1fr auto;grid-template-columns:92px 1fr 300px;height:100vh;overflow:hidden}
+header{grid-column:1/4;display:flex;gap:14px;align-items:center;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{margin:0 6px 0 0;line-height:0}
+header h1 svg{height:44px;width:auto}
+#langBtn{white-space:nowrap}
+.refNote{width:100%;text-align:right;font-size:11px;color:var(--sub);margin-top:-6px}
+.group{display:flex;gap:6px;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.group b{color:var(--sub);font-weight:normal;font-size:12px;margin-right:2px}
+button,select,input[type=text]{font:inherit;color:var(--text);background:#17477a;border:1px solid #3b6fa6;border-radius:7px;padding:5px 10px}
+button{cursor:pointer}
+button:hover{background:#1e5893}
+button.primary{background:#e9a73c;border-color:#ffd38a;color:#1b1203;font-weight:bold}
+button.primary:hover{background:#ffbf5a}
+button:disabled{opacity:.35;cursor:default}
+input[type=text]{background:#0b2747}
+#dname{width:220px;font-weight:bold}
+#tools{grid-row:2/4;display:flex;flex-direction:column;gap:4px;padding:8px 6px;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto}
+#tools button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:9px;background:#123c69}
+#tools button .ic{font-size:20px;line-height:22px;font-weight:bold}
+#tools button .nm{font-size:12px}
+#tools button .ky{font-size:10px;color:var(--sub)}
+#tools button.on{background:#e9a73c;color:#1b1203;border-color:#ffd38a}
+#tools button.on .ky{color:#4b3410}
+#tools hr{border:0;border-top:1px solid var(--line);width:100%;margin:4px 0}
+#floors{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#0c2a4c;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#floors .tab{min-width:52px;font-weight:bold}
+#floors .tab.side{border-style:dashed}
+#floors .tab.on{background:#e9a73c;color:#1b1203;border-color:#ffd38a}
+#floors .sp{flex:1}
+#stage{position:relative;overflow:hidden;background:var(--bg)}
+#plan{position:absolute;left:0;top:0;touch-action:none}
+aside{grid-row:2/4;grid-column:3;background:var(--panel);border-left:1px solid var(--line);padding:10px 12px;overflow-y:auto}
+aside h3{font-size:14px;margin:14px 0 6px;color:var(--amber)}
+aside h3:first-child{margin-top:2px}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0}
+.row .num{width:26px;height:26px;border-radius:50%;border:2px solid var(--text);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px;flex:none;cursor:pointer}
+.row input{flex:1;min-width:0;padding:3px 6px}
+.row .sz{font-size:12px;color:var(--sub);white-space:nowrap}
+.row.sel .num{border-color:var(--amber);color:var(--amber)}
+.muted{color:var(--sub);font-size:12px;line-height:1.6}
+#counts{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:13px}
+#check{padding:8px 10px;border-radius:8px;background:#0b2747;border:1px solid var(--line);line-height:1.5}
+#check.ok{border-color:#5fe0a0;color:#b8f5d6}
+#check.ng{border-color:var(--bad);color:#ffd0d9}
+footer{grid-column:1/4;display:flex;gap:16px;align-items:center;padding:6px 12px;background:var(--panel);border-top:1px solid var(--line);font-size:13px}
+footer #help{flex:1;color:var(--sub)}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#e9a73c;color:#1b1203;padding:8px 18px;border-radius:20px;font-weight:bold;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+#toast.show{opacity:1}
+label{cursor:pointer}
+/* 手順ごとの色：① 設計図＝青、② コンセプトアート＝桃、③ 3Dアセット＝橙、④ 組み立て＝緑 */
+.s1{--sc:#5cc0ff}.s2{--sc:#ff9ad0}.s3{--sc:#ffb454}.s4{--sc:#6be3a6}
+.chip{display:inline-block;background:var(--sc);color:#0b2030;font-weight:bold;border-radius:14px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.group.s1{border:2px solid var(--sc);flex-wrap:wrap}
+#kind button.on{background:#e9a73c;color:#1b1203;border-color:#ffd38a;font-weight:bold}
+.group .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+#genBtn{background:var(--sc);border-color:#d6efff;color:#0b2030}
+#genBtn:hover{filter:brightness(1.1);background:var(--sc)}
+.steps li{border-left:6px solid var(--sc)}
+.steps li>b:first-child{color:var(--sc);font-size:15px}
+.steps li>b:first-child::before{background:var(--sc) !important}
+.steps button.go{background:var(--sc);border-color:transparent;color:#0b2030;font-weight:bold;font-size:15px;padding:8px}
+.steps button.go:hover{filter:brightness(1.1)}
+.steps textarea:focus{outline:2px solid var(--sc)}
+aside h3.big{font-size:16px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.ctaTop{margin-left:auto;text-decoration:none;font-weight:bold;color:#1b1203;background:linear-gradient(90deg,#ffd76a,#ff9d4d);border-radius:20px;padding:6px 14px;white-space:nowrap;box-shadow:0 0 0 2px rgba(255,215,106,.25)}
+.ctaTop:hover{filter:brightness(1.08)}
+.ctaTop,.apiTop{text-align:center;line-height:1.25;padding:5px 16px}
+.ctaTop small,.apiTop small{display:block;font-weight:normal;font-size:11px}
+.ctaTop small b{background:#1b1203;color:#ffd76a;border-radius:8px;padding:0 6px}
+.apiTop{text-decoration:none;font-weight:bold;color:#ffd76a;border:2px solid #ffb454;border-radius:20px;white-space:nowrap;background:#3a2a10}
+.apiTop small b,.apiBtn small b{color:#fff;background:#e0562f;border-radius:8px;padding:0 6px}
+.apiTop:hover,.apiBtn:hover{background:#4d3712}
+.apiBtn{display:block;text-align:center;text-decoration:none;font-weight:bold;color:#ffd76a !important;border:2px solid #ffb454;border-radius:10px;padding:8px;margin-top:8px;background:#3a2a10}
+.apiBtn small{display:block;font-weight:normal;font-size:12px;margin-top:2px;color:#ffe9bd}
+.prep{border:2px solid #ffc96c;border-radius:12px;padding:10px;margin:8px 0;background:linear-gradient(180deg,#1a4675,#123a66)}
+.prepT{font-weight:bold;color:var(--amber);margin-bottom:2px}
+.prep .cta{display:block;text-align:center;text-decoration:none;font-weight:bold;font-size:16px;color:#1b1203;background:linear-gradient(90deg,#ffd76a,#ff9d4d);border-radius:10px;padding:10px 8px;margin-top:8px}
+.prep .cta small{display:block;font-weight:normal;font-size:11.5px;line-height:1.5;margin-top:3px}
+.prep .cta:hover{filter:brightness(1.08)}
+.prep .cta2{display:block;text-align:center;font-size:12px;margin-top:8px;line-height:1.5}
+.prep .two{display:flex;gap:6px;margin-top:6px}
+.prep .two>*{flex:1;font-size:12px;text-align:center;padding:6px 4px;border-radius:7px}
+.prep .btnA{background:#17477a;border:1px solid #3b6fa6;color:var(--text);text-decoration:none}
+.prep .btnA:hover{background:#1e5893}
+.prep{border-color:#9db8ff}
+.prepT{color:#c9d8ff;font-size:15px}
+.prep .cta{background:linear-gradient(90deg,#7aa2ff,#a98bff);color:#0b1630}
+.prep .cta3{display:block;width:100%;margin-top:8px;font-weight:bold;font-size:15px;padding:9px 8px;border-radius:10px;background:#17477a;border:2px solid #9db8ff}
+.prep .cta3 small{display:block;font-weight:normal;font-size:11.5px;margin-top:3px;color:var(--sub)}
+/* いまの手順を光らせる */
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px var(--sc),0 0 8px 0 var(--sc)}50%{box-shadow:0 0 0 2px var(--sc),0 0 22px 4px var(--sc)}}
+.now{animation:glow 1.8s ease-in-out infinite}
+.steps li.now{background:#174474}
+.steps li:not(.now){opacity:.82}
+/* 画像を落として登録 */
+.steps li.drop{outline:3px dashed var(--sc);outline-offset:2px;background:#1b4d80}
+.dropHint{border:1px dashed var(--line);border-radius:8px;padding:8px;margin:6px 0;text-align:center;color:var(--sub);font-size:12px}
+#floors{grid-column:2;grid-row:2}
+#stage{grid-column:2;grid-row:3}
+body.simple{grid-template-columns:0 1fr 330px}
+body.simple #tools, body.simple .adv{display:none !important}
+textarea{font:inherit;color:var(--text);background:#0b2747;border:1px solid #3b6fa6;border-radius:7px;padding:6px 8px;width:100%;min-height:62px;resize:vertical;margin-top:6px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{counter-increment:st;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:8px 10px;margin:6px 0}
+.steps li>b:first-child::before{content:counter(st);display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--amber);color:#1b1203;align-items:center;justify-content:center;font-size:12px;margin-right:6px}
+.steps button{width:100%;margin-top:6px}
+.req{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0;font-size:12px;line-height:1.5;background:#0b2747;word-break:break-all}
+.req.done{border-color:#5fe0a0}
+.req.error{border-color:var(--bad)}
+.req img{max-width:100%;border-radius:6px;margin-top:4px;display:block}
+.req a{display:block}
+.req video{max-width:100%;border-radius:6px;margin-top:4px;display:block}
+.cost{font-size:12px;line-height:1.6;color:#ffe2a8;background:#2b2412;border:1px solid #6b5520;border-radius:7px;padding:4px 8px;margin-top:6px}
+.models{margin-top:6px;display:grid;gap:4px}
+.models label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}
+.models select{width:auto;max-width:58%;margin:0;font-size:12px;padding:2px 4px}
+.wake{margin-top:6px;padding:6px 8px;border:2px solid #ff8a5c;border-radius:8px;background:#3a1c12;color:#ffd9c7;font-size:12.5px;line-height:1.6}
+.wake b{color:#fff;font-size:14px}
+.ih{margin:6px 0;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#0b2747;font-size:12.5px;line-height:1.6}
+.ih.ok{border-color:#3fbf7f;background:#0f3326;color:#c9f5dd}
+.ih.warn{border:2px solid #ffb454;background:#33260f;color:#ffe2b0}
+.ih.bad{border:2px solid #ff8a5c;background:#3a1c12;color:#ffd9c7}
+.ihGuide{margin-top:6px;font-size:12.5px;line-height:1.6}
+.ihGuide summary{cursor:pointer;color:#ffd76a}
+.ihGuide ol{margin:6px 0 4px;padding-left:20px}
+.ihGuide li{margin-bottom:8px}
+.ihGuide img{display:block;width:100%;margin-top:4px;border-radius:6px;border:1px solid var(--line)}
+.limit label{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.limit input{width:84px;margin:0;padding:2px 6px;font-size:13px;text-align:right}
+.opts{margin:8px 0 4px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#0b2747;display:grid;gap:3px}
+.optsT{font-size:12px;color:var(--sub);margin-bottom:2px}
+.opts label{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.opts input{width:auto;margin:0}
+.cost.big{font-size:13px;margin:6px 0}
+.cost b{color:#ffd76a}
+.req button{width:auto !important;margin-top:4px;padding:2px 8px;font-size:12px}
+.lib{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:4px 6px;margin:4px 0;background:#0b2747;font-size:12px}
+.lib img,.lib .ph{width:44px;height:44px;object-fit:cover;border-radius:5px;flex:none;background:#123a66;display:flex;align-items:center;justify-content:center;font-size:20px}
+.lib .tx{flex:1;min-width:0;line-height:1.4;word-break:break-all}
+.lib .tx .muted{font-size:11px}
+.lib select{padding:1px 4px;font-size:11px}
+.lib button{width:auto !important;margin:0 !important;padding:2px 7px}
+.lib.off{opacity:.45}
+aside a{color:#8fd0ff}
+details{margin:8px 0;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#0b2747;font-size:13px;line-height:1.6}
+details button{width:100%;margin-top:6px}
+summary{cursor:pointer;color:var(--amber)}
+#conn{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#0b2747;font-size:12px;line-height:1.6;color:var(--sub)}
+#conn.on{border-color:#5fe0a0;color:#b8f5d6}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="brand"><!-- logo --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 343 48" width="343" height="48" role="img" aria-label="ダンジョンプリントスタジオ / Dungeon Print Studio"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b5590"/><stop offset="1" stop-color="#081d36"/></linearGradient><linearGradient id="lggold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#ff9d4d"/></linearGradient></defs><g transform="scale(.48)"><rect x="2" y="2" width="96" height="96" rx="22" fill="url(#lgbg)" stroke="#7cc8ff" stroke-width="2.5"/><path d="M18 6V94M6 18H94M29 6V94M6 29H94M40 6V94M6 40H94M51 6V94M6 51H94M62 6V94M6 62H94M73 6V94M6 73H94M84 6V94M6 84H94" stroke="#7cc8ff" stroke-opacity=".16" stroke-width="1" fill="none"/><path d="M18 18H52V30H66V18H82V46H72V58H52V46H46V56H18Z" fill="#2a70b4" stroke="#eaf3ff" stroke-width="4" stroke-linejoin="round"/><path d="M52 33V43M30 56H40" stroke="#ffc96c" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M70 24H78M70 29H78M70 34H78" stroke="#ffc96c" stroke-width="2.4" fill="none"/><path d="M32 29L38 35L32 41L26 35Z" fill="#ffc96c"/><rect x="22" y="66" width="56" height="6" rx="3" fill="#ffd98f"/><rect x="18" y="75" width="64" height="6" rx="3" fill="#ffb454"/><rect x="14" y="84" width="72" height="6" rx="3" fill="#e98a3c"/></g><path d="M73 7.8C72.6 7 71.9 5.6 71.3 4.7L69.2 5.6C69.7 6.2 70.2 7.2 70.6 8C70.1 8.1 69.4 8.1 68.8 8.1H65.2C65.5 7.6 66 6.7 66.5 6L62.6 4.8C62.4 5.7 61.9 6.8 61.5 7.4C60.3 9.3 58.4 12.2 54.5 14.6L57.4 16.8C59.5 15.3 61.6 13.2 63.2 11.1H68.8C68.6 12.2 67.8 13.8 66.8 15.2C65.5 14.4 64.2 13.7 63.1 13.1L60.8 15.7C61.9 16.2 63.2 17.1 64.5 17.9C62.8 19.7 60.5 21.4 56.6 22.6L59.7 25.2C63.1 23.9 65.6 22.1 67.5 20C68.3 20.6 69 21.1 69.6 21.6L72 18.4C71.4 18 70.7 17.5 69.9 17C71.3 15 72.3 12.9 72.8 11.3C73.1 10.7 73.4 10 73.7 9.5L71.7 8.3ZM72 4.5C72.5 5.4 73.2 6.7 73.7 7.6L75.8 6.7C75.4 5.9 74.6 4.5 74 3.7ZM81.5 5.9 78.9 8.6C80.5 9.8 83.3 12.2 84.5 13.5L87.2 10.7C85.9 9.2 83 7 81.5 5.9ZM78.2 20.5 80.5 24.1C83.3 23.6 86.1 22.5 88.4 21.2C92 19 95.2 15.9 96.9 12.8L94.9 9.1C93.4 12.2 90.4 15.6 86.5 17.9C84.3 19.1 81.5 20.1 78.2 20.5ZM114.2 5.8 112 6.7C112.9 8 113.2 8.7 113.9 10.2L116.2 9.2C115.7 8.2 114.9 6.8 114.2 5.8ZM117.3 4.8 115.1 5.7C116 6.9 116.4 7.5 117.1 9L119.4 8C118.9 7.1 118.1 5.7 117.3 4.8ZM104.6 5.4 102.6 8.3C104.2 9.2 106.4 10.6 107.7 11.5L109.7 8.5C108.5 7.7 106.1 6.2 104.6 5.4ZM100.1 20.9 102.1 24.4C104 24.1 107.2 23 109.4 21.7C113.1 19.6 116.2 16.9 118.3 13.8L116.3 10.1C114.6 13.3 111.4 16.4 107.6 18.5C105.1 19.8 102.6 20.5 100.1 20.9ZM101.1 10.4 99.2 13.4C100.8 14.2 103 15.7 104.3 16.6L106.3 13.6C105.1 12.7 102.7 11.3 101.1 10.4ZM137.6 12.1C137.6 11.6 137.6 10.8 137.6 10.4C137.3 10.5 136.3 10.5 135.8 10.5H127.5C126.6 10.5 125.2 10.4 124.6 10.4V13.6C125.2 13.5 126.6 13.5 127.5 13.5H134.3V15.6H127.8C127 15.6 125.8 15.5 125.2 15.5V18.6C125.7 18.6 127 18.6 127.8 18.6H134.3V20.9H126.3C125.5 20.9 124.7 20.9 124.3 20.8V24.1C124.7 24.1 125.7 24 126.3 24H134.3C134.3 24.3 134.3 24.7 134.3 24.9H137.6C137.6 24.5 137.6 23.6 137.6 23.2ZM147.5 5.9 144.9 8.6C146.5 9.8 149.3 12.2 150.5 13.5L153.2 10.7C151.9 9.2 149 7 147.5 5.9ZM144.2 20.5 146.5 24.1C149.3 23.6 152.1 22.5 154.4 21.2C158 19 161.2 15.9 162.9 12.8L160.9 9.1C159.4 12.2 156.4 15.6 152.4 17.9C150.3 19.1 147.5 20.1 144.2 20.5ZM182.8 7.8C182.2 7.8 181.6 7.3 181.6 6.7C181.6 6 182.2 5.5 182.8 5.5C183.4 5.5 184 6 184 6.7C184 7.3 183.4 7.8 182.8 7.8ZM168.8 7.1C168.1 7.1 166.6 7 166 6.9V10.6C166.5 10.6 167.7 10.5 168.8 10.5H178.5C178.2 12.3 177.5 14.5 176.1 16.2C174.3 18.4 171.9 20.3 167.4 21.3L170.3 24.5C174.2 23.2 177.3 21 179.3 18.3C181.2 15.7 182.1 12.4 182.6 10.3C182.7 10.1 182.8 9.7 182.9 9.4C184.3 9.4 185.5 8.2 185.5 6.7C185.5 5.2 184.3 3.9 182.8 3.9C181.3 3.9 180.1 5.2 180.1 6.7C180.1 6.8 180.1 6.9 180.1 7C179.5 7.1 178.9 7.1 178.5 7.1ZM190 5.9C190 6.5 190 7.2 190 7.6V15.1C190 15.8 190 16.7 189.9 17.2H193.9C193.9 16.6 193.8 15.7 193.8 15.1V7.6C193.8 6.9 193.9 6.5 193.9 5.9ZM200.1 5.7C200.1 6.4 200.2 7.1 200.2 8.1V12.6C200.2 15.7 199.9 17.2 198.4 18.8C197.1 20.2 195.3 21 193 21.5L195.8 24.4C197.4 23.9 199.7 22.8 201.2 21.3C202.9 19.5 203.9 17.3 203.9 12.9V8.1C203.9 7.1 204 6.4 204 5.7ZM213.5 5.9 210.9 8.6C212.5 9.8 215.3 12.2 216.5 13.5L219.2 10.7C217.9 9.2 215 7 213.5 5.9ZM210.2 20.5 212.5 24.1C215.3 23.6 218.1 22.5 220.4 21.2C224 19 227.2 15.9 228.9 12.8L226.9 9.1C225.4 12.2 222.4 15.6 218.4 17.9C216.3 19.1 213.5 20.1 210.2 20.5ZM249.4 14.6C247.5 13.7 243.3 12.1 240.3 11.3V8.2C240.3 7.2 240.4 6.2 240.5 5.4H236.4C236.5 6.2 236.6 7.4 236.6 8.2V20.8C236.6 21.7 236.5 23.2 236.4 24.1H240.5C240.4 23.1 240.3 21.4 240.3 20.8V15.1C242.6 16 245.6 17.1 247.9 18.3ZM268.6 6.4C268.1 6.5 267 6.7 265.9 6.7H258.6C258 6.7 256.6 6.6 255.8 6.5V10.3C256.4 10.3 257.6 10.1 258.6 10.1H265.4C265 11.5 263.8 13.5 262.4 15.1C260.4 17.3 256.9 20 253.4 21.3L256.1 24.2C259 22.8 261.9 20.6 264.2 18.2C266.2 20.1 268.1 22.2 269.5 24.2L272.5 21.5C271.3 20 268.7 17.2 266.5 15.4C268 13.4 269.1 11.2 269.9 9.6C270.1 9 270.6 8.3 270.8 8ZM291.4 7.3C290.9 7.5 290 7.6 289.2 7.6H285.6C285.9 7 286.4 6.2 286.9 5.5L283.1 4.3C282.8 5.2 282.3 6.3 281.9 6.9C280.7 8.8 278.8 11.6 274.9 14L277.8 16.2C279.9 14.8 282 12.7 283.6 10.6H289.2C289 11.7 288.2 13.3 287.3 14.6C285.9 13.9 284.6 13.1 283.5 12.6L281.3 15.1C282.3 15.7 283.6 16.5 285 17.4C283.2 19.1 280.9 20.8 277 22L280.1 24.7C283.5 23.4 286 21.5 287.9 19.5C288.7 20 289.5 20.6 290 21L292.4 17.9C291.9 17.5 291.1 17 290.3 16.5C291.7 14.4 292.7 12.3 293.2 10.8C293.5 10.1 293.8 9.5 294.1 9ZM312.2 5.8 310 6.7C310.9 8 311.2 8.7 311.9 10.2L314.2 9.2C313.7 8.2 312.9 6.8 312.2 5.8ZM315.3 4.8 313.1 5.7C314 6.9 314.4 7.5 315.1 9L317.4 8C316.9 7.1 316.1 5.7 315.3 4.8ZM302.6 5.4 300.6 8.3C302.2 9.2 304.4 10.6 305.7 11.5L307.7 8.5C306.5 7.7 304.1 6.2 302.6 5.4ZM298.1 20.9 300.1 24.4C302 24.1 305.2 23 307.4 21.7C311.1 19.6 314.2 16.9 316.4 13.8L314.3 10.1C312.6 13.3 309.4 16.4 305.6 18.5C303.1 19.8 300.6 20.5 298.1 20.9ZM299.1 10.4 297.2 13.4C298.8 14.2 301 15.7 302.3 16.6L304.3 13.6C303.1 12.7 300.7 11.3 299.1 10.4ZM333.2 8.9 333.2 7.6C333.2 6.9 333.2 5.9 333.4 5.1H329.6C329.7 6 329.8 6.9 329.8 7.6L329.9 8.9H323C322.2 8.9 321 8.8 320.4 8.7V12.2C321.2 12.2 322.3 12.1 323.1 12.1H328.4C326.6 14.6 323.1 17.3 319 19.3L321.4 22.1C324.6 20.4 328.1 17.6 330.1 15.1C330.1 16.9 330.1 18.6 330.1 19.9C330.1 20.5 329.9 20.8 329.4 20.8C328.6 20.8 327.5 20.7 326.5 20.6L326.8 24C328.2 24.1 329.4 24.1 330.8 24.1C332.7 24.1 333.6 23.2 333.5 21.7C333.5 18.6 333.4 15.3 333.3 12.1H335.8C336.4 12.1 337.3 12.2 338.1 12.2V8.7C337.5 8.8 336.4 8.9 335.6 8.9Z" fill="#eaf3ff"/><path d="M61.1 42H55.5V41.9H55.6Q56 41.9 56.3 41.6Q56.6 41.3 56.6 40.9V32.5Q56.6 32.1 56.3 31.9Q56 31.6 55.6 31.6H55.5L55.5 31.5H61.1Q64 31.5 65.5 32.9Q67.1 34.3 67.1 36.8Q67.1 39.2 65.5 40.6Q64 42 61.1 42ZM59.7 32.2V41.2H60.8Q62.2 41.2 63 40.1Q63.8 38.9 63.8 36.8Q63.8 34.6 63 33.4Q62.2 32.2 60.8 32.2ZM83.7 31.6H83.5Q83.2 31.6 82.9 31.9Q82.7 32.1 82.7 32.4V38.1Q82.7 40 81.5 41.1Q80.3 42.2 78.2 42.2Q75.5 42.2 74.2 41.2Q72.8 40.1 72.8 38.2V32.4Q72.8 32.1 72.6 31.9Q72.4 31.6 72 31.6H71.8V31.5H76.9V31.6H76.7Q76.4 31.6 76.1 31.9Q75.9 32.1 75.9 32.4V38.1Q75.9 39.7 76.6 40.6Q77.3 41.4 78.6 41.4Q79.9 41.4 80.6 40.6Q81.4 39.8 81.4 38.3V32.4Q81.4 32.1 81.1 31.9Q80.9 31.6 80.6 31.6H80.3V31.5H83.7ZM100.4 31.6Q100 31.6 99.7 31.9Q99.5 32.2 99.4 32.5V40.3Q99.4 41.4 99.6 42L99.6 42.2H99.5L92.3 35.8V40.9Q92.3 41.5 92.8 41.7Q93 41.9 93.2 41.9H93.5V42H88V41.9H88.3Q88.7 41.9 89 41.6Q89.2 41.3 89.2 40.9V33.1Q89.2 32.1 89.1 31.5L89 31.3H89.2L96.4 37.7V32.6Q96.4 32.2 96.1 31.9Q95.8 31.6 95.4 31.6H95.2V31.5H100.6V31.6ZM111 42.2Q108.3 42.2 106.8 40.7Q105.2 39.3 105.2 36.7Q105.2 34.2 106.8 32.7Q108.4 31.3 111.2 31.3Q112.4 31.3 113.7 31.5Q115 31.7 115.6 32L115.5 34.8H115.4Q114.6 32 111.9 32Q108.5 32 108.5 36.9Q108.5 39.1 109.2 40.3Q109.9 41.5 111.4 41.5Q112.2 41.5 112.7 41Q113.3 40.6 113.3 39.9L113.4 37.8Q113.4 37.5 113.2 37.3Q112.9 37.1 112.6 37.1H112.3V37H117.4V37.1H117.2Q116.8 37.1 116.6 37.3Q116.4 37.5 116.4 37.8V40.3Q115.6 41.3 113.4 41.9Q112.2 42.2 111 42.2ZM121.9 41.9Q122.3 41.9 122.6 41.6Q122.9 41.3 122.9 40.9V32.6Q122.9 32.1 122.5 31.8Q122.2 31.6 121.9 31.6H121.7V31.5H128.4Q128.8 31.5 129.4 31.4Q129.9 31.3 130.2 31.2V34.3H130V34.2Q130 33 129.1 32.5Q128.7 32.3 128.1 32.3H126V36.5H127.6Q128.3 36.4 128.8 36Q129.2 35.5 129.2 34.8V34.7H129.4V38.9H129.2V38.8Q129.2 38.1 128.8 37.7Q128.3 37.2 127.6 37.2H126V41.2H127.8Q128.9 41.2 129.7 40.5Q130.6 39.8 130.9 38.5H131.1L130.5 42H121.7V41.9ZM141.7 31.3Q143.7 31.3 145.1 31.9Q146.5 32.6 147.2 33.8Q148 35.1 148 36.8Q148 39.3 146.3 40.8Q144.7 42.2 141.7 42.2Q138.8 42.2 137.2 40.8Q135.5 39.3 135.5 36.8Q135.5 34.2 137.2 32.7Q138.8 31.3 141.7 31.3ZM139.6 40.2Q140.4 41.5 141.8 41.5Q143.1 41.5 143.9 40.2Q144.7 39 144.7 36.8Q144.7 34.5 143.9 33.3Q143.1 32 141.8 32Q140.4 32 139.6 33.3Q138.8 34.5 138.8 36.8Q138.8 39 139.6 40.2ZM164.9 31.6Q164.6 31.6 164.3 31.9Q164 32.2 164 32.5V40.3Q164 41.4 164.1 42L164.2 42.2H164.1L156.9 35.8V40.9Q156.9 41.5 157.3 41.7Q157.5 41.9 157.8 41.9H158.1V42H152.6V41.9H152.9Q153.2 41.9 153.5 41.6Q153.8 41.3 153.8 40.9V33.1Q153.8 32.1 153.6 31.5L153.6 31.3H153.7L160.9 37.7V32.6Q160.9 32.2 160.6 31.9Q160.4 31.6 160 31.6H159.7V31.5H165.2V31.6ZM187.1 34.6Q187.1 35.3 186.8 35.9Q186.5 36.6 186 37Q185 37.8 184 37.8Q182.9 37.8 181.9 37.1V36.9Q182.5 36.8 182.8 36.6Q183 36.4 183.2 36.3Q183.6 35.9 183.7 35.3Q183.8 34.8 183.8 34.5Q183.8 33.4 183.3 32.8Q182.8 32.2 182 32.2H181.4V40.9Q181.4 41.3 181.7 41.6Q182 41.9 182.4 41.9H182.6V42H177.2V41.9H177.4Q177.9 41.9 178.2 41.4Q178.4 41.2 178.4 40.9V32.5Q178.3 32.1 178 31.9Q177.8 31.6 177.4 31.6H177.2L177.2 31.5H182.9Q185 31.5 186.1 32.4Q187.1 33.1 187.1 34.6ZM201.1 33.1Q201.4 33.7 201.4 34.2Q201.4 34.8 201.2 35.2Q201.1 35.7 200.9 36.1Q200.3 37 199 37.2Q199.5 37.4 200 37.8Q200.5 38.2 200.9 38.9Q202.1 40.9 202.7 41.4Q203.1 41.8 203.8 41.9V42H201.9Q200 42 199.1 41.6Q197.9 41 197.4 39.5Q197.3 39 197.2 38.5Q197.1 38.1 197 37.8Q197 37.6 196.9 37.4Q196.8 37.2 196.7 37.1Q196.5 37 196.3 36.9V36.7H196.5Q197.4 36.7 197.8 35.9Q198 35.5 198.1 35Q198.1 34.5 198.1 34.4Q198.1 34.3 198.1 34.3Q198 32.3 196.4 32.3H195.8V40.9Q195.8 41.3 196 41.6Q196.3 41.9 196.7 41.9H196.9V42H191.5V41.9H191.7Q192.1 41.9 192.4 41.6Q192.7 41.3 192.7 40.9V32.6Q192.7 32 192.2 31.8Q192 31.6 191.7 31.6H191.5V31.5H197.4Q200.3 31.5 201.1 33.1ZM207.2 41.9Q207.6 41.9 207.9 41.6Q208.2 41.3 208.2 40.9V32.6Q208.2 32.2 207.9 31.9Q207.6 31.6 207.2 31.6H207V31.5H212.4V31.6H212.2Q211.8 31.6 211.6 31.9Q211.3 32.2 211.3 32.6V40.9Q211.3 41.3 211.6 41.6Q211.8 41.9 212.2 41.9H212.4V42H207V41.9ZM229.2 31.6Q228.8 31.6 228.6 31.9Q228.3 32.2 228.3 32.5V40.3Q228.3 41.4 228.4 42L228.5 42.2H228.4L221.2 35.8V40.9Q221.2 41.5 221.6 41.7Q221.8 41.9 222.1 41.9H222.4V42H216.9V41.9H217.2Q217.5 41.9 217.8 41.6Q218.1 41.3 218.1 40.9V33.1Q218.1 32.1 217.9 31.5L217.9 31.3H218L225.2 37.7V32.6Q225.2 32.2 224.9 31.9Q224.7 31.6 224.3 31.6H224V31.5H229.5V31.6ZM240.3 32.2V40.9Q240.3 41.3 240.6 41.6Q240.9 41.9 241.2 41.9H241.4V42H236.1V41.9H236.2Q236.6 41.9 236.9 41.6Q237.2 41.3 237.2 40.9V32.2H235.7Q234.8 32.2 234.3 32.8Q233.8 33.3 233.8 34.2V34.3L233.7 34.3V31.2Q233.9 31.3 234.4 31.4Q235 31.5 235.4 31.5H242.1Q242.5 31.5 243.1 31.4Q243.6 31.3 243.8 31.2V34.3L243.7 34.3V34.2Q243.7 33 242.8 32.5Q242.4 32.2 241.8 32.2ZM259.5 42.2Q258.3 42.2 257.3 41.9Q256.4 41.7 256 41.2Q255.8 40.9 255.8 40.5Q255.8 40.1 255.9 39.8Q256 38.9 256.4 38.4H256.6Q256.6 38.5 256.6 38.6Q256.6 39.7 257.4 40.6Q258.3 41.5 259.8 41.5Q260.8 41.5 261.4 41Q261.9 40.6 261.9 40.1Q261.9 39.5 261.6 39.1Q261.2 38.7 260.4 38.3L257.9 37.2Q256.9 36.7 256.4 35.9Q256 35.2 256 34.4Q256 32.8 257.1 32Q258 31.3 259.6 31.3Q260.5 31.3 262.1 31.4H263.3L262.9 33.9H262.8Q262.8 33.1 262.1 32.5Q261.5 32 260.5 32Q259.5 32 258.9 32.4Q258.4 32.7 258.4 33.3Q258.3 34 259.3 34.5Q259.4 34.6 259.7 34.7L262.5 36Q264.2 36.8 264.2 38.6Q264.2 40.4 262.9 41.3Q261.7 42.2 259.5 42.2ZM275.3 32.2V40.9Q275.3 41.3 275.6 41.6Q275.9 41.9 276.3 41.9H276.5V42H271.1V41.9H271.3Q271.7 41.9 271.9 41.6Q272.2 41.3 272.2 40.9V32.2H270.8Q269.9 32.2 269.3 32.8Q268.8 33.3 268.8 34.2V34.3L268.7 34.3V31.2Q268.9 31.3 269.4 31.4Q270 31.5 270.5 31.5H277.1Q277.6 31.5 278.1 31.4Q278.6 31.3 278.9 31.2V34.3L278.7 34.3V34.2Q278.7 33 277.8 32.5Q277.4 32.2 276.8 32.2ZM295.1 31.6H294.9Q294.5 31.6 294.3 31.9Q294.1 32.1 294.1 32.4V38.1Q294.1 40 292.9 41.1Q291.7 42.2 289.6 42.2Q286.9 42.2 285.5 41.2Q284.2 40.1 284.2 38.2V32.4Q284.2 32.1 284 31.9Q283.7 31.6 283.4 31.6H283.2V31.5H288.3V31.6H288.1Q287.7 31.6 287.5 31.9Q287.3 32.1 287.3 32.4V38.1Q287.3 39.7 288 40.6Q288.7 41.4 290 41.4Q291.3 41.4 292 40.6Q292.8 39.8 292.8 38.3V32.4Q292.7 32.1 292.5 31.9Q292.3 31.6 292 31.6H291.7V31.5H295.1ZM305.2 42H299.6V41.9H299.7Q300.1 41.9 300.4 41.6Q300.7 41.3 300.7 40.9V32.5Q300.7 32.1 300.4 31.9Q300.1 31.6 299.7 31.6H299.6L299.6 31.5H305.2Q308.1 31.5 309.6 32.9Q311.2 34.3 311.2 36.8Q311.2 39.2 309.6 40.6Q308.1 42 305.2 42ZM303.8 32.2V41.2H304.9Q306.3 41.2 307.1 40.1Q307.9 38.9 307.9 36.8Q307.9 34.6 307.1 33.4Q306.3 32.2 304.9 32.2ZM316.1 41.9Q316.5 41.9 316.8 41.6Q317 41.3 317 40.9V32.6Q317 32.2 316.8 31.9Q316.5 31.6 316.1 31.6H315.9V31.5H321.3V31.6H321.1Q320.7 31.6 320.4 31.9Q320.1 32.2 320.1 32.6V40.9Q320.1 41.3 320.4 41.6Q320.7 41.9 321.1 41.9H321.3V42H315.9V41.9ZM332.2 31.3Q334.1 31.3 335.5 31.9Q336.9 32.6 337.7 33.8Q338.4 35.1 338.4 36.8Q338.4 39.3 336.8 40.8Q335.1 42.2 332.2 42.2Q329.3 42.2 327.6 40.8Q325.9 39.3 325.9 36.8Q325.9 34.2 327.6 32.7Q329.3 31.3 332.2 31.3ZM330 40.2Q330.8 41.5 332.2 41.5Q333.6 41.5 334.3 40.2Q335.1 39 335.1 36.8Q335.1 34.5 334.3 33.3Q333.6 32 332.2 32Q330.8 32 330 33.3Q329.3 34.5 329.3 36.8Q329.3 39 330 40.2Z" fill="url(#lggold)"/></svg><!-- /logo --></h1>
+  <input id="dname" type="text" title="名前">
+  <div class="group" id="kind" title="作るものを選びます">
+    <b>作るもの</b>
+    <button data-k="dungeon" title="B1 から下へ">⛏ 地下ダンジョン</button>
+    <button data-k="tower" title="1F から上へ">🗼 塔・地上ダンジョン</button>
+    <button data-k="build" title="1F から。間取りを作ります">🏠 建物</button>
+  </div>
+  <div class="group s1">
+    <span class="chip s1">① 設計図をつくる</span>
+    <select id="gStyle" title="作り方"></select>
+    <select id="gSize" class="adv" title="広さ"><option value="s">小さめ</option><option value="m" selected>ふつう</option><option value="l">大きめ</option></select>
+    <select id="gDens" class="adv" title="部屋・置物の多さ"><option value="0.7">少なめ</option><option value="1" selected>ふつう</option><option value="1.4">多め</option></select>
+    <button id="genBtn" class="primary" title="いま開いている階だけを作り直します。気に入らなければもう一度">🎲 この階を自動で作る</button>
+    <span class="sep"></span>
+    <b>階を足す</b>
+    <button id="addUp" title="いちばん上に階を1つ足して、自動で作ります（下の階と階段でつながります）">⬆ 上に階を作る</button>
+    <button id="addDown" title="いちばん下に階を1つ足して、自動で作ります（上の階と階段でつながります）">⬇ 下に階を作る</button>
+    <span class="sep"></span>
+    <b>1マス</b>
+    <select id="gCell" title="1マスの長さ。図の形はそのままで、実際の大きさが変わります"></select>
+  </div>
+  <div class="group">
+    <button id="undo" title="元に戻す (Ctrl+Z)">↶ 戻す</button>
+    <button id="redo" title="やり直す (Ctrl+Y)">↷</button>
+    <button id="clear" class="adv">まっさら</button>
+  </div>
+  <div class="group">
+    <b class="adv">保存</b>
+    <button id="png1" class="adv">この図を画像に</button>
+    <button id="pngAll">全部の図を画像に</button>
+    <button id="saveJ" title="あとで続きを作れるファイル">ファイル保存</button>
+    <button id="loadJ">開く</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <button id="modeBtn" title="かんたん／くわしく を切り替えます"></button>
+  <button id="langBtn" title="Language / 言語"></button>
+  <a class="ctaTop" href="https://tripo.pxf.io/c/7830352/3975844/55781?p.invite_code=VQRZ86" target="_blank" rel="noopener" title="3Dの部品づくりに使う Tripo の登録ページを開きます。500クレジットを獲得できます。さらに、ProまたはMaxプランの初月料金が60%OFF＋1000APIクレジット付与">🎁 Tripo 登録で500クレジット<small>ここからプラン契約で <b>＋1000 APIクレジット</b>・初月60%OFF</small></a>
+  <a class="apiTop" href="https://developers.tripo3d.ai/?invite=U2UHUNVKWZ" target="_blank" rel="noopener" title="APIクレジットの追加購入はこちらから10% OFFでチャージ可能です">⚡ APIクレジット追加<small><b>10% OFF</b> でチャージ</small></a>
+  <div class="refNote" id="refNote">※ Tripo の 2 つのボタンは紹介（アフィリエイト）リンクです。特典の内容は変わることがあります。</div>
+</header>
+<nav id="tools"></nav>
+<div id="floors"></div>
+<main id="stage"><canvas id="plan"></canvas></main>
+<aside>
+  <div class="adv">
+    <h3 id="sheetTitle">この階</h3>
+    <div class="row"><input id="fname" type="text" placeholder="名前（例：水脈階、大縦穴）"></div>
+    <div id="sheetHint" class="muted"></div>
+    <label class="row" id="ghostRow"><input id="ghost" type="checkbox" checked> <span id="ghostTxt">下の階を薄く重ねて見る</span></label>
+    <h3>部屋（名前は書き換えられます）</h3>
+    <div id="rooms"></div>
+    <h3>置物の数</h3>
+    <div id="counts"></div>
+  </div>
+  <h3>つながりチェック</h3>
+  <div id="check"></div>
+
+  <h3 class="big">3Dにする（エージェント連携）</h3>
+  <div id="conn"></div>
+  <div class="cost big" id="credits"></div>  <div id="reqList"></div>
+  <div class="prep">
+    <div class="prepT">はじめに：InfHeartOS の準備（大切）</div>
+    <div class="muted">②③ は、Blender の中で Tripo の画像生成・3D 生成を使う公式アドオン <b>InfHeartOS</b> で進めます。</div>
+    <div id="ihState" class="ih">○ まだ確認していません</div>
+    <button id="ihCheck" class="cta3">🔌 InfHeartOS を確認・起動する<small>起動していなければ Blender を開きます。サインインがまだなら、認可のページも開きます</small></button>
+    <details id="ihSign" class="ihGuide">
+      <summary>🔑 サインインのしかた（Tripo のアカウントでログイン）</summary>
+      <ol>
+        <li>Blender の右上の <b>AI</b> ボタンを押し、出てきたパネルの<b>人の形のアイコン</b>（Not signed in）を押す。<img src="guide/signin_1.jpg" alt="AI ボタンと人の形のアイコン" loading="lazy"></li>
+        <li>Account Center で <b>Global server</b>（tripo3d.ai）を選び、<b>Sign In / Sign Up</b> を押す。<img src="guide/signin_2.jpg" alt="Global server と Sign In / Sign Up" loading="lazy"></li>
+        <li>8 文字のコードが出る。<b>Copy code</b> を押してから <b>Open page</b>。<img src="guide/signin_3.jpg" alt="コードと Copy code" loading="lazy"></li>
+        <li>ブラウザで開いた Tripo のページにコードを貼り、<b>Authorize</b> を押す。<img src="guide/signin_4.jpg" alt="コードを入れて Authorize" loading="lazy"></li>
+        <li>Blender に戻ると、ここの表示が自動で「サインイン済み」に変わります（変わらなければ、上のボタンをもう一度）。</li>
+      </ol>
+      <div class="muted">Tripo のページのログインは、登録したときと同じ方法で（Google で登録したなら Google）。コードは自分の Blender に出たものだけを使います。</div>
+    </details>
+    <div id="ihInstall">
+      <div class="muted" style="margin-top:6px">まだ入れていない方は、どちらかで入れてください。</div>
+      <a class="cta" href="https://infheart.tripo3d.ai/en/index.html?theme=dark" target="_blank" rel="noopener">⬇ InfHeartOS をダウンロード<small>自分で入れる（公式ページが開きます）</small></a>
+      <button id="reqInstall" class="cta3">🤖 エージェントに入れてもらう<small>ダウンロードから Blender への導入まで、おまかせ</small></button>
+    </div>
+    <div class="muted" style="margin-top:8px">Tripo の登録と APIクレジットの追加は、右上のボタンから。</div>
+  </div>
+  <ol class="steps">
+    <li class="s1"><b>設計図をつくる</b><div class="muted">上の <span class="chip s1">① 設計図をつくる</span> のボタンで作ります。左の図がそのままエージェントに渡ります。</div></li>
+    <li class="s2"><b>コンセプトアート</b>
+      <textarea id="caPrompt" placeholder="どんな感じにしたい？（書かなくてもOK）&#10;例：青い水晶が光る、苔むした古い石の地下遺跡"></textarea>
+      <button id="reqArt" class="go">🎨 コンセプトアートを作る</button>
+      <button id="reqSheet" class="go" title="床・壁・扉・階段・置物などを1つずつ描いた部品の設定画。3Dアセットづくりの元絵になります">📐 デザインシートを作る</button>
+      <button id="reqVideo" class="go" title="コンセプトアートをもとに、数秒のイメージ動画を作ります">🎬 イメージ動画を作る</button>
+      <div class="muted">コンセプトアート＝全体の雰囲気の絵／デザインシート＝部品を 1 つずつ描いた設定画（③ の元絵）／イメージ動画＝絵をもとにした数秒の動画。どれも <b>InfHeartOS（Tripo API）</b>で作ります。</div>
+      <div class="models">
+        <label>🎨 コンセプトアートのモデル<select id="mArt" data-m="art"></select></label>
+        <label>📐 デザインシートのモデル<select id="mSheet" data-m="sheet"></select></label>
+        <label>🎬 イメージ動画のモデル<select id="mVideo" data-m="video"></select></label>
+      </div>
+      <div class="cost" id="cost2"></div>
+      <div id="res2"></div>
+      <div class="muted" style="margin-top:8px">持っている絵（コンセプトアート・デザインシート）を登録（いくつでも）</div>
+      <div id="refList"></div>
+      <div class="dropHint">🖼 ここに画像をドラッグ＆ドロップ（何枚でも）</div>
+      <button id="refLoad">📂 画像を読み込む</button>
+      <input id="refFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      <div class="row"><input id="refPath" type="text" placeholder="または画像・フォルダのパスを貼る"><button id="refAdd" style="width:auto;margin:0">登録</button></div></li>
+    <li class="s3"><b>3Dにする（部品づくり＋組み立て）</b><div class="muted">設計図どおりに組み立てながら、足りない部品をその都度 Tripo（InfHeartOS）で作るか、ある部品を改造して使います。形が合わないものは補正します。</div>
+      <textarea id="buPrompt" placeholder="どんな感じにしたい？（書かなくてもOK）&#10;例：壁は崩れかけの石積み、扉は鉄の格子。廊下は暗めで松明を多めに。ボスの間は天井を高く"></textarea>
+      <div class="muted" style="margin-top:8px">持っているアセットセット（部品のフォルダ）を登録すると、それを優先して使います</div>
+      <div id="setList"></div>
+      <div class="row"><input id="setPath" type="text" placeholder="フォルダのパスを貼る　例 D:\Assets\DungeonKit"><button id="setAdd" style="width:auto;margin:0">登録</button></div>
+      <button id="setPick">📁 フォルダを参照して登録</button>
+      <div class="models"><label title="おまかせにすると、エージェントが部品ごとに適したモデルを選びます">🧱 3D のモデル<select id="mModel" data-m="model"></select></label></div>
+      <div class="opts">
+        <div class="optsT">追加でやること（すぐにゲームで使いたいときなど）</div>
+        <label title="建物の外壁・屋根・入口まわりなど、外から見た姿もデザインして作ります。外見が大事な建物・塔で必要です"><input type="checkbox" data-o="exterior"> 🏯 外観もデザインする</label>
+        <label title="床・壁・置物を、ゲームで動く面の数に減らした版も作ります（見た目は保ちます）"><input type="checkbox" data-o="lowpoly"> 🔻 ゲーム用にポリゴン数を減らす</label>
+        <label title="設計図の敵・ボスを、仮の箱ではなくデザインして 3D にします。Tripo のクレジットを使います"><input type="checkbox" data-o="monsters"> 👾 モンスターもデザインする</label>
+        <label title="組み上がりを Unity のプロジェクトへ取り込みます"><input type="checkbox" data-o="unity"> 🎮 Unity に取り込む</label>
+        <label title="組み上がりを Unreal Engine のプロジェクトへ取り込みます"><input type="checkbox" data-o="unreal"> 🎮 Unreal Engine に取り込む</label>
+      </div>
+      <div class="cost limit"><label>🛡 3Dアセットづくりのクレジット上限<input id="creditLimit" type="number" min="0" step="50" placeholder="未設定"></label>
+        <div class="muted">数を入れると、エージェントはその数を超える前に止まって知らせます。空のままなら、作る前に点数と見込みを知らせて確認します。</div></div>
+      <button id="reqMake" class="go" title="組み立てながら、足りない部品を Tripo で作るか、ある部品を改造して使います。Tripo のクレジットを使います">🏗 3Dアセットを作りながら組み立てる</button>
+      <button id="reqBuild" class="go" title="新しい部品は作りません。登録したアセットセットと、これまでに作った部品だけで組み立てます。無い種類は仮の箱になります">🧩 組み立てだけ（今ある部品で）</button>
+      <div class="cost" id="cost3"></div>
+      <div id="res3"></div></li>
+  </ol>
+  <button id="reqAll" style="width:100%">▶ ②③をまとめてたのむ</button>
+</aside>
+<footer><span id="help"></span><span id="info"></span></footer>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+/* ---------- 言語 / language ---------- */
+const LANG_KEY = "dps.lang";
+let LANG = new URLSearchParams(location.search).get("lang");
+if (LANG !== "ja" && LANG !== "en"){ try { LANG = localStorage.getItem(LANG_KEY); } catch(e){ LANG = null; } }
+if (LANG !== "ja" && LANG !== "en") LANG = /^ja/i.test(navigator.language || "") ? "ja" : "en";
+const EN = LANG === "en";
+const T = (ja, en) => EN ? en : ja;
+const GUIDE_FILE = T("docs/AGENT_GUIDE.ja.md", "docs/AGENT_GUIDE.md");
+const KEY = "dungeonPlanMaker.v1";
+let CELL_M = 2;     // 1マスの長さ（m）。S.cell から入る
+const CELLS = [1, 1.5, 2, 2.5, 3, 4, 5];
+
+const C = {bg:"#0b2747", rock:"#0a2140", grid:"#12355c", grid5:"#1b4775", room:"#1f5d9a", corr:"#174a7d",
+  wall:"#eaf3ff", door:"#ffc96c", text:"#eaf3ff", sub:"#9cc0e6", amber:"#ffc96c", bad:"rgba(255,90,120,.42)", block:"#3a5f86"};
+const OBJ = {
+  entry:{name:T("入口","Entrance"), ch:T("入","E"), col:"#5fe0a0"},
+  down: {name:T("下り階段","Stairs down"), ch:T("▼","▼"), col:"#ffc96c"},
+  up:   {name:T("上り階段","Stairs up"), ch:T("▲","▲"), col:"#ffc96c"},
+  link: {name:T("連絡口","Portal"), ch:T("",""), col:"#7fd6ff"},
+  chest:{name:T("宝箱","Chest"), ch:T("宝","C"), col:"#ffd23f"},
+  enemy:{name:T("敵","Enemy"), ch:T("敵","M"), col:"#ff6b6b"},
+  trap: {name:T("罠","Trap"), ch:T("罠","T"), col:"#ff9f43"},
+  pillar:{name:T("柱","Pillar"), ch:T("",""), col:"#cfe3ff"},
+  boss: {name:T("ボス","Boss"), ch:T("王","B"), col:"#c792ff"},
+};
+// [id, 表示, 名前, キー, 説明, 使える図（無指定は両方）]
+const TOOLS = [
+  ["select","✥","動かす","1","部屋や置物をドラッグで動かす（部屋の中の壁・置物も一緒に動く）。部屋の名前は右の一覧で変えられます"],
+  ["room","▭","部屋","2","ドラッグで四角い部屋をつくる"],
+  ["corr","╍","通路","3","ドラッグで通路を描く（1マス＝2 m）"],
+  ["wall","▦","壁","4","ドラッグで壁（通れないマス）を描く。部屋の仕切りや柱の列、縦の図では足場に"],
+  ["erase","✕","消す","5","なぞって壁・通路・はしご・置物を消す。部屋はクリックで丸ごと消す（右ドラッグはいつでも消しゴム）"],
+  null,
+  ["down","▼","下り階段","6","平面の階で使う。下の階の同じ場所に上り階段ができる（最下階なら階が増える）","plan"],
+  ["ladder","☰","はしご","7","縦の図で使う。ドラッグで描く。はしごで上り下りできる","side"],
+  ["link","◎","連絡口","8","離れた場所や別の図どうしをつなぐ。同じ記号どうしがつながる（2つ目は自動で同じ記号になる）"],
+  ["entry","入","入口","9","クリックで置く（全体に1つ）"],
+  ["chest","宝","宝箱","0","クリックで置く"],
+  ["enemy","敵","敵","","クリックで置く"],
+  ["trap","罠","罠","","クリックで置く"],
+  ["pillar","●","柱","","クリックで置く"],
+  ["boss","王","ボス","","クリックで置く"],
+];
+const TOOL_EN = {
+  select:["Move","Drag rooms and objects (walls and objects inside a room move with it). Rename rooms in the list on the right"],
+  room:["Room","Drag to draw a rectangular room"],
+  corr:["Corridor","Drag to draw a corridor"],
+  wall:["Wall","Drag to draw walls (blocked cells): room dividers, rows of columns, or ledges on a side view"],
+  erase:["Erase","Sweep to erase walls, corridors, ladders and objects; click a room to delete it (right-drag always erases)"],
+  down:["Stairs","For floor plans. Matching up-stairs appear at the same spot one floor below (a floor is added if needed)"],
+  ladder:["Ladder","For side views. Drag to draw; characters can climb up and down"],
+  link:["Portal","Connects distant places or sheets. Same letters are connected (the second one gets the same letter)"],
+  entry:["Entry","Click to place (one per map)"],
+  chest:["Chest","Click to place"], enemy:["Enemy","Click to place"], trap:["Trap","Click to place"],
+  pillar:["Pillar","Click to place"], boss:["Boss","Click to place"],
+};
+if (EN) for (const t of TOOLS) if (t){ t[2] = TOOL_EN[t[0]][0]; t[4] = TOOL_EN[t[0]][1]; t[1] = ({entry:"E", chest:"C", enemy:"M", trap:"T", boss:"B"})[t[0]] || t[1]; }
+const PLAN_STYLES = {rooms:T("部屋と通路","Rooms & corridors"), maze:T("迷路（四角だけ）","Maze (squares only)"), mix:T("迷路＋部屋","Maze + rooms"), build:T("間取り（建物）","Floor layout (building)")};
+const SIDE_STYLES = {side:T("縦構造（横から見た図）","Vertical structure (side view)")};
+const MODE_KEY = "blueprintMaker.mode";
+// 建物のときの呼び名と、使わない置物
+const B_NAMES = {entry:T("玄関","Front door"), chest:T("家具","Furniture")};
+const B_CH = {entry:T("玄","D"), chest:T("家","F")};
+const B_HIDE = new Set(["enemy","trap","boss"]);
+const isB = () => !!S && S.kind === "build";
+const oname = t => (isB() && B_NAMES[t]) || OBJ[t].name;
+const och = t => (isB() && B_CH[t]) || OBJ[t].ch;
+const NAMES_B_JA = ["リビング","台所","食堂","寝室","書斎","浴室","客間","倉庫","応接室","子供部屋","納戸","洗面所","和室","事務室",
+  "会議室","図書室","工房","展示室","厨房","店舗","受付","控室","機械室","休憩室","更衣室","資料室","談話室","音楽室","温室","物置",
+  "給湯室","守衛室","医務室","実験室","作業場","礼拝室","遊戯室","広間","管理人室","貯蔵庫"];
+const SIZES = {s:[31,23], m:[41,31], l:[55,41]};
+const NAMES_JA = ["大広間","衛兵詰所","物資庫","牢獄","礼拝堂","墓所","宝物庫","貯水池","書庫","鍛冶場","魔法陣の間",
+  "迷いの間","闘技場","祭壇の間","食糧庫","兵舎","研究室","井戸の間","鏡の間","番人の間","炉の間","泉の間","骨の間","星見の間",
+  "見張り台","吊り橋","昇降の間","風穴","鐘楼","滝の間","岩棚","坑道","採掘場","水晶の間","苔の間","蝙蝠の巣","崩れた回廊",
+  "古井戸","監視所","武器庫","酒蔵","祈りの間","石像の間","牙の間","霧の間","炎の間","氷室","獣舎","捕虜の檻","隠し部屋",
+  "管理室","歯車の間","封印の扉","落とし穴の間","竜骨の間","蜘蛛の巣","地底湖","黒曜の間","風車の間","休憩所"];
+
+const NAMES_B_EN = ["Living room","Kitchen","Dining room","Bedroom","Study","Bathroom","Guest room","Storage","Parlor","Kids room","Closet","Washroom","Tatami room","Office",
+  "Meeting room","Library","Workshop","Gallery","Galley","Shop","Reception","Waiting room","Machine room","Break room","Locker room","Archive","Lounge","Music room","Greenhouse","Shed",
+  "Pantry","Guard office","Infirmary","Lab","Work yard","Chapel","Game room","Hall","Caretaker room","Cellar"];
+const NAMES_EN = ["Great hall","Guard post","Supply room","Prison","Chapel","Crypt","Treasury","Cistern","Library","Forge","Rune circle",
+  "Lost chamber","Arena","Altar room","Larder","Barracks","Laboratory","Well room","Mirror room","Warden room","Furnace","Spring room","Bone room","Star chamber",
+  "Lookout","Rope bridge","Lift room","Wind cave","Bell tower","Waterfall","Rock ledge","Mine shaft","Quarry","Crystal room","Moss room","Bat nest","Broken cloister",
+  "Old well","Watch room","Armory","Wine cellar","Prayer room","Statue hall","Fang room","Mist room","Flame room","Ice vault","Beast den","Cages","Hidden room",
+  "Control room","Gear room","Sealed gate","Pitfall room","Dragon bones","Spider nest","Underground lake","Obsidian room","Windmill room","Rest area"];
+const NAMES = EN ? NAMES_EN : NAMES_JA, NAMES_B = EN ? NAMES_B_EN : NAMES_B_JA;
+// 決まった呼び名 [日本語, 英語]。言語を切り替えたら、自動で付けた名前も入れ替える
+const FIXED = {deep:["最深部の間","Deepest chamber"], start:["入口の間","Entrance hall"], small:["小部屋","Small room "],
+  dungeon:["名もなきダンジョン","Untitled Dungeon"], building:["名もなき建物","Untitled Building"]};
+const fixed = k => FIXED[k][EN ? 1 : 0];
+const isFixed = (v, k) => v === FIXED[k][0] || v === FIXED[k][1];
+function relocalize(){
+  const from = EN ? 0 : 1, to = 1 - from, map = new Map();
+  [[NAMES_JA, NAMES_EN], [NAMES_B_JA, NAMES_B_EN]].forEach(p => p[from].forEach((n,i) => { if (!map.has(n)) map.set(n, p[to][i]); }));
+  for (const k of ["deep","start","dungeon","building"]) map.set(FIXED[k][from], FIXED[k][to]);
+  if (map.has(S.name)) S.name = map.get(S.name);
+  for (const fl of S.floors) for (const q of fl.rooms) if (map.has(q.name)) q.name = map.get(q.name);
+}
+let S, cur = 0, tool = "room", selRoom = null, hover = null, drag = null, A = null;
+let undoS = [], redoS = [];
+
+/* ---------- 基本 ---------- */
+function rng32(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const ri = (r,a,b) => a + Math.floor(r() * (b - a + 1));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const shuffle = (r,a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const inb = (x,y) => x >= 0 && y >= 0 && x < S.w && y < S.h;
+const inRoom = (q,x,y) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h;
+const newFloor = (w,h,style="rooms",view="plan") => ({name:"", style, view, rooms:[], cor:new Array(w*h).fill(0), wall:new Array(w*h).fill(0), lad:new Array(w*h).fill(0)});
+const blank = (w=41,h=31,n=1) => ({name:fixed("dungeon"), kind:"dungeon", ground:0, w, h, floors:Array.from({length:n}, () => newFloor(w,h)), objects:[]});
+const arr = (fl,k) => fl[k] || (fl[k] = new Array(S.w*S.h).fill(0));
+const isSide = f => S.floors[f].view === "side";
+function nextPlan(f){ for (let g = f + 1; g < S.floors.length; g++) if (!isSide(g)) return g; return -1; }
+// 図は上の階から順に並ぶ。S.ground = 地上にある平面の階の数。階の高さ：1F=0, 2F=1, B1=-1
+const planNo = f => { let n = 0; for (let g = 0; g < f; g++) if (!isSide(g)) n++; return n; };
+const levelOf = f => (S.ground || 0) - planNo(f) - 1;
+function floorLabel(f){
+  if (isSide(f)){ let n = 0; for (let g = 0; g <= f; g++) if (isSide(g)) n++; return (isB() ? T("断面","Section ") : T("縦","Side ")) + n; }
+  const lv = levelOf(f); return lv >= 0 ? (lv + 1) + "F" : "B" + (-lv);
+}
+const fullLabel = f => floorLabel(f) + (S.floors[f].name ? " " + S.floors[f].name : "");
+
+function roomAt(f,x,y){ const R = S.floors[f].rooms; for (let i = R.length - 1; i >= 0; i--) if (inRoom(R[i],x,y)) return R[i]; return null; }
+// 0 岩・壁 / 1 部屋 / 2 通路・階段 / 3 はしご
+function grid(f){
+  const fl = S.floors[f], g = new Uint8Array(S.w * S.h), wl = fl.wall || [], ld = fl.lad || [];
+  for (let i = 0; i < g.length; i++) if (fl.cor[i]) g[i] = 2;
+  for (const r of fl.rooms) for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) if (inb(x,y)) g[y*S.w+x] = 1;
+  for (let i = 0; i < g.length; i++) if (wl[i]) g[i] = 0;
+  for (const o of S.objects){
+    const here = o.f === f || (o.t === "down" && nextPlan(o.f) === f);
+    if (here && (o.t === "down" || o.t === "link") && inb(o.x,o.y) && !g[o.y*S.w+o.x]) g[o.y*S.w+o.x] = 2;
+  }
+  for (let i = 0; i < g.length; i++) if (ld[i]) g[i] = 3;
+  return g;
+}
+// 縦の図：足元が岩か、はしごの上にいれば立てる
+function supported(g, x, y){ const below = y + 1 < S.h ? g[(y+1)*S.w+x] : 0; return !below || g[y*S.w+x] === 3 || below === 3; }
+function objectsOn(f){
+  const out = S.objects.filter(o => o.f === f);
+  if (!isSide(f)) for (const o of S.objects) if (o.t === "down" && nextPlan(o.f) === f) out.push({t:"up", f, x:o.x, y:o.y, src:o});
+  return out;
+}
+const objAt = (f,x,y) => objectsOn(f).find(o => o.x === x && o.y === y);
+
+/* ---------- 自動生成：平面 ---------- */
+function connect(fl, w, pts, r, extra){
+  const n = pts.length; if (n < 2) return;
+  const d = (i,j) => Math.abs(pts[i][0]-pts[j][0]) + Math.abs(pts[i][1]-pts[j][1]);
+  const inT = new Set([0]), edges = [];
+  while (inT.size < n){
+    let best = null;
+    for (const i of inT) for (let j = 0; j < n; j++) if (!inT.has(j) && (!best || d(i,j) < best[2])) best = [i,j,d(i,j)];
+    inT.add(best[1]); edges.push(best);
+  }
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (d(i,j) < 16 && r() < extra) edges.push([i,j]);
+  for (const [i,j] of edges) carveL(fl, w, pts[i], pts[j], r);
+}
+function carveL(fl, w, a, b, r){
+  let [x,y] = a; const [tx,ty] = b; const set = () => { fl.cor[y*w+x] = 1; };
+  set();
+  if (r() < .5){ while (x !== tx){ x += Math.sign(tx-x); set(); } while (y !== ty){ y += Math.sign(ty-y); set(); } }
+  else { while (y !== ty){ y += Math.sign(ty-y); set(); } while (x !== tx){ x += Math.sign(tx-x); set(); } }
+}
+function genRooms(r, w, h, forced, dens){
+  const fl = newFloor(w,h,"rooms"), R = fl.rooms;
+  const fits = (x,y,rw,rh) => x >= 1 && y >= 1 && x + rw <= w - 1 && y + rh <= h - 1 &&
+    R.every(q => x >= q.x+q.w+2 || x+rw+2 <= q.x || y >= q.y+q.h+2 || y+rh+2 <= q.y);
+  for (const c of forced){
+    if (R.some(q => inRoom(q,c.x,c.y))) continue;
+    for (let k = 0; k < 40; k++){
+      const rw = ri(r,4,7), rh = ri(r,4,6);
+      const x = clamp(c.x - ri(r,1,rw-2), 1, w-1-rw), y = clamp(c.y - ri(r,1,rh-2), 1, h-1-rh);
+      if (fits(x,y,rw,rh) || k === 39){ R.push({x,y,w:rw,h:rh,name:""}); break; }
+    }
+  }
+  const n = Math.max(3, Math.round(w*h/140*dens));
+  for (let t = 0; t < 900 && R.length < n; t++){
+    const rw = ri(r,3,9), rh = ri(r,3,7), x = ri(r,1,w-rw-1), y = ri(r,1,h-rh-1);
+    if (fits(x,y,rw,rh)) R.push({x,y,w:rw,h:rh,name:""});
+  }
+  connect(fl, w, R.map(q => [q.x + (q.w>>1), q.y + (q.h>>1)]), r, .12);
+  // 大きい部屋には仕切りの壁を少し
+  for (const q of R) if (q.w >= 8 && q.h >= 6 && r() < .45){
+    const x = q.x + ri(r, 3, q.w - 4), gap = q.y + ri(r, 1, q.h - 2);
+    for (let y = q.y + 1; y < q.y + q.h - 1; y++) if (Math.abs(y - gap) > 0) fl.wall[y*w+x] = 1;
+  }
+  return fl;
+}
+function genMaze(r, w, h, dens, withRooms){
+  const fl = newFloor(w,h,withRooms ? "mix" : "maze");
+  const cw = (w-1)>>1, ch = (h-1)>>1, seen = new Uint8Array(cw*ch);
+  const open = (x,y) => { fl.cor[y*w+x] = 1; };
+  const st = [[ri(r,0,cw-1), ri(r,0,ch-1)]]; seen[st[0][1]*cw+st[0][0]] = 1; open(st[0][0]*2+1, st[0][1]*2+1);
+  while (st.length){
+    const [i,j] = st[st.length-1];
+    const nb = [[1,0],[-1,0],[0,1],[0,-1]].map(([a,b]) => [i+a,j+b]).filter(([a,b]) => a >= 0 && b >= 0 && a < cw && b < ch && !seen[b*cw+a]);
+    if (!nb.length){ st.pop(); continue; }
+    const [a,b] = nb[Math.floor(r()*nb.length)];
+    seen[b*cw+a] = 1; open(i+a+1, j+b+1); open(a*2+1, b*2+1); st.push([a,b]);
+  }
+  const loops = Math.round(cw*ch*.05*dens);
+  for (let k = 0; k < loops; k++){
+    const x = ri(r,1,w-2), y = ri(r,1,h-2);
+    if ((x + y) % 2 === 1 && ((x % 2 === 0 && fl.cor[y*w+x-1] && fl.cor[y*w+x+1]) || (y % 2 === 0 && fl.cor[(y-1)*w+x] && fl.cor[(y+1)*w+x]))) open(x,y);
+  }
+  if (withRooms){
+    const n = Math.max(2, Math.round(w*h/380*dens));
+    for (let t = 0; t < 400 && fl.rooms.length < n; t++){
+      const rw = ri(r,1,3)*2+1, rh = ri(r,1,2)*2+1, x = ri(r,0,(w-rw-1)>>1)*2+1, y = ri(r,0,(h-rh-1)>>1)*2+1;
+      if (fl.rooms.every(q => x >= q.x+q.w+1 || x+rw+1 <= q.x || y >= q.y+q.h+1 || y+rh+1 <= q.y)) fl.rooms.push({x,y,w:rw,h:rh,name:""});
+    }
+  }
+  return fl;
+}
+function walkFl(fl, w, h){ const g = new Uint8Array(w*h); for (let i = 0; i < g.length; i++) if (fl.cor[i]) g[i] = 1;
+  for (const q of fl.rooms) for (let y = q.y; y < q.y+q.h; y++) for (let x = q.x; x < q.x+q.w; x++) g[y*w+x] = 1;
+  for (let i = 0; i < g.length; i++) if (fl.wall[i]) g[i] = 0; return g; }
+function ensureReach(fl, w, h, cells, r){   // 階段などの場所が床でなければ、いちばん近い床まで通路をつなぐ
+  for (const c of cells){
+    const g = walkFl(fl,w,h); if (g[c.y*w+c.x]) continue;
+    let best = null;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (g[y*w+x]){ const d = Math.abs(x-c.x)+Math.abs(y-c.y); if (!best || d < best[2]) best = [x,y,d]; }
+    fl.cor[c.y*w+c.x] = 1; if (best) carveL(fl, w, [c.x,c.y], [best[0],best[1]], r);
+    for (let i = 0; i < fl.wall.length; i++) if (fl.wall[i] && fl.cor[i] && !fl.rooms.some(q => inRoom(q, i % w, i / w | 0))) fl.wall[i] = 0;
+  }
+  // 仕切りの壁で道がふさがらないように、ふさがった所の壁は外す
+  const g = walkFl(fl,w,h); const s = g.findIndex(v => v);
+  if (s >= 0){
+    const seen = new Uint8Array(w*h), q = [s]; seen[s] = 1;
+    while (q.length){ const i = q.pop(), x = i % w, y = i / w | 0;
+      for (const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){ const j = (y+b)*w+x+a; if (x+a >= 0 && x+a < w && y+b >= 0 && y+b < h && g[j] && !seen[j]){ seen[j] = 1; q.push(j); } } }
+    if (g.some((v,i) => v && !seen[i])) fl.wall.fill(0);
+  }
+}
+// 建物の間取り：外形の四角を壁で区切り、区切りごとに扉を1つ開ける
+function genBuild(r, w, h, dens){
+  const fl = newFloor(w,h,"build"), m = 3, leaves = [], splits = [];
+  const minS = dens > 1.2 ? 3 : dens < .9 ? 5 : 4;
+  (function split(x, y, rw, rh, d){
+    const canV = rw >= minS*2+1, canH = rh >= minS*2+1;
+    if ((!canV && !canH) || (d > 1 && rw*rh < 70/dens && r() < .5)){ leaves.push({x, y, w:rw, h:rh, name:""}); return; }
+    if (canV && (!canH || rw > rh || (rw === rh && r() < .5))){
+      const c = ri(r, minS, rw-minS-1); splits.push({v:1, p:x+c, a:y, b:y+rh-1}); split(x,y,c,rh,d+1); split(x+c+1,y,rw-c-1,rh,d+1);
+    } else {
+      const c = ri(r, minS, rh-minS-1); splits.push({v:0, p:y+c, a:x, b:x+rw-1}); split(x,y,rw,c,d+1); split(x,y+c+1,rw,rh-c-1,d+1);
+    }
+  })(m, m, w - 2*m, h - 2*m, 0);
+  fl.rooms = leaves;
+  const inR = (x,y) => leaves.some(q => inRoom(q,x,y));
+  for (const s of splits){
+    const c = [];
+    for (let t = s.a; t <= s.b; t++) if (s.v ? inR(s.p-1,t) && inR(s.p+1,t) : inR(t,s.p-1) && inR(t,s.p+1)) c.push(t);
+    if (c.length){ const t = c[Math.floor(r()*c.length)]; fl.cor[s.v ? t*w+s.p : s.p*w+t] = 1; }
+  }
+  return fl;
+}
+function genFloor(style, r, w, h, forced, dens){
+  const fl = style === "build" ? genBuild(r,w,h,dens) : style === "rooms" ? genRooms(r,w,h,forced,dens) : genMaze(r,w,h,dens,style === "mix");
+  ensureReach(fl, w, h, forced, r);
+  return fl;
+}
+
+/* ---------- 自動生成：縦構造（横から見た図） ---------- */
+function genSide(r, w, h, dens){
+  const fl = newFloor(w,h,"side","side"), L = Math.floor((h - 2) / 4);
+  const open = (x,y) => { fl.cor[y*w+x] = 1; };
+  const isOpen = (x,y) => fl.cor[y*w+x] || fl.rooms.some(q => inRoom(q,x,y));
+  for (let k = 0; k < L; k++){
+    const top = 1 + 4*k, R = [], n = clamp(Math.round(ri(r,1,3) * dens), 1, 4);
+    for (let t = 0; t < 200 && R.length < n; t++){
+      const rw = ri(r,4,10), x = ri(r,1,w-rw-1);
+      if (R.every(q => x >= q.x+q.w+2 || x+rw+2 <= q.x)) R.push({x, y:top, w:rw, h:3, name:""});
+    }
+    R.sort((a,b) => a.x - b.x);
+    for (let i = 0; i + 1 < R.length; i++) for (let x = R[i].x + R[i].w; x < R[i+1].x; x++){ open(x, top+1); open(x, top+2); }
+    fl.rooms.push(...R);
+  }
+  for (let k = 0; k + 1 < L; k++){
+    const top = 1 + 4*k, low = top + 4;
+    let cand = []; for (let x = 1; x < w-1; x++) if (isOpen(x, top+2) && isOpen(x, low+2)) cand.push(x);
+    let x;
+    if (cand.length) x = cand[Math.floor(r()*cand.length)];
+    else {
+      const up = []; for (let xx = 1; xx < w-1; xx++) if (isOpen(xx, top+2)) up.push(xx);
+      x = up[Math.floor(r()*up.length)];
+      let near = null; for (let xx = 1; xx < w-1; xx++) if (isOpen(xx, low+2) && (near == null || Math.abs(xx-x) < Math.abs(near-x))) near = xx;
+      for (let xx = Math.min(x,near); xx <= Math.max(x,near); xx++){ open(xx, low+1); open(xx, low+2); }
+    }
+    for (let y = top + 2; y <= low + 2; y++) fl.lad[y*w+x] = 1;
+  }
+  // 落ちるだけの穴。穴の先へ行けなくなる場所には開けない
+  const base = sideLost(fl, w, h);
+  for (let k = 0; k + 1 < L; k++){
+    if (r() >= .35 * dens) continue;
+    const top = 1 + 4*k, low = top + 4, holes = [];
+    for (let xx = 1; xx < w-1; xx++) if (!fl.lad[(top+3)*w+xx] && !fl.lad[(top+2)*w+xx] && isOpen(xx, top+2) && isOpen(xx, low)) holes.push(xx);
+    shuffle(r, holes);
+    for (const xx of holes.slice(0, 6)){ open(xx, top+3); if (sideLost(fl, w, h) <= base) break; fl.cor[(top+3)*w+xx] = 0; }
+  }
+  return fl;
+}
+// 縦の図だけで、いちばん上の立てる場所から行けない「立てる場所」の数
+function sideLost(fl, w, h){
+  const g = new Uint8Array(w*h);
+  for (let i = 0; i < g.length; i++) if (fl.cor[i]) g[i] = 2;
+  for (const q of fl.rooms) for (let y = q.y; y < q.y+q.h; y++) for (let x = q.x; x < q.x+q.w; x++) g[y*w+x] = 1;
+  for (let i = 0; i < g.length; i++){ if (fl.wall && fl.wall[i]) g[i] = 0; if (fl.lad && fl.lad[i]) g[i] = 3; }
+  const op = (x,y) => x >= 0 && y >= 0 && x < w && y < h && g[y*w+x] > 0;
+  const sup = (x,y) => !op(x,y+1) || g[y*w+x] === 3 || g[(y+1)*w+x] === 3;
+  const stand = []; for (let i = 0; i < g.length; i++) if (g[i] && sup(i % w, i / w | 0)) stand.push(i);
+  if (!stand.length) return 0;
+  const seen = new Uint8Array(w*h), q = [stand[0]]; seen[stand[0]] = 1;
+  while (q.length){
+    const i = q.pop(), x = i % w, y = i / w | 0, nb = [];
+    if (!sup(x,y)) nb.push([x,y+1]);
+    else { nb.push([x+1,y],[x-1,y],[x,y+1]); if (g[i] === 3 || (y > 0 && g[i-w] === 3)) nb.push([x,y-1]); }
+    for (const [a,b] of nb) if (op(a,b) && !seen[b*w+a]){ seen[b*w+a] = 1; q.push(b*w+a); }
+  }
+  return stand.filter(i => !seen[i]).length;
+}
+function standCells(f){
+  const g = grid(f), out = [];
+  for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++){ const v = g[y*S.w+x]; if (v && v !== 3 && supported(g,x,y)) out.push(y*S.w+x); }
+  return out;
+}
+function populateSide(f, r, dens, o = {}){
+  const w = S.w, fl = S.floors[f];
+  const occ = new Set(objectsOn(f).map(q => q.x+","+q.y));
+  const put = (t,x,y,k) => { if (isB() && B_HIDE.has(t)) return; const ob = {t,f,x,y}; if (k) ob.k = k; if (t === "boss") ob.a = 1; S.objects.push(ob); occ.add(x+","+y); };
+  const cells = standCells(f).filter(i => !occ.has(i%w+","+(i/w|0)));
+  const g = grid(f);
+  const byY = [...cells].sort((a,b) => (a/w|0) - (b/w|0) || a % w - b % w);
+  const take = i => { const k = cells.indexOf(i); if (k >= 0) cells.splice(k,1); return i; };
+  const topCell = () => byY.find(i => cells.includes(i)), botCell = () => [...byY].reverse().find(i => cells.includes(i));
+  if (o.entry && !S.objects.some(q => q.t === "entry")){ const i = take(topCell()); put("entry", i%w, i/w|0); }
+  for (const L of (o.links || [])){ const i = take(L.where === "top" ? topCell() : botCell()); if (i != null) put("link", i%w, i/w|0, L.k); }
+  if (o.boss && !isB()){
+    const deep = fl.rooms.reduce((a,q) => !a || q.y > a.y || (q.y === a.y && q.w > a.w) ? q : a, null);
+    if (deep){ deep.name = fixed("deep"); const x = deep.x + (deep.w>>1), y = deep.y + deep.h - 1; if (!occ.has(x+","+y)){ take(y*w+x); put("boss", x, y); } }
+  }
+  const pick = list => { if (!list.length) return null; const i = list[Math.floor(r()*list.length)]; take(i); return i; };
+  const k = cells.length / 40 * dens;
+  for (let n = 0; n < Math.max(1, Math.round(k*.6)); n++){ const i = pick(cells.filter(c => g[c] === 1)); if (i != null) put("chest", i%w, i/w|0); }
+  for (let n = 0; n < Math.max(1, Math.round(k*.8)); n++){ const i = pick(cells); if (i != null) put("enemy", i%w, i/w|0); }
+  for (let n = 0; n < Math.round(k*.4); n++){ const i = pick(cells.filter(c => g[c] === 2)); if (i != null) put("trap", i%w, i/w|0); }
+  nameRooms(f, r, null);
+}
+
+/* ---------- 置物（平面） ---------- */
+function bfs(g, s){ const d = new Int32Array(S.w*S.h).fill(-1), q = [s]; d[s] = 0;
+  for (let k = 0; k < q.length; k++){ const i = q[k], x = i % S.w, y = (i / S.w) | 0;
+    for (const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx = x+a, ny = y+b; if (inb(nx,ny) && g[ny*S.w+nx] && d[ny*S.w+nx] < 0){ d[ny*S.w+nx] = d[i]+1; q.push(ny*S.w+nx); } } }
+  return d; }
+function nameRooms(f, r, startRoom){
+  const used = new Set(S.floors.flatMap(fl2 => fl2.rooms.map(q => q.name)));
+  const pool = shuffle(r, (isB() ? NAMES_B : NAMES).filter(n => !used.has(n)));
+  let n = 1;
+  for (const q of S.floors[f].rooms) if (!q.name){
+    q.name = (q === startRoom && S.objects.some(o => o.t === "entry" && o.f === f && inRoom(q,o.x,o.y))) ? fixed("start") : pool.pop();
+    while (!q.name){ const c = fixed("small") + n++; if (!used.has(c)) q.name = c; }
+  }
+}
+function populate(f, r, dens, last, boss){
+  const fl = S.floors[f], R = fl.rooms, w = S.w;
+  const up = objectsOn(f).find(o => o.t === "up");
+  const needEntry = !S.objects.some(o => o.t === "entry");   // 入口がどこにも無ければ、この階に置く
+  let door = null;   // 建物の玄関は、いちばん南の部屋の外壁に開ける
+  if (isB() && needEntry && R.length){
+    const q = R.reduce((a,b) => b.y + b.h > a.y + a.h ? b : a);
+    if (q.y + q.h < S.h){ door = (q.y + q.h)*w + q.x + (q.w>>1); fl.cor[door] = 1; fl.wall[door] = 0; }
+  }
+  const g = grid(f);
+  const occ = new Set(objectsOn(f).map(o => o.x+","+o.y));
+  const put = (t,x,y) => { if (isB() && B_HIDE.has(t)) return; const ob = {t,f,x,y}; if (t === "boss") ob.a = 1; S.objects.push(ob); occ.add(x+","+y); };
+  const cells = []; for (let i = 0; i < g.length; i++) if (g[i]) cells.push(i);
+  let start;
+  if (door != null) start = door;
+  else if (up && !needEntry) start = up.y*w + up.x;
+  else if (R.length) start = (R[0].y + (R[0].h>>1))*w + R[0].x + (R[0].w>>1);
+  else { let best = null; for (const i of cells){ const d = Math.abs(i % w - w/2) + (S.h - (i / w | 0)) * 2; if (!best || d < best[1]) best = [i,d]; } start = best[0]; }
+  if (!g[start]) start = cells[0];
+  if (needEntry && occ.has(start % w + "," + (start / w | 0))) start = cells.find(i => !occ.has(i % w + "," + (i / w | 0))) ?? start;
+  if (needEntry) put("entry", start % w, start / w | 0);
+  const dist = bfs(g, start);
+  const startRoom = R.find(q => inRoom(q, start % w, start / w | 0));
+  const far = list => list.filter(i => !occ.has(i%w+","+(i/w|0))).sort((a,b) => dist[b]-dist[a])[0];
+  if (!last && !S.objects.some(o => o.t === "down" && o.f === f)){
+    const rc = cells.filter(i => g[i] === 1 && !(startRoom && inRoom(startRoom, i%w, i/w|0)));
+    const i = far(rc.length ? rc : cells); if (i != null) put("down", i % w, i / w | 0);
+  }
+  if (boss && !isB()){
+    let bossRoom = null;
+    if (R.length > 1) bossRoom = R.filter(q => q !== startRoom).sort((a,b) => dist[(b.y+(b.h>>1))*w+b.x+(b.w>>1)] - dist[(a.y+(a.h>>1))*w+a.x+(a.w>>1)])[0];
+    const cx = bossRoom && bossRoom.x+(bossRoom.w>>1), cy = bossRoom && bossRoom.y+(bossRoom.h>>1);
+    if (bossRoom && g[cy*w+cx]){ bossRoom.name = fixed("deep"); if (!occ.has(cx+","+cy)) put("boss",cx,cy); }
+    else { const i = far(cells); if (i != null) put("boss", i % w, i / w | 0); }
+  }
+  const free = list => { const a = list.filter(i => !occ.has(i%w+","+(i/w|0)) && i !== start); return a.length ? a[Math.floor(r()*a.length)] : null; };
+  const dead = cells.filter(i => { const x = i % w, y = i / w | 0; return g[i] === 2 && [[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b]) => inb(x+a,y+b) && g[(y+b)*w+x+a]).length === 1; });
+  const roomCells = cells.filter(i => g[i] === 1), corCells = cells.filter(i => g[i] === 2);
+  const k = cells.length / 120 * dens;
+  for (let n = 0; n < Math.max(1, Math.round(k*.6)); n++){ const i = free(dead.length > n ? dead : roomCells.length ? roomCells : cells); if (i != null) put("chest", i%w, i/w|0); }
+  for (let n = 0; n < Math.max(1, Math.round(k*.8)); n++){ const i = free(cells); if (i != null) put("enemy", i%w, i/w|0); }
+  for (let n = 0; n < Math.round(k*.4); n++){ const i = free(corCells.length ? corCells : cells); if (i != null) put("trap", i%w, i/w|0); }
+  for (const q of R) if (q.w >= 7 && q.h >= 6) for (const [x,y] of [[q.x+1,q.y+1],[q.x+q.w-2,q.y+1],[q.x+1,q.y+q.h-2],[q.x+q.w-2,q.y+q.h-2]]) if (g[y*w+x] && !occ.has(x+","+y)) put("pillar",x,y);
+  nameRooms(f, r, startRoom);
+}
+function freeRoomCell(f, r){
+  const g = grid(f), occ = new Set(objectsOn(f).map(o => o.x+","+o.y)), w = S.w;
+  const c = []; for (let i = 0; i < g.length; i++) if (g[i] === 1 && !occ.has(i%w+","+(i/w|0))) c.push(i);
+  const all = c.length ? c : [...g.keys()].filter(i => g[i] && !occ.has(i%w+","+(i/w|0)));
+  const i = all[Math.floor(r()*all.length)]; return {x:i%w, y:i/w|0};
+}
+const emptyFloor = f => { const fl = S.floors[f]; return !fl.rooms.length && !fl.cor.some(v => v) && !(fl.lad || []).some(v => v); };
+function prevPlan(f){ for (let g = f - 1; g >= 0; g--) if (!isSide(g)) return g; return -1; }
+function newLinkKey(){ const used = new Set(S.objects.filter(o => o.t === "link").map(o => o.k)); let n = 0; while (used.has(String.fromCharCode(65+n))) n++; return String.fromCharCode(65+n); }
+function linkCell(f, r){   // 連絡口を置く場所（縦の図はいちばん下の立てる場所）
+  if (!isSide(f)) return freeRoomCell(f, r);
+  const occ = new Set(objectsOn(f).map(o => o.x+","+o.y)), c = standCells(f).filter(i => !occ.has(i%S.w+","+(i/S.w|0)));
+  const i = c.sort((a,b) => (b/S.w|0) - (a/S.w|0))[0];
+  return i == null ? null : {x:i%S.w, y:i/S.w|0};
+}
+// いまの図だけを自動で作る。前の図があれば、階段（なければ連絡口）で自動でつなぐ
+function genThis(f, style, dens){
+  const r = rng32((Math.random() * 1e9) | 0), side = isSide(f);
+  if (f > 0){
+    const pp = side ? -1 : prevPlan(f), p = f - 1;
+    if (pp >= 0 && !emptyFloor(pp)){
+      if (!S.objects.some(o => o.t === "down" && o.f === pp)){ const c = freeRoomCell(pp, r); S.objects.push({t:"down", f:pp, x:c.x, y:c.y}); }
+    } else if (pp < 0 && !side && nextPlan(f) >= 0){
+      // 上に足した階：下の階へ下りる階段を、下の階の床の上に置く（下の（b）で置く）
+    } else if (!emptyFloor(p) && !S.objects.some(o => o.f === f && o.t === "link")){
+      const c = linkCell(p, r);
+      if (c){ const k = newLinkKey(); S.objects.push({t:"link", f:p, x:c.x, y:c.y, k});
+        S.objects.push({t:"link", f, x:ri(r,1,(S.w-3)>>1)*2+1, y:ri(r,1,(S.h-3)>>1)*2+1, k}); }
+    }
+  }
+  const np = side ? -1 : nextPlan(f);   // （b）下の階がもうあるなら、その床の上へ下りる階段を置く
+  if (np >= 0 && !emptyFloor(np) && !S.objects.some(o => o.t === "down" && o.f === f)){
+    const c = freeRoomCell(np, r); S.objects.push({t:"down", f, x:c.x, y:c.y});
+  }
+  regenFloor(f, style, dens, r);
+  // 自動で置いたボスは、いちばん新しい最後の図にだけ残す
+  if (S.objects.some(o => o.t === "boss" && o.f === f)){
+    S.objects = S.objects.filter(o => !(o.t === "boss" && o.a && o.f !== f));
+    S.floors.forEach((fl,g) => { if (g === f) return; let ch = false;
+      for (const q of fl.rooms) if (isFixed(q.name, "deep") && !S.objects.some(o => o.t === "boss" && o.f === g && inRoom(q,o.x,o.y))){ q.name = ""; ch = true; }
+      if (ch) nameRooms(g, r, null); });
+  }
+}
+function regenFloor(f, style, dens, r){
+  r = r || rng32((Math.random() * 1e9) | 0);
+  const name = S.floors[f].name;
+  if (isSide(f)){
+    const links = S.objects.filter(o => o.f === f && o.t === "link").map(o => o.k);
+    S.objects = S.objects.filter(o => o.f !== f);
+    S.floors[f] = genSide(r, S.w, S.h, dens); S.floors[f].name = name;
+    populateSide(f, r, dens, {entry:!S.objects.some(o => o.t === "entry"), boss:f === S.floors.length - 1,
+      links:links.map((k,i) => ({k, where:i === 0 ? "top" : "bottom"}))});
+    return;
+  }
+  const keep = S.objects.filter(o => (o.t === "down" && (o.f === f || nextPlan(o.f) === f)) || (o.t === "link" && o.f === f));
+  S.objects = S.objects.filter(o => o.f !== f || o.t === "down" || o.t === "link");
+  S.floors[f] = genFloor(style, r, S.w, S.h, keep.map(o => ({x:o.x, y:o.y})), dens);
+  S.floors[f].name = name;
+  // ボスは、いちばん上かいちばん下の階で、入口のある階とは別の階に
+  const plans = S.floors.filter(x => x.view !== "side").length, end = nextPlan(f) === -1 || prevPlan(f) === -1;
+  populate(f, r, dens, nextPlan(f) === -1, end && (plans === 1 || S.objects.some(o => o.t === "entry" && o.f !== f)));
+}
+
+/* ---------- つながりチェック ---------- */
+const D4 = [[1,0],[-1,0],[0,1],[0,-1]];
+function moves(G, f, x, y){
+  const g = G[f], w = S.w, op = (a,b) => inb(a,b) && g[b*w+a] > 0;
+  if (!isSide(f)) return D4.map(([a,b]) => [x+a, y+b]).filter(([a,b]) => op(a,b));
+  if (!supported(g, x, y)) return op(x, y+1) ? [[x, y+1]] : [];   // 支えがなければ落ちるだけ
+  const out = [[x+1,y],[x-1,y],[x,y+1]].filter(([a,b]) => op(a,b));
+  if ((g[y*w+x] === 3 || (inb(x,y-1) && g[(y-1)*w+x] === 3)) && op(x, y-1)) out.push([x, y-1]);
+  return out;
+}
+const counts = (G, f, i) => G[f][i] && (!isSide(f) || G[f][i] === 3 || supported(G[f], i % S.w, i / S.w | 0));
+function analyze(){
+  const G = S.floors.map((_,f) => grid(f)), V = G.map(g => new Uint8Array(g.length));
+  const entry = S.objects.find(o => o.t === "entry");
+  const res = {G, V, noEntry:!entry, bad:0, badObj:0, per:G.map(() => 0)};
+  if (entry && inb(entry.x, entry.y) && G[entry.f][entry.y*S.w+entry.x]){
+    const jump = new Map(), add = (a,b) => { if (!jump.has(a)) jump.set(a, []); jump.get(a).push(b); };
+    for (const o of S.objects){
+      if (o.t === "down"){ const n = nextPlan(o.f); if (n >= 0){ add(o.f+","+o.x+","+o.y, [n,o.x,o.y]); add(n+","+o.x+","+o.y, [o.f,o.x,o.y]); } }
+      if (o.t === "link") for (const p of S.objects) if (p !== o && p.t === "link" && p.k === o.k) add(o.f+","+o.x+","+o.y, [p.f,p.x,p.y]);
+    }
+    const q = [[entry.f, entry.x, entry.y]]; V[entry.f][entry.y*S.w+entry.x] = 1;
+    while (q.length){
+      const [f,x,y] = q.pop();
+      const nb = moves(G, f, x, y).map(([a,b]) => [f,a,b]).concat(jump.get(f+","+x+","+y) || []);
+      for (const [nf,nx,ny] of nb){ if (!inb(nx,ny)) continue; const i = ny*S.w+nx; if (G[nf][i] && !V[nf][i]){ V[nf][i] = 1; q.push([nf,nx,ny]); } }
+    }
+  }
+  G.forEach((g,f) => { for (let i = 0; i < g.length; i++) if (counts(G,f,i) && !V[f][i]){ res.bad++; res.per[f]++; } });
+  for (const o of S.objects) if (entry && inb(o.x,o.y) && !V[o.f][o.y*S.w+o.x]) res.badObj++;
+  return res;
+}
+
+/* ---------- 描画 ---------- */
+function drawObj(ctx, t, px, py, cs, k){
+  const o = OBJ[t], cx = px + cs/2, cy = py + cs/2, rr = cs*.38;
+  const font = s => `bold ${Math.round(s)}px "Noto Sans JP","Yu Gothic UI",sans-serif`;
+  ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (t === "pillar"){ ctx.fillStyle = o.col; ctx.beginPath(); ctx.arc(cx,cy,rr*.8,0,7); ctx.fill(); ctx.strokeStyle = C.room; ctx.lineWidth = Math.max(1,cs*.06); ctx.beginPath(); ctx.arc(cx,cy,rr*.4,0,7); ctx.stroke(); ctx.restore(); return; }
+  if (t === "link"){
+    ctx.fillStyle = "#0b2747"; ctx.strokeStyle = o.col; ctx.lineWidth = Math.max(1.5, cs*.08);
+    ctx.beginPath(); ctx.arc(cx,cy,rr*1.1,0,7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,rr*.75,0,7); ctx.stroke();
+    if (cs >= 10){ ctx.fillStyle = o.col; ctx.font = font(cs*.42); ctx.fillText(k || "?", cx, cy + cs*.02); }
+    ctx.restore(); return;
+  }
+  if (t === "down" || t === "up"){
+    ctx.fillStyle = "rgba(255,201,108,.18)"; ctx.fillRect(px+1,py+1,cs-2,cs-2);
+    ctx.strokeStyle = o.col; ctx.lineWidth = Math.max(1,cs*.05);
+    for (let n = 1; n < 5; n++){ ctx.beginPath(); ctx.moveTo(px+cs*.12, py+cs*n/5); ctx.lineTo(px+cs*.88, py+cs*n/5); ctx.stroke(); }
+    ctx.strokeRect(px+cs*.1, py+cs*.1, cs*.8, cs*.8);
+    if (cs >= 13){ ctx.fillStyle = o.col; ctx.beginPath(); ctx.arc(cx,cy,rr*.75,0,7); ctx.fill(); ctx.fillStyle = "#0b2747"; ctx.font = font(cs*.44); ctx.fillText(och(t), cx, cy + cs*.02); }
+    ctx.restore(); return;
+  }
+  ctx.fillStyle = "#0b2747"; ctx.strokeStyle = o.col; ctx.lineWidth = Math.max(1.5, cs*.09);
+  ctx.beginPath();
+  if (t === "chest") ctx.rect(cx-rr, cy-rr*.8, rr*2, rr*1.6);
+  else if (t === "trap"){ ctx.moveTo(cx,cy-rr); ctx.lineTo(cx+rr,cy+rr*.8); ctx.lineTo(cx-rr,cy+rr*.8); ctx.closePath(); }
+  else if (t === "boss"){ ctx.moveTo(cx,cy-rr*1.1); ctx.lineTo(cx+rr*1.1,cy); ctx.lineTo(cx,cy+rr*1.1); ctx.lineTo(cx-rr*1.1,cy); ctx.closePath(); }
+  else ctx.arc(cx,cy,rr,0,7);
+  ctx.fill(); ctx.stroke();
+  if (och(t) && cs >= 13){ ctx.fillStyle = o.col; ctx.font = font(cs*(t === "trap" ? .36 : .44)); ctx.fillText(och(t), cx, cy + (t === "trap" ? cs*.08 : cs*.02)); }
+  ctx.restore();
+}
+function drawLadder(ctx, px, py, cs){
+  ctx.save(); ctx.strokeStyle = C.amber; ctx.lineWidth = Math.max(1.5, cs*.08);
+  ctx.beginPath(); ctx.moveTo(px+cs*.25, py); ctx.lineTo(px+cs*.25, py+cs); ctx.moveTo(px+cs*.75, py); ctx.lineTo(px+cs*.75, py+cs);
+  for (const t of [.25,.75]){ ctx.moveTo(px+cs*.25, py+cs*t); ctx.lineTo(px+cs*.75, py+cs*t); }
+  ctx.stroke(); ctx.restore();
+}
+function drawPlan(ctx, f, cs, ox, oy, opt = {}){
+  const w = S.w, h = S.h, g = A ? A.G[f] : grid(f), fl = S.floors[f], side = isSide(f), wl = fl.wall || [];
+  const at = (x,y) => inb(x,y) ? g[y*w+x] : 0;
+  ctx.fillStyle = C.rock; ctx.fillRect(ox, oy, w*cs, h*cs);
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= w; x++){ ctx.strokeStyle = x % 5 ? C.grid : C.grid5; ctx.beginPath(); ctx.moveTo(ox+x*cs+.5, oy); ctx.lineTo(ox+x*cs+.5, oy+h*cs); ctx.stroke(); }
+  for (let y = 0; y <= h; y++){ ctx.strokeStyle = y % 5 ? C.grid : C.grid5; ctx.beginPath(); ctx.moveTo(ox, oy+y*cs+.5); ctx.lineTo(ox+w*cs, oy+y*cs+.5); ctx.stroke(); }
+  const np = side ? -1 : nextPlan(f);
+  if (opt.ghost && np >= 0){
+    const gl = A ? A.G[np] : grid(np); ctx.fillStyle = "rgba(130,180,240,.13)";
+    for (let i = 0; i < gl.length; i++) if (gl[i]) ctx.fillRect(ox+(i%w)*cs, oy+(i/w|0)*cs, cs, cs);
+  }
+  for (let i = 0; i < g.length; i++){
+    if (g[i]){ ctx.fillStyle = g[i] === 1 ? C.room : C.corr; ctx.fillRect(ox+(i%w)*cs, oy+(i/w|0)*cs, cs, cs); }
+    else if (wl[i] && (fl.cor[i] || roomAt(f, i % w, i / w | 0))){ ctx.fillStyle = C.block; ctx.fillRect(ox+(i%w)*cs, oy+(i/w|0)*cs, cs, cs); }   // 描いた壁は少し明るく
+  }
+  if (A && !A.noEntry){ ctx.fillStyle = C.bad; for (let i = 0; i < g.length; i++) if (counts(A.G,f,i) && !A.V[f][i]) ctx.fillRect(ox+(i%w)*cs, oy+(i/w|0)*cs, cs, cs); }
+  // 壁の線
+  ctx.strokeStyle = C.wall; ctx.lineWidth = Math.max(2, cs*.16); ctx.lineCap = "square"; ctx.beginPath();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+    if (!g[y*w+x]) continue; const px = ox+x*cs, py = oy+y*cs;
+    if (!at(x,y-1)){ ctx.moveTo(px,py); ctx.lineTo(px+cs,py); }
+    if (!at(x,y+1)){ ctx.moveTo(px,py+cs); ctx.lineTo(px+cs,py+cs); }
+    if (!at(x-1,y)){ ctx.moveTo(px,py); ctx.lineTo(px,py+cs); }
+    if (!at(x+1,y)){ ctx.moveTo(px+cs,py); ctx.lineTo(px+cs,py+cs); }
+  }
+  ctx.stroke();
+  if (!side){   // 扉（通路と部屋の境）
+    ctx.strokeStyle = C.door; ctx.lineWidth = Math.max(2, cs*.14); ctx.lineCap = "butt"; ctx.beginPath();
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+      if (g[y*w+x] !== 2) continue; const px = ox+x*cs, py = oy+y*cs;
+      if (at(x,y-1) === 1 && at(x-1,y) !== 1 && at(x+1,y) !== 1){ ctx.moveTo(px+cs*.2,py); ctx.lineTo(px+cs*.8,py); }
+      if (at(x,y+1) === 1 && at(x-1,y) !== 1 && at(x+1,y) !== 1){ ctx.moveTo(px+cs*.2,py+cs); ctx.lineTo(px+cs*.8,py+cs); }
+      if (at(x-1,y) === 1 && at(x,y-1) !== 1 && at(x,y+1) !== 1){ ctx.moveTo(px,py+cs*.2); ctx.lineTo(px,py+cs*.8); }
+      if (at(x+1,y) === 1 && at(x,y-1) !== 1 && at(x,y+1) !== 1){ ctx.moveTo(px+cs,py+cs*.2); ctx.lineTo(px+cs,py+cs*.8); }
+    }
+    ctx.stroke();
+  }
+  for (let i = 0; i < g.length; i++) if (g[i] === 3) drawLadder(ctx, ox+(i%w)*cs, oy+(i/w|0)*cs, cs);
+  for (const o of objectsOn(f)) drawObj(ctx, o.t, ox+o.x*cs, oy+o.y*cs, cs, o.k);
+  fl.rooms.forEach((q,i) => {
+    const cx = ox + (q.x + q.w/2)*cs, cy = oy + (q.y + q.h/2)*cs, rad = clamp(cs*.42, 8, 16);
+    const fs = clamp(Math.round(cs*.5), 10, 16);
+    ctx.font = `bold ${fs}px "Noto Sans JP","Yu Gothic UI",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const showName = q.name && ctx.measureText(q.name).width < q.w*cs - 6 && q.h*cs > rad*2 + fs + 6;
+    const ny = showName ? cy - fs*.6 : cy;
+    if (opt.sel === q){ ctx.strokeStyle = C.amber; ctx.lineWidth = 3; ctx.setLineDash([8,5]); ctx.strokeRect(ox+q.x*cs-3, oy+q.y*cs-3, q.w*cs+6, q.h*cs+6); ctx.setLineDash([]); }
+    ctx.fillStyle = "#0b2747"; ctx.strokeStyle = opt.sel === q ? C.amber : C.text; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, ny, rad, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = opt.sel === q ? C.amber : C.text; ctx.font = `bold ${Math.round(rad*1.05)}px "Noto Sans JP","Yu Gothic UI",sans-serif`;
+    ctx.fillText(String(i+1), cx, ny + 1);
+    if (showName){ ctx.font = `bold ${fs}px "Noto Sans JP","Yu Gothic UI",sans-serif`; ctx.fillStyle = C.text; ctx.fillText(q.name, cx, ny + rad + fs*.75); }
+  });
+  if (opt.marks !== false){
+    const by = oy + h*cs + 18;
+    ctx.font = `13px "Noto Sans JP","Yu Gothic UI",sans-serif`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillStyle = C.text; ctx.fillRect(ox, by, cs*5, 5); ctx.fillStyle = C.sub; ctx.fillText(T(`${5*CELL_M} m（1マス ${CELL_M} m）`, `${5*CELL_M} m (1 cell = ${CELL_M} m)`), ox + cs*5 + 8, by + 3);
+    ctx.textAlign = "right"; ctx.fillStyle = C.amber; ctx.font = `bold 15px "Noto Sans JP",sans-serif`;
+    ctx.fillText(side ? T("横から見た図　↑ 上","Side view  ↑ Up") : T("上から見た図　↑ 北","Top view  ↑ North"), ox + w*cs, by + 3);
+  }
+}
+
+/* ---------- 画面 ---------- */
+const cv = $("#plan"), ctx = cv.getContext("2d");
+let V = {cs:20, ox:0, oy:0, W:0, H:0, dpr:1};
+function fit(){
+  const st = $("#stage"), dpr = window.devicePixelRatio || 1, W = st.clientWidth, H = st.clientHeight;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  cv.style.width = W + "px"; cv.style.height = H + "px";   // 表示の大きさを画面の大きさに固定（拡大率100%以外でずれないように）
+  const cs = Math.max(6, Math.floor(Math.min((W - 40)/S.w, (H - 70)/S.h)));
+  V = {cs, ox:Math.round((W - cs*S.w)/2), oy:Math.round((H - 30 - cs*S.h)/2), W, H, dpr};
+  draw();
+}
+function draw(){
+  ctx.setTransform(V.dpr,0,0,V.dpr,0,0);
+  ctx.fillStyle = C.bg; ctx.fillRect(0,0,V.W,V.H);
+  drawPlan(ctx, cur, V.cs, V.ox, V.oy, {ghost:$("#ghost").checked, sel:selRoom});
+  const cs = V.cs;
+  if (drag && drag.t === "room"){
+    const a = drag.start, b = drag.last, x0 = Math.min(a.x,b.x), y0 = Math.min(a.y,b.y), x1 = Math.max(a.x,b.x), y1 = Math.max(a.y,b.y);
+    ctx.fillStyle = "rgba(255,201,108,.25)"; ctx.fillRect(V.ox+x0*cs, V.oy+y0*cs, (x1-x0+1)*cs, (y1-y0+1)*cs);
+    ctx.strokeStyle = C.amber; ctx.lineWidth = 2; ctx.setLineDash([6,4]); ctx.strokeRect(V.ox+x0*cs, V.oy+y0*cs, (x1-x0+1)*cs, (y1-y0+1)*cs); ctx.setLineDash([]);
+    ctx.fillStyle = C.amber; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+    ctx.fillText(`${(x1-x0+1)*CELL_M} × ${(y1-y0+1)*CELL_M} m`, V.ox+x0*cs, V.oy+y0*cs - 4);
+  }
+  if (hover && !drag){
+    ctx.strokeStyle = tool === "erase" ? "#ff8098" : C.amber; ctx.lineWidth = 2;
+    ctx.strokeRect(V.ox+hover.x*cs+1, V.oy+hover.y*cs+1, cs-2, cs-2);
+    ctx.globalAlpha = .55;
+    if (OBJ[tool]) drawObj(ctx, tool, V.ox+hover.x*cs, V.oy+hover.y*cs, cs, "?");
+    if (tool === "ladder") drawLadder(ctx, V.ox+hover.x*cs, V.oy+hover.y*cs, cs);
+    if (tool === "wall"){ ctx.fillStyle = C.block; ctx.fillRect(V.ox+hover.x*cs, V.oy+hover.y*cs, cs, cs); }
+    ctx.globalAlpha = 1;
+  }
+}
+function cellOf(e){ const b = cv.getBoundingClientRect(); const x = Math.floor((e.clientX - b.left - V.ox)/V.cs), y = Math.floor((e.clientY - b.top - V.oy)/V.cs); return {x, y, in:inb(x,y)}; }
+function lineCells(a,b){ const out = [], n = Math.max(Math.abs(b.x-a.x), Math.abs(b.y-a.y)); let px = a.x, py = a.y;
+  for (let k = 0; k <= n; k++){ const x = Math.round(a.x + (b.x-a.x)*k/(n||1)), y = Math.round(a.y + (b.y-a.y)*k/(n||1));
+    if (x !== px && y !== py) out.push({x, y:py});   // 斜めは角を通して4方向につなぐ
+    out.push({x,y}); px = x; py = y; }
+  return out; }
+
+function paint(t, x, y){
+  const fl = S.floors[cur], i = y*S.w + x;
+  if (t === "corr"){ fl.cor[i] = 1; arr(fl,"wall")[i] = 0; }
+  else if (t === "wall"){ arr(fl,"wall")[i] = 1; arr(fl,"lad")[i] = 0; fl.cor[i] = 0; S.objects = S.objects.filter(o => !(o.f === cur && o.x === x && o.y === y)); }
+  else if (t === "ladder"){ arr(fl,"lad")[i] = 1; arr(fl,"wall")[i] = 0; }
+}
+function eraseAt(x, y, allowRoom){
+  const o = S.objects.find(q => q.f === cur && q.x === x && q.y === y);
+  if (o){ S.objects.splice(S.objects.indexOf(o), 1); return; }
+  const u = S.objects.find(q => q.t === "down" && nextPlan(q.f) === cur && q.x === x && q.y === y);
+  if (u){ S.objects.splice(S.objects.indexOf(u), 1); return; }
+  const fl = S.floors[cur], i = y*S.w + x;
+  if (fl.wall && fl.wall[i]){ fl.wall[i] = 0; return; }
+  if (fl.lad && fl.lad[i]){ fl.lad[i] = 0; return; }
+  const r = roomAt(cur, x, y);
+  if (r){ if (allowRoom){ fl.rooms.splice(fl.rooms.indexOf(r), 1);
+      for (let yy = r.y; yy < r.y+r.h; yy++) for (let xx = r.x; xx < r.x+r.w; xx++){ const j = yy*S.w+xx; fl.cor[j] = 0; arr(fl,"wall")[j] = 0; arr(fl,"lad")[j] = 0; }
+      if (selRoom === r) selRoom = null; } return; }
+  fl.cor[i] = 0;
+}
+function placeObj(t, x, y){
+  if (S.objects.some(q => q.t === "down" && nextPlan(q.f) === cur && q.x === x && q.y === y)){ toast(T("ここは上り階段です","These are the up-stairs")); return; }
+  S.objects = S.objects.filter(q => !(q.f === cur && q.x === x && q.y === y));
+  if (t === "entry") S.objects = S.objects.filter(q => q.t !== "entry");
+  const ob = {t, f:cur, x, y};
+  if (t === "down" && nextPlan(cur) < 0){ S.floors.push(newFloor(S.w,S.h)); toast(T(`${floorLabel(S.floors.length-1)} を足しました`, `Added ${floorLabel(S.floors.length-1)}`)); }
+  if (t === "link"){
+    const ends = {}; for (const q of S.objects) if (q.t === "link") ends[q.k] = (ends[q.k] || 0) + 1;
+    let k = Object.keys(ends).sort().find(q => ends[q] === 1);
+    if (k) toast(T(`連絡口 ${k} がつながりました`, `Portal ${k} is connected`));
+    else { let n = 0; while (ends[String.fromCharCode(65+n)]) n++; k = String.fromCharCode(65+n); toast(T(`連絡口 ${k}：もう1つ置くとつながります`, `Portal ${k}: place one more to connect`)); }
+    ob.k = k;
+  }
+  const fl = S.floors[cur], i = y*S.w + x;
+  if (fl.wall) fl.wall[i] = 0;
+  if (!roomAt(cur,x,y) && !(fl.lad && fl.lad[i])) fl.cor[i] = 1;
+  S.objects.push(ob);
+}
+
+cv.addEventListener("contextmenu", e => e.preventDefault());
+cv.addEventListener("pointerdown", e => {
+  const c = cellOf(e); if (!c.in) return;
+  cv.setPointerCapture(e.pointerId);
+  const t = e.button === 2 ? "erase" : tool;
+  drag = {t, start:c, last:c, before:JSON.stringify(S)};
+  if (t === "select"){
+    const o = objAt(cur, c.x, c.y);
+    if (o) drag.obj = o.src || o;
+    else { const r = roomAt(cur, c.x, c.y); selRoom = r;
+      if (r){ const fl = S.floors[cur]; drag.room = r; drag.objs = S.objects.filter(q => q.f === cur && inRoom(r,q.x,q.y));
+        drag.cells = []; for (let y = r.y; y < r.y+r.h; y++) for (let x = r.x; x < r.x+r.w; x++) for (const k of ["wall","lad"]) if (fl[k] && fl[k][y*S.w+x]) drag.cells.push([k, x-r.x, y-r.y]); } }
+    renderPanel();
+  } else if (t === "corr" || t === "wall" || t === "ladder") paint(t, c.x, c.y);
+  else if (t === "erase") eraseAt(c.x, c.y, true);
+  else if (OBJ[t]) placeObj(t, c.x, c.y);
+  A = analyze(); draw();
+});
+cv.addEventListener("pointermove", e => {
+  const c = cellOf(e); hover = c.in ? c : null;
+  if (drag && c.in && (c.x !== drag.last.x || c.y !== drag.last.y)){
+    const t = drag.t;
+    if (t === "corr" || t === "wall" || t === "ladder") for (const p of lineCells(drag.last, c)) paint(t, p.x, p.y);
+    else if (t === "erase") for (const p of lineCells(drag.last, c)) eraseAt(p.x, p.y, false);
+    else if (t === "select" && drag.obj){
+      if (!objAt(cur, c.x, c.y)){ drag.obj.x = c.x; drag.obj.y = c.y; if (!grid(cur)[c.y*S.w+c.x]){ const fl = S.floors[cur]; if (fl.wall) fl.wall[c.y*S.w+c.x] = 0; fl.cor[c.y*S.w+c.x] = 1; } }
+    } else if (t === "select" && drag.room){
+      const r = drag.room, fl = S.floors[cur], dx = clamp(c.x - drag.last.x, -r.x, S.w - r.x - r.w), dy = clamp(c.y - drag.last.y, -r.y, S.h - r.y - r.h);
+      for (const [k,x,y] of drag.cells) fl[k][(r.y+y)*S.w + r.x+x] = 0;
+      r.x += dx; r.y += dy;
+      for (const [k,x,y] of drag.cells) fl[k][(r.y+y)*S.w + r.x+x] = 1;
+      for (const o of drag.objs){ o.x += dx; o.y += dy; }
+    }
+    drag.last = c; A = analyze();
+  }
+  draw();
+});
+cv.addEventListener("pointerleave", () => { hover = null; if (!drag) draw(); });
+cv.addEventListener("pointerup", () => {
+  if (!drag) return;
+  if (drag.t === "room"){
+    const a = drag.start, b = drag.last, x = Math.min(a.x,b.x), y = Math.min(a.y,b.y), w = Math.abs(a.x-b.x)+1, h = Math.abs(a.y-b.y)+1;
+    if (w >= 2 && h >= 2){
+      const used = new Set(S.floors.flatMap(fl => fl.rooms.map(q => q.name)));
+      const r = {x, y, w, h, name:NAMES.find(n => !used.has(n)) || fixed("small").trim()}, fl = S.floors[cur];
+      for (let yy = y; yy < y+h; yy++) for (let xx = x; xx < x+w; xx++) arr(fl,"wall")[yy*S.w+xx] = 0;
+      fl.rooms.push(r); selRoom = r;
+    } else toast(T("部屋は 2×2 マス以上をドラッグしてください","Drag at least 2×2 cells for a room"));
+  }
+  const before = drag.before; drag = null;
+  commit(before);
+});
+function commit(before){
+  const now = JSON.stringify(S);
+  if (before && before !== now){ undoS.push(before); if (undoS.length > 150) undoS.shift(); redoS = []; }
+  save(); A = analyze(); renderAll();
+}
+function act(fn){ const before = JSON.stringify(S); fn(); commit(before); }
+
+/* ---------- パネル ---------- */
+const toolOk = t => !t[5] || (t[5] === "side") === isSide(cur);
+function renderTools(){
+  const cur_t = TOOLS.find(q => q && q[0] === tool);
+  if (cur_t && !toolOk(cur_t)) tool = "room";
+  const el = $("#tools"); el.innerHTML = "";
+  for (const t of TOOLS){
+    if (!t){ el.appendChild(document.createElement("hr")); continue; }
+    if (isB() && B_HIDE.has(t[0])) continue;
+    const b = document.createElement("button"); b.title = t[4]; b.disabled = !toolOk(t);
+    const col = OBJ[t[0]] ? OBJ[t[0]].col : t[0] === "ladder" ? C.amber : "";
+    const ic = OBJ[t[0]] && isB() && B_CH[t[0]] ? B_CH[t[0]] : t[1], nm = OBJ[t[0]] ? oname(t[0]) : t[2];
+    b.innerHTML = `<span class="ic" style="${col && tool !== t[0] ? "color:" + col : ""}">${ic}</span><span class="nm">${nm}</span><span class="ky">${t[3]}</span>`;
+    b.className = tool === t[0] ? "on" : "";
+    b.onclick = () => { tool = t[0]; renderTools(); renderHelp(); };
+    el.appendChild(b);
+  }
+}
+function renderHelp(){ const t = TOOLS.find(q => q && q[0] === tool);
+  if (simple){ $("#help").textContent = T("使い方：上の ① で「🎲 この階を自動で作る」→「⬆ 上に」「⬇ 下に」で階を足す → 右の欄の ②③ で 3D にする　（部屋はドラッグで動かせます。細かく描くなら「🛠 くわしく作る」）","How to: ① \"🎲 Generate this floor\" → add floors with \"⬆ above\" / \"⬇ below\" → make it 3D with ②③ on the right (drag rooms to move them; \"🛠 Detailed mode\" for drawing)"); return; } $("#help").textContent = T(`【${t[2]}】${t[4]}`, `[${t[2]}] ${t[4]}`); }
+function renderFloors(){
+  const el = $("#floors"); el.innerHTML = "";
+  S.floors.forEach((fl,f) => {
+    const b = document.createElement("button"); b.className = "tab" + (isSide(f) ? " side" : "") + (f === cur ? " on" : "");
+    b.textContent = fullLabel(f); b.title = isSide(f) ? T("横から見た図（縦構造）","Side view (vertical structure)") : T("上から見た図（平面）","Top view (floor plan)");
+    b.onclick = () => { cur = f; selRoom = null; renderAll(); };
+    el.appendChild(b);
+  });
+  const add = (txt, view) => { const b = document.createElement("button"); b.textContent = txt;
+    b.onclick = () => act(() => { const fl = newFloor(S.w,S.h, view === "side" ? "side" : "rooms", view); S.floors.splice(cur + 1, 0, fl);
+      for (const o of S.objects) if (o.f > cur) o.f++; cur = cur + 1; selRoom = null;
+      if (view !== "side" && planNo(cur) < (S.ground || 0)) S.ground++;   // 地上の階の間に足したら、上の階の番号を1つ上げる
+    });
+    el.appendChild(b); };
+  add(T("＋ 平面の階","＋ Floor plan"), "plan"); add(T("＋ 縦の図","＋ Side view"), "side");
+  const sp = document.createElement("span"); sp.className = "sp"; el.appendChild(sp);
+  const del = document.createElement("button"); del.textContent = T("この図を消す","Delete this sheet"); del.disabled = S.floors.length < 2;
+  del.onclick = () => { const nm = fullLabel(cur);   // 確認の窓は出さない（窓が出ない環境で反応しなくなるため）。「↶ 戻す」で戻せる
+    toast(T(`${nm} を消しました（「↶ 戻す」で元に戻せます）`, `Deleted ${nm} ("↶ Undo" brings it back)`));
+    act(() => { const f = cur; if (!isSide(f) && levelOf(f) >= 0) S.ground--; S.floors.splice(f,1); S.objects = S.objects.filter(o => o.f !== f).map(o => o.f > f ? {...o, f:o.f-1} : o); cur = Math.max(0, f - 1); selRoom = null; }); };
+  el.appendChild(del);
+}
+function renderPanel(){
+  const fl = S.floors[cur], side = isSide(cur);
+  $("#sheetTitle").textContent = side ? T("この図（横から見た縦構造）","This sheet (side view)") : T("この階（上から見た平面）","This floor (top view)");
+  $("#fname").value = fl.name || "";
+  const gs = $("#gStyle"), gk = (side ? "side" : "plan") + (S.kind || "");
+  if (gs.dataset.k !== gk){
+    gs.dataset.k = gk;
+    gs.innerHTML = Object.entries(side ? SIDE_STYLES : PLAN_STYLES).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+    gs.value = side ? "side" : isB() ? "build" : (PLAN_STYLES[fl.style] && fl.style !== "build" ? fl.style : "rooms");
+  }
+  $("#genBtn").textContent = side ? T("🎲 この図を自動で作る","🎲 Generate this sheet") : T("🎲 この階を自動で作る","🎲 Generate this floor");
+  $("#sheetHint").innerHTML = side
+    ? T("上が空、下が地面です。はしごで上り下りし、床に穴があると下へ落ちます（ジャンプは考えません）。壁で足場を描けます。別の図とは連絡口でつなぎます。","Sky is up, ground is down. Climb with ladders; holes let you drop (no jumping). Draw ledges with walls. Connect to other sheets with portals.")
+    : T("上の「🎲 この階を自動で作る」は、階段と連絡口の位置を残して、この階だけ作り直します。","\"🎲 Generate this floor\" rebuilds only this floor and keeps stairs and portals in place.");
+  $("#ghostRow").style.display = side ? "none" : "";
+  document.querySelectorAll("#kind button").forEach(b => b.classList.toggle("on", b.dataset.k === (S.kind || "dungeon")));
+  const sz = Object.keys(SIZES).find(k => SIZES[k][0] === S.w); if (sz) $("#gSize").value = sz;
+  const el = $("#rooms"); el.innerHTML = "";
+  if (!fl.rooms.length) el.innerHTML = `<div class="muted">${T("部屋はありません。左の「部屋」でドラッグすると作れます。","No rooms yet. Pick \"Room\" on the left and drag.")}</div>`;
+  fl.rooms.forEach((q,i) => {
+    const row = document.createElement("div"); row.className = "row" + (selRoom === q ? " sel" : "");
+    row.innerHTML = `<span class="num">${i+1}</span><input type="text"><span class="sz">${q.w*CELL_M}×${q.h*CELL_M} m</span>`;
+    const inp = row.querySelector("input"); inp.value = q.name;
+    let before = null;
+    inp.onfocus = () => { before = JSON.stringify(S); selRoom = q; draw(); };
+    inp.oninput = () => { q.name = inp.value; draw(); };
+    inp.onchange = () => commit(before);
+    row.querySelector(".num").onclick = () => { selRoom = q; renderPanel(); draw(); };
+    el.appendChild(row);
+  });
+  const cnt = {}; for (const o of objectsOn(cur)) cnt[o.t] = (cnt[o.t] || 0) + 1;
+  const keys = Object.keys(OBJ).filter(k => (side ? k !== "down" && k !== "up" : true) && !(isB() && B_HIDE.has(k)));
+  $("#counts").innerHTML = keys.map(k => `<span><span style="color:${OBJ[k].col}">■</span> ${oname(k)} ${cnt[k] || 0}</span>`).join("");
+  const ch = $("#check");
+  if (A.noEntry){ ch.className = "ng"; ch.innerHTML = T("入口がありません。左の「入口」で置くと、つながりを調べられます。","No entrance. Place one with \"Entry\" on the left to check connectivity."); }
+  else if (A.bad){ ch.className = "ng"; ch.innerHTML = `${T("⚠ 入口から行けない場所があります（赤くした所）","⚠ Some places cannot be reached from the entrance (shown in red)")}<br>` +
+      A.per.map((n,f) => n ? T(`${floorLabel(f)}：${n}マス`, `${floorLabel(f)}: ${n} cells`) : "").filter(Boolean).join("　") + (A.badObj ? T(`<br>行けない所の置物：${A.badObj}個`, `<br>Unreachable objects: ${A.badObj}`) : ""); }
+  else { ch.className = "ok"; const np = S.floors.filter(f => f.view !== "side").length, ns = S.floors.length - np, nr = S.floors.reduce((s,f) => s + f.rooms.length, 0);
+    ch.innerHTML = T(`✓ 入口から全部の場所に行けます<br><span class="muted">平面 ${np}・縦 ${ns}・部屋 ${nr}</span>`, `✓ Everything is reachable from the entrance<br><span class="muted">Floors ${np} · Side views ${ns} · Rooms ${nr}</span>`); }
+  const ends = {}; for (const o of S.objects) if (o.t === "link") ends[o.k] = (ends[o.k] || 0) + 1;
+  const lone = Object.keys(ends).filter(k => ends[k] === 1);
+  if (lone.length) ch.innerHTML += T("<br>相手のいない連絡口：","<br>Portals without a partner: ") + esc(lone.join(T("・",", ")));   // 開いたファイルの文字はそのまま HTML にしない
+  $("#info").textContent = T(`広さ ${S.w*CELL_M} × ${S.h*CELL_M} m`, `Area ${S.w*CELL_M} × ${S.h*CELL_M} m`);
+  try { renderCost(lastCredits); } catch(e){}   // 部品の種類の数が変わるので、消費の目安も描き直す
+}
+function renderAll(){ CELL_M = S.cell || 2; $("#gCell").value = String(CELL_M); $("#dname").value = S.name; $("#undo").disabled = !undoS.length; $("#redo").disabled = !redoS.length;
+  if (cur >= S.floors.length) cur = S.floors.length - 1; renderTools(); renderHelp(); renderFloors(); renderPanel(); fit(); }
+
+/* ---------- 画像に書き出す ---------- */
+function sheet(f, cs){
+  const pad = 50, head = 110, side = 380, mapW = S.w*cs, mapH = S.h*cs;
+  const W = pad*2 + mapW + side, H = Math.max(head + mapH + 90, head + 140 + S.floors[f].rooms.length*30 + 400);
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  x.fillStyle = C.bg; x.fillRect(0,0,W,H);
+  x.strokeStyle = C.sub; x.lineWidth = 2; x.strokeRect(14,14,W-28,H-28);
+  x.fillStyle = C.amber; x.font = `bold 44px "Noto Sans JP","Yu Gothic UI",sans-serif`; x.textBaseline = "middle"; x.textAlign = "left";
+  x.fillText(floorLabel(f), pad, 66);
+  const lw = x.measureText(floorLabel(f)).width;
+  x.fillStyle = C.text; x.font = `bold 32px "Noto Sans JP","Yu Gothic UI",sans-serif`;
+  x.fillText(`${S.floors[f].name || ""} ${isSide(f) ? T("縦構造図（横から見た図）","Side view") : T("平面図","Floor plan")}`, pad + lw + 18, 66);
+  x.textAlign = "right"; x.font = `bold 28px "Noto Sans JP","Yu Gothic UI",sans-serif`; x.fillText(S.name, W - pad, 56);
+  x.font = `16px "Noto Sans JP","Yu Gothic UI",sans-serif`; x.fillStyle = C.sub;
+  x.fillText(`${isSide(f) ? T("上が上","Top = up") : T("上が北","Top = north")}　｜　${T("1マス","1 cell =")} ${CELL_M} m　｜　${T("全体","Total")} ${S.w*CELL_M}×${S.h*CELL_M} m`, W - pad, 86);
+  const saveA = A; A = analyze();
+  drawPlan(x, f, cs, pad, head, {ghost:false});
+  A = saveA;
+  let y = head + 10; const sx = pad + mapW + 40;
+  x.textAlign = "left"; x.fillStyle = C.amber; x.font = `bold 22px "Noto Sans JP",sans-serif`; x.fillText(T("部屋","Rooms"), sx, y); y += 34;
+  x.font = `17px "Noto Sans JP","Yu Gothic UI",sans-serif`;
+  S.floors[f].rooms.forEach((q,i) => { x.fillStyle = C.text; x.fillText(`${i+1}　${q.name}`, sx, y); x.fillStyle = C.sub; x.textAlign = "right"; x.fillText(`${q.w*CELL_M}×${q.h*CELL_M} m`, W - pad, y); x.textAlign = "left"; y += 30; });
+  if (!S.floors[f].rooms.length){ x.fillStyle = C.sub; x.fillText(T("（部屋なし）","(no rooms)"), sx, y); y += 30; }
+  const links = objectsOn(f).filter(o => o.t === "link");
+  if (links.length){
+    y += 14; x.fillStyle = C.amber; x.font = `bold 22px "Noto Sans JP",sans-serif`; x.fillText(T("連絡口","Portals"), sx, y); y += 34; x.font = `17px "Noto Sans JP","Yu Gothic UI",sans-serif`;
+    for (const o of links){ const p = S.objects.filter(q => q.t === "link" && q.k === o.k && q !== o).map(q => fullLabel(q.f)); x.fillStyle = C.text; x.fillText(`${o.k}　→ ${p.join(T("・",", ")) || T("（相手なし）","(no partner)")}`, sx, y); y += 30; }
+  }
+  y += 14; x.fillStyle = C.amber; x.font = `bold 22px "Noto Sans JP",sans-serif`; x.fillText(T("凡例","Legend"), sx, y); y += 36;
+  x.font = `17px "Noto Sans JP","Yu Gothic UI",sans-serif`;
+  for (const k of Object.keys(OBJ)){ if ((isSide(f) && (k === "down" || k === "up")) || (isB() && B_HIDE.has(k))) continue; drawObj(x, k, sx, y - 14, 28, "A"); x.fillStyle = C.text; x.fillText(oname(k), sx + 40, y); y += 34; }
+  if (isSide(f)){ drawLadder(x, sx, y - 14, 28); x.fillStyle = C.text; x.fillText(T("はしご","Ladder"), sx + 40, y); y += 34; }
+  x.fillStyle = C.block; x.fillRect(sx, y - 14, 28, 28); x.fillStyle = C.text; x.fillText(T("描いた壁","Drawn wall"), sx + 40, y); y += 34;
+  if (!isSide(f)){ x.strokeStyle = C.door; x.lineWidth = 4; x.beginPath(); x.moveTo(sx + 4, y); x.lineTo(sx + 24, y); x.stroke(); x.fillStyle = C.text; x.fillText(T("扉（通路と部屋の境）","Door (corridor ↔ room)"), sx + 40, y); }
+  return c;
+}
+function download(canvas, name){ canvas.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }); }
+const fileBase = () => (S.name || T("ダンジョン","dungeon")).replace(/[\\/:*?"<>|]/g, "_");
+$("#png1").onclick = () => download(sheet(cur, Math.max(16, Math.floor(1700 / S.w))), `${fileBase()}_${floorLabel(cur)}.png`);
+$("#pngAll").onclick = () => {
+  const cs = Math.max(12, Math.floor(1300 / S.w)), sheets = S.floors.map((_,f) => sheet(f, cs));
+  const cols = sheets.length > 1 ? 2 : 1, sw = Math.max(...sheets.map(s => s.width)), sh = Math.max(...sheets.map(s => s.height));
+  const rows = Math.ceil(sheets.length / cols), c = document.createElement("canvas");
+  c.width = cols*sw; c.height = rows*sh; const x = c.getContext("2d"); x.fillStyle = "#081d36"; x.fillRect(0,0,c.width,c.height);
+  sheets.forEach((s,i) => x.drawImage(s, (i % cols)*sw, Math.floor(i/cols)*sh));
+  download(c, `${fileBase()}_${T("全部","all")}.png`);
+};
+
+/* ---------- 保存・読み込み ---------- */
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+$("#saveJ").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], {type:"application/json"})); a.download = `${fileBase()}.json`; a.click(); };
+$("#loadJ").onclick = () => $("#file").click();
+$("#file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d.floors || !d.w) throw 0; delete $("#gStyle").dataset.k; act(() => { S = d; norm(); cur = 0; selRoom = null; }); toast(T("開きました","Opened")); }
+  catch(err){ toast(T("このファイルは開けませんでした","Could not open this file")); }
+  e.target.value = "";
+};
+
+/* ---------- ボタン ---------- */
+function toast(s){ const t = $("#toast"); t.textContent = s; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
+function norm(){
+  S.kind = S.kind || "dungeon";
+  if (S.ground == null){
+    if (S.kind === "build"){   // 前の版の建物（下の階から順に並び、階段は上へ）を、上の階から順の並びへ直す
+      const n = S.floors.length; S.floors.reverse();
+      for (const o of S.objects) o.f = o.t === "down" ? Math.max(0, n - 2 - o.f) : n - 1 - o.f;
+      S.ground = S.floors.filter(fl => fl.view !== "side").length;
+    } else S.ground = 0;
+  }
+  for (const fl of S.floors){ fl.view = fl.view || "plan"; arr(fl,"wall"); arr(fl,"lad"); }
+  relocalize(); }
+const dens = () => +$("#gDens").value;
+const planStyle = () => { const v = $("#gStyle").value; return PLAN_STYLES[v] ? v : isB() ? "build" : "rooms"; };
+$("#genBtn").onclick = () => { act(() => genThis(cur, isSide(cur) ? "side" : planStyle(), dens())); toast(T("作りました。気に入らなければもう一度押してください（↶ で戻せます）","Done. Press again for another layout (↶ to undo)")); };
+$("#gCell").innerHTML = CELLS.map(v => `<option value="${v}">${v} m</option>`).join("");
+$("#gCell").onchange = e => { act(() => { S.cell = +e.target.value; }); toast(T(`1マスを ${S.cell} m にしました（全体 ${S.w*S.cell} × ${S.h*S.cell} m）`, `1 cell is now ${S.cell} m (total ${S.w*S.cell} × ${S.h*S.cell} m)`)); };
+function addFloor(up){   // up: いちばん上の平面の階の上に足す／そうでなければ、いちばん下に足す
+  act(() => {
+    if (up){
+      let i = S.floors.findIndex(fl => fl.view !== "side"); if (i < 0) i = 0;
+      S.floors.splice(i, 0, newFloor(S.w, S.h, "rooms", "plan")); for (const o of S.objects) if (o.f >= i) o.f++;
+      S.ground = (S.ground || 0) + 1; cur = i;
+    } else { S.floors.push(newFloor(S.w, S.h, "rooms", "plan")); cur = S.floors.length - 1; }
+    selRoom = null; genThis(cur, planStyle(), dens());
+  });
+  toast(T(`${floorLabel(cur)} を足して作りました`, `Added and generated ${floorLabel(cur)}`));
+}
+$("#addUp").onclick = () => addFloor(true);
+$("#addDown").onclick = () => addFloor(false);
+$("#gSize").onchange = e => {
+  const [w,h] = SIZES[e.target.value]; if (w === S.w) return;
+  toast(T("広さを変えて作り直しました（「↶ 戻す」で元に戻せます）","Rebuilt at the new size (\"↶ Undo\" brings it back)"));
+  act(() => { const n = S.name, k = S.kind; S = blank(w,h,1); S.name = n; S.kind = k; S.cell = CELL_M; S.ground = k === "dungeon" ? 0 : 1; cur = 0; selRoom = null; genThis(0, planStyle(), dens()); });
+};
+$("#kind").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b && b.dataset.k !== S.kind) setKind(b.dataset.k); });
+function setKind(v){
+  delete $("#gStyle").dataset.k;
+  act(() => { S.kind = v;
+    // 全部の階が地下（または全部が地上）なら、階の呼び方ごと切り替える：地下 B1,B2… ⇔ 地上 …2F,1F
+    const plans = S.floors.filter(fl => fl.view !== "side").length, g = S.ground || 0;
+    if (v === "dungeon"){ if (g === plans) S.ground = 0; } else if (g === 0) S.ground = plans;
+    if (isFixed(S.name, "dungeon") && isB()) S.name = fixed("building");
+    else if (isFixed(S.name, "building") && !isB()) S.name = fixed("dungeon"); });
+  toast(isB() ? T("建物用にしました。「🎲 この階を自動で作る」で間取りを作れます","Building mode. \"🎲 Generate this floor\" makes a layout") : S.kind === "tower" ? T("1F から始まる塔・地上のダンジョンにしました。⬆ で上へ、⬇ で地下へ足せます","Tower / above-ground dungeon starting at 1F. ⬆ adds above, ⬇ adds basements") : T("地下のダンジョンにしました。⬇ で下へ、⬆ で地上へ足せます","Underground dungeon. ⬇ adds below, ⬆ adds above ground"));
+}
+let simple = true;
+try { simple = localStorage.getItem(MODE_KEY) !== "detail"; } catch(e){}
+function applyMode(){
+  document.body.classList.toggle("simple", simple);
+  $("#modeBtn").textContent = simple ? T("🛠 くわしく作る","🛠 Detailed mode") : T("✨ かんたんにする","✨ Simple mode");
+  tool = simple ? "select" : "room";
+  renderAll();
+}
+$("#modeBtn").onclick = () => { simple = !simple; try { localStorage.setItem(MODE_KEY, simple ? "simple" : "detail"); } catch(e){} applyMode(); };
+$("#clear").onclick = () => { toast(T("まっさらにしました（「↶ 戻す」で元に戻せます）","Cleared (\"↶ Undo\" brings it back)"));
+  act(() => { const [w,h] = SIZES[$("#gSize").value]; const n = S.name, k = S.kind; S = blank(w,h,1); S.name = n; S.kind = k; S.cell = CELL_M; S.ground = k === "dungeon" ? 0 : 1; cur = 0; selRoom = null; }); tool = "room"; renderTools(); renderHelp(); };
+$("#undo").onclick = () => { if (!undoS.length) return; redoS.push(JSON.stringify(S)); S = JSON.parse(undoS.pop()); selRoom = null; save(); A = analyze(); renderAll(); };
+$("#redo").onclick = () => { if (!redoS.length) return; undoS.push(JSON.stringify(S)); S = JSON.parse(redoS.pop()); selRoom = null; save(); A = analyze(); renderAll(); };
+let nameBefore = null;
+$("#dname").onfocus = () => nameBefore = JSON.stringify(S);
+$("#dname").oninput = e => { S.name = e.target.value; };
+$("#dname").onchange = () => commit(nameBefore);
+$("#fname").onfocus = () => nameBefore = JSON.stringify(S);
+$("#fname").oninput = e => { S.floors[cur].name = e.target.value; };
+$("#fname").onchange = () => commit(nameBefore);
+$("#ghost").onchange = draw;
+window.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); $(e.shiftKey ? "#redo" : "#undo").click(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y"){ e.preventDefault(); $("#redo").click(); return; }
+  if (e.key === "PageUp"){ cur = Math.max(0, cur - 1); selRoom = null; renderAll(); return; }
+  if (e.key === "PageDown"){ cur = Math.min(S.floors.length - 1, cur + 1); selRoom = null; renderAll(); return; }
+  const t = TOOLS.find(q => q && q[3] && q[3] === e.key);
+  if (t && toolOk(t) && !simple && !(isB() && B_HIDE.has(t[0]))){ tool = t[0]; renderTools(); renderHelp(); }
+});
+new ResizeObserver(fit).observe($("#stage"));
+
+/* ---------- 固定の文字の英語 ---------- */
+const WAKE = T("ダンジョンプリントスタジオを待ち受けて", "Watch Dungeon Print Studio for requests");
+$("#langBtn").textContent = EN ? "🌐 日本語" : "🌐 English";
+$("#langBtn").onclick = () => { const next = EN ? "ja" : "en"; try { save(); localStorage.setItem(LANG_KEY, next); } catch(e){}
+  const u = new URL(location.href); if (u.searchParams.has("lang")){ u.searchParams.set("lang", next); location.href = u.href; } else location.reload(); };
+function applyEnglish(){
+  document.documentElement.lang = "en"; document.title = "Dungeon Print Studio — ダンジョンプリントスタジオ";
+  const q = sel => { const e = document.querySelector(sel); if (!e) console.warn("i18n: missing", sel); return e; };
+  const own = (sel, v) => { const e = q(sel); if (!e) return; const n = [...e.childNodes].find(c => c.nodeType === 3 && c.textContent.trim()); if (n) n.textContent = v; };
+  const txt = (sel, v) => { const e = q(sel); if (e) e.textContent = v; };
+  const htm = (sel, v) => { const e = q(sel); if (e) e.innerHTML = v; };
+  const att = (sel, a, v) => { const e = q(sel); if (e) e.setAttribute(a, v); };
+  att("#dname", "title", "Name"); att("#kind", "title", "Choose what to make"); txt("#kind b", "Make");
+  for (const [k, v, t] of [["dungeon","⛏ Dungeon","From B1 downward"], ["tower","🗼 Tower","From 1F upward"], ["build","🏠 Building","From 1F; generates a floor layout"]]){ txt(`#kind [data-k="${k}"]`, v); att(`#kind [data-k="${k}"]`, "title", t); }
+  txt(".group.s1 .chip", "① Blueprint"); att("#gStyle", "title", "Generator"); att("#gSize", "title", "Size"); att("#gDens", "title", "Amount of rooms and objects");
+  for (const [sel, a] of [["#gSize", ["Small","Medium","Large"]], ["#gDens", ["Sparse","Normal","Dense"]]]) a.forEach((v,i) => txt(`${sel} option:nth-child(${i+1})`, v));
+  att("#genBtn", "title", "Rebuild only the floor you are viewing");
+  txt(".group.s1 b:nth-of-type(1)", "Add floor"); txt(".group.s1 b:nth-of-type(2)", "1 cell"); att("#gCell", "title", "Length of one cell. The drawing stays; the real size changes");
+  txt("#addUp", "⬆ Above"); att("#addUp", "title", "Add and generate a floor on top (connected by stairs)");
+  txt("#addDown", "⬇ Below"); att("#addDown", "title", "Add and generate a floor at the bottom (connected by stairs)");
+  txt("#undo", "↶ Undo"); att("#undo", "title", "Undo (Ctrl+Z)"); att("#redo", "title", "Redo (Ctrl+Y)"); txt("#clear", "Clear");
+  txt("#png1", "This sheet → PNG"); txt("#pngAll", "All sheets → PNG"); txt("#saveJ", "Save file"); att("#saveJ", "title", "A file you can reopen later"); txt("#loadJ", "Open");
+  $("#png1").parentElement.querySelector("b").textContent = "Export";
+  att("#modeBtn", "title", "Switch simple / detailed mode");
+  htm(".ctaTop", "🎁 Sign up for Tripo: 500 credits<small>Subscribe from here: <b>+1000 API credits</b>, 60% off first month</small>");
+  att(".ctaTop", "title", "Opens the Tripo sign-up page (referral link). Get 500 credits; plus 60% off the first month of Pro or Max and 1000 API credits");
+  htm(".apiTop", "⚡ Add API credits<small><b>10% OFF</b> top-up</small>"); att(".apiTop", "title", "Buy more API credits at 10% off (referral link)");
+  txt("#refNote", "* The two Tripo buttons are referral (affiliate) links. Offers may change.");
+  att("#fname", "placeholder", "Name (e.g. Waterway level, Great shaft)"); txt("#ghostTxt", "Show the floor below faintly");
+  txt("aside .adv h3:nth-of-type(2)", "Rooms (editable names)"); txt("aside .adv h3:nth-of-type(3)", "Objects");
+  txt("aside > h3:not(.big)", "Connectivity check"); txt("aside > h3.big", "Make it 3D (agent link)");
+  txt(".prepT", "First: set up InfHeartOS (important)");
+  htm(".prep > .muted", "Steps ②③ use <b>InfHeartOS</b>, Tripo's official Blender add-on for image and 3D generation.");
+  txt("#ihState", "○ Not checked yet");
+  htm("#ihCheck", "🔌 Check / start InfHeartOS<small>Opens Blender if needed, and the authorization page if you are not signed in</small>");
+  txt("#ihSign summary", "🔑 How to sign in (with your Tripo account)");
+  const li = ["Press the <b>AI</b> button at the top right of Blender, then the <b>person icon</b> (Not signed in).",
+    "In Account Center choose <b>Global server</b> (tripo3d.ai) and press <b>Sign In / Sign Up</b>.",
+    "An 8-character code appears. Press <b>Copy code</b>, then <b>Open page</b>.",
+    "Paste the code on the Tripo page in your browser and press <b>Authorize</b>.",
+    "Back in Blender, this panel switches to \"signed in\" automatically (otherwise press the button above again)."];
+  document.querySelectorAll("#ihSign li").forEach((e,i) => { const img = e.querySelector("img"); e.innerHTML = li[i]; if (img){ img.alt = "Step " + (i+1); e.appendChild(img); } });
+  txt("#ihSign > .muted", "Log in on the Tripo page the same way you signed up (e.g. Google). Only use the code shown in your own Blender.");
+  txt("#ihInstall .muted", "Not installed yet? Choose one:");
+  htm("#ihInstall .cta", "⬇ Download InfHeartOS<small>Install it yourself (opens the official page)</small>");
+  htm("#reqInstall", "🤖 Let the agent install it<small>From download to Blender setup</small>");
+  txt(".prep > .muted:last-child", "Tripo sign-up and API credits: buttons at the top right.");
+  txt(".steps li.s1 > b", "Make the blueprint"); htm(".steps li.s1 .muted", 'Use the <span class="chip s1">① Blueprint</span> buttons above. The map on the left is sent to the agent as is.');
+  txt(".steps li.s2 > b", "Concept art"); att("#caPrompt", "placeholder", "What mood do you want? (optional)\ne.g. an old mossy stone ruin lit by blue crystals");
+  txt("#reqArt", "🎨 Create concept art"); txt("#reqSheet", "📐 Create design sheet"); att("#reqSheet", "title", "Parts drawn one by one; source images for the 3D assets");
+  txt("#reqVideo", "🎬 Create concept video"); att("#reqVideo", "title", "A few seconds of video based on the concept art");
+  htm(".steps li.s2 > .muted:not([style])", "Concept art = overall mood / Design sheet = each part drawn separately (source for ③) / Video = a short clip. All made with <b>InfHeartOS (Tripo API)</b>.");
+  own("label:has(> #mArt)", "🎨 Concept art model"); own("label:has(> #mSheet)", "📐 Design sheet model"); own("label:has(> #mVideo)", "🎬 Video model");
+  txt(".steps li.s2 > .muted[style]", "Register images you already have (concept art / design sheets, any number)");
+  txt(".dropHint", "🖼 Drag & drop images here"); txt("#refLoad", "📂 Load images"); att("#refPath", "placeholder", "or paste an image / folder path"); txt("#refAdd", "Add");
+  txt(".steps li.s3 > b", "Make it 3D (parts + assembly)");
+  txt(".steps li.s3 > .muted:not([style])", "Assembles to the blueprint, creating missing parts with Tripo (InfHeartOS) or modifying existing ones, and correcting shapes.");
+  att("#buPrompt", "placeholder", "What do you want? (optional)\ne.g. crumbling stone walls, iron-bar doors, dim corridors with many torches, a high-ceiling boss room");
+  txt(".steps li.s3 > .muted[style]", "Register asset sets you already have (folders of parts); they are used first");
+  att("#setPath", "placeholder", "Paste a folder path, e.g. D:\\Assets\\DungeonKit"); txt("#setAdd", "Add"); txt("#setPick", "📁 Browse for a folder");
+  own("label:has(> #mModel)", "🧱 3D model"); att("label:has(> #mModel)", "title", "Auto lets the agent pick a suitable model per part");
+  txt(".optsT", "Extra tasks (e.g. to use it in a game right away)");
+  for (const [k, v, t] of [["exterior"," 🏯 Design the exterior","Outer walls, roof and entrance as seen from outside"], ["lowpoly"," 🔻 Reduce polygons for games","Also make low-poly versions that keep the look"],
+    ["monsters"," 👾 Design monsters","Design and model enemies and bosses (uses Tripo credits)"], ["unity"," 🎮 Import into Unity","Imports the result into a Unity project"], ["unreal"," 🎮 Import into Unreal Engine","Imports the result into an Unreal project"]]){
+    const cb = q(`.opts input[data-o="${k}"]`); if (!cb) continue; cb.nextSibling.textContent = v; cb.parentElement.title = t; }
+  own(".limit label", "🛡 Credit limit for 3D assets"); att("#creditLimit", "placeholder", "not set");
+  txt(".limit .muted", "With a number, the agent stops before exceeding it. Left empty, it tells you the estimate and asks before generating.");
+  att("#reqMake", "title", "Assembles while creating or modifying missing parts. Uses Tripo credits");
+  txt("#reqBuild", "🧩 Assemble only (existing parts)"); att("#reqBuild", "title", "No new parts. Missing kinds become placeholder boxes");
+  txt("#reqAll", "▶ Request ②③ together");
+}
+if (EN) applyEnglish();
+
+/* ---------- エージェント連携 ---------- */
+const BR = window.BRIDGE || null;   // 連携用のサーバーから開いたときだけ入る
+const REQ = {
+  art:{name:"コンセプトアート", text:"設計図をもとに、コンセプトアートを作ってください。"},
+  sheet:{name:"デザインシート", text:"設計図と（あれば）コンセプトアートをもとに、デザインシート（床・壁・扉・階段・柱・置物・ギミックを 1 つずつ描いた部品の設定画。3D アセットの元絵に使える形）を作ってください。"},
+  video:{name:"イメージ動画", text:"コンセプトアート（登録した絵・作った絵）をもとに、この設計図の場所のイメージ動画（数秒）を InfHeartOS の動画生成で作ってください。"},
+  assets:{name:"3Dアセット", text:"コンセプトアートと設計図をもとに、必要な3Dアセット（ギミックがあればギミックも）を Tripo（InfHeartOS）で作り、形が合わないものは形状補正してください。"},
+  build:{name:"組み立てだけ", text:"今ある部品（登録したアセットセットと、これまでに作った部品）だけで、設計図どおりにプロシージャルに組み立ててください。新しい部品は生成しません（クレジットを使いません）。大きさ・向きが合わない部品は Blender の中で直してかまいません。無い種類は仮の箱で置き、足りなかった種類を知らせてください。"},
+  make3d:{name:"3Dアセット＋組み立て", text:"設計図どおりにプロシージャルに組み立ててください。組み立てながら、足りない部品（ギミックがあればギミックも）はその都度 Tripo（InfHeartOS）で作るか、ある部品を改造して使い、形が合わないものは形状補正してください。登録したアセットセット・コンセプトアート・デザインシートがあれば、それを優先します。InfHeartOS の中のエージェント用の道具（create_3d_assets など）も、使えるものは使ってください。"},
+  all:{name:"おまかせ（②③）", text:"コンセプトアート・デザインシート → 3D（組み立てながら、足りない部品をその都度作成・改造・形状補正）まで順に進めてください。InfHeartOS の中のエージェント用の道具も、使えるものは使ってください。"},
+  install:{name:"InfHeartOS の導入", text:"InfHeartOS（Tripo 公式の Blender アドオン）をダウンロードして Blender に入れ、サインインの手前まで進めてください。"},
+};
+const REQ_EN = {
+  art:{name:"Concept art", text:"Create concept art based on this blueprint."},
+  sheet:{name:"Design sheet", text:"Based on this blueprint and the concept art (if any), create a design sheet: floor, wall, door, stairs, pillar, props and gimmicks, each drawn separately, usable as source images for the 3D assets."},
+  video:{name:"Concept video", text:"Based on the concept art (registered or generated), create a short concept video (a few seconds) of the place in this blueprint with InfHeartOS video generation."},
+  assets:{name:"3D assets", text:"Based on the concept art and blueprint, create the needed 3D assets (including gimmicks, if any) with Tripo (InfHeartOS) and correct shapes that do not fit."},
+  build:{name:"Assemble only", text:"Assemble this blueprint procedurally using only existing parts (registered asset sets and parts made so far). Do not generate new parts (spend no credits). You may fix size and orientation in Blender. Use placeholder boxes for missing kinds and report which were missing."},
+  make3d:{name:"3D assets + assembly", text:"Assemble this blueprint procedurally. While assembling, make missing parts (including gimmicks, if any) with Tripo (InfHeartOS) or modify existing ones, and correct shapes that do not fit. Prefer registered asset sets, concept art and design sheets. Use InfHeartOS's agent tools (create_3d_assets etc.) where they help."},
+  all:{name:"Do it all (②③)", text:"Proceed in order: concept art and design sheet → 3D (assemble while creating, modifying and correcting missing parts). Use InfHeartOS's agent tools where they help."},
+  install:{name:"Install InfHeartOS", text:"Download InfHeartOS (Tripo's official Blender add-on), install it into Blender, and stop right before sign-in."},
+};
+if (EN) Object.assign(REQ, REQ_EN);
+const STATUS = {pending:T("エージェントの受け取り待ち","Waiting for an agent"), working:T("作業中","Working"), done:T("完了","Done"), error:T("できませんでした","Failed"), cancelled:T("取り消し","Cancelled")};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function exportBlueprint(){
+  const an = analyze(), types = {};
+  for (const k of Object.keys(OBJ)) if (!(isB() && B_HIDE.has(k))) types[k] = oname(k);
+  return {format:"blueprint-maker/1", lang:LANG, name:S.name, kind:isB() ? "build" : "dungeon", start:S.kind === "tower" ? "ground" : S.kind === "build" ? "ground" : "underground", cell_m:CELL_M, floor_height_m:4, width:S.w, height:S.h,
+    legend:EN ? {"#":"rock / wall (blocked)", ".":"room floor", ",":"corridor floor (door where it meets a room)", "H":"ladder (side views only)"} : {"#":"岩・壁（通れない）", ".":"部屋の床", ",":"通路の床（部屋との境は扉）", "H":"はしご（縦の図だけ）"},
+    axes:T("plan: rows[0] が北の端、文字の並びは西→東。side: rows[0] が上、文字の並びは左→右","plan: rows[0] is the north edge, characters run west→east. side: rows[0] is the top, characters run left→right"),
+    stairs:T("sheets は上の階から順。down は次の平面の階（1つ下の階）の同じマスへ下りる階段、up はその上り側","sheets are ordered top floor first. down = stairs to the same cell on the next floor plan below; up = its upper side"),
+    levels:T("sheets[].level は階の高さの番号（1F=0, 2F=1, B1=-1）。床の高さ = level × floor_height_m","sheets[].level is the storey index (1F=0, 2F=1, B1=-1). floor height = level × floor_height_m"),
+    object_types:types,
+    sheets:S.floors.map((fl,f) => { const g = grid(f); return {index:f, label:floorLabel(f), name:fl.name || "", view:fl.view, style:fl.style, ...(fl.view === "side" ? {} : {level:levelOf(f)}),
+      rows:Array.from({length:S.h}, (_,y) => Array.from({length:S.w}, (_,x) => "#.,H"[g[y*S.w+x]]).join("")),
+      rooms:fl.rooms.map((q,i) => ({no:i+1, name:q.name, x:q.x, y:q.y, w:q.w, h:q.h})),
+      objects:objectsOn(f).map(o => { const d = {type:o.t, x:o.x, y:o.y}; if (o.k) d.link = o.k; if (o.t === "down") d.to_sheet = nextPlan(f); return d; })}; }),
+    check:{unreachable_cells:an.bad, no_entry:an.noEntry}};
+}
+async function api(path, body){
+  const h = {"X-Bridge-Token":BR.token}; if (body) h["Content-Type"] = "application/json";
+  const r = await fetch(path, body ? {method:"POST", headers:h, body:JSON.stringify(body)} : {headers:h});
+  if (!r.ok) throw new Error(r.status); return r.json();
+}
+async function copyText(txt){
+  try { await navigator.clipboard.writeText(txt); return true; } catch(e){}
+  const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch(e){} ta.remove(); return ok;
+}
+/* ---------- 使うモデル（InfHeartOS の一覧 2026-12-04。先頭が既定） ---------- */
+const MODELS = {
+  art:["Midjourney v8.2", "Midjourney v8.2 Fast", "Midjourney v8.2 Turbo", "GPT-Image-2.6-Sunburst", "GPT-Image-2.6-Flare", "GPT-Image-2.5-Sunburst", "GPT-Image-2.5-Flare", "GPT-Image2", "NanoBananaPro", "NanoBanana2.1", "NanoBanana2", "Seedream5.5", "Grok Imagine 2.0", "Muse Image", "MiniMax-H3-Image"],
+  sheet:["GPT-Image-2.6-Sunburst", "GPT-Image-2.6-Flare", "GPT-Image-2.5-Sunburst", "GPT-Image-2.5-Flare", "GPT-Image2", "NanoBananaPro", "NanoBanana2.1", "NanoBanana2", "Seedream5.5", "Midjourney v8.2", "Midjourney v8.2 Fast", "Midjourney v8.2 Turbo", "Grok Imagine 2.0", "Muse Image", "MiniMax-H3-Image"],
+  video:["Midjourney Video", "Seedance2.5", "Seedance 2.5 Flash", "Seedance2.0", "MiniMax-H3", "MiniMax-H3-Max", "Gemini Omni 1.2 Flash", "Muse Video"],
+  model:[T("おまかせ（部品ごとに選ぶ）","Auto (chosen per part)"), "TRIPO-P2", "TRIPO-H3.1", "TRIPO-H3", "TRIPO-P1"]
+};
+const MODEL_KEY = "blueprintMaker.models";
+let PICK = {}; try { PICK = JSON.parse(localStorage.getItem(MODEL_KEY) || "{}") || {}; } catch(e){}
+const modelOf = k => MODELS[k].includes(PICK[k]) ? PICK[k] : MODELS[k][0];
+for (const sel of document.querySelectorAll(".models select")) {
+  const k = sel.dataset.m;
+  sel.innerHTML = MODELS[k].map(m => `<option>${m}</option>`).join(""); sel.value = modelOf(k);
+  sel.addEventListener("change", () => { PICK[k] = sel.value; try { localStorage.setItem(MODEL_KEY, JSON.stringify(PICK)); } catch(e){} renderCost(lastCredits); });
+}
+const MODEL_NOTE = {art:T("コンセプトアート","concept art"), sheet:T("デザインシート","design sheet"), video:T("イメージ動画","concept video"), model:T("3D の部品","3D parts")};
+function modelLine(type){   // 依頼文に足す「使うモデル」。利用者が選んだもの
+  if (type === "build") return "";   // 組み立てだけ：生成しないので、モデルも上限も付けない
+  const ks = type === "assets" || type === "make3d" ? ["model"] : type === "all" ? ["art", "sheet", "model"] : MODELS[type] ? [type] : [];
+  const lim = creditLimit(), limLine = !(type === "make3d" || type === "all" || type === "assets") ? "" : lim != null
+    ? T(`\nクレジットの使用上限（利用者がアプリで設定）：この依頼の 3D アセットづくりで ${lim} クレジットまで。超えそうなら、超える前に止めて、そこまでの結果と残りの作業を知らせてください。`,
+        `\nCredit limit (set by the user in the app): at most ${lim} credits for 3D asset creation in this request. Stop before exceeding it and report results so far and remaining work.`)
+    : T("\nクレジットの使用上限：未設定（利用者はまだ数を入れていません）。3D の部品を作る前に、点数と見込みのクレジットを知らせて、了承を得てください。",
+        "\nCredit limit: not set. Before generating 3D parts, tell the user the part count and estimated credits and get approval.");
+  const list = ks.map(k => `${MODEL_NOTE[k]}${T("＝","=")}${k === "model" && modelOf(k) === MODELS.model[0] ? T("おまかせ（エージェントが、部品ごとに適したモデルを一覧から選ぶ。選んだモデルと理由を進み具合に書く）","auto (the agent picks a suitable model per part and reports its choice and reason)") : modelOf(k)}`).join(T("、",", "));
+  return limLine + (ks.length ? T(`\n使うモデル（利用者がアプリで選択。InfHeartOS の一覧の名前）：${list}。一覧に無ければ、別のモデルで作らずに止めて知らせてください。`,
+    `\nModels (chosen by the user in the app; names from the InfHeartOS list): ${list}. If a model is not in the list, do not substitute; stop and report.`) : "");
+}
+/* ---------- 3D にするときの追加の仕上げ（チェックボックス） ---------- */
+const OPT_KEY = "blueprintMaker.opts";
+const OPT_NOTE = {exterior:T("外観もデザインする（建物の外壁・屋根・入口まわりなど、外から見た姿もデザインして作る）","Design the exterior (outer walls, roof, entrance area)"),
+  lowpoly:T("ゲーム用にポリゴン数を減らす（床・壁・置物の面を減らした版も作り、見た目を保つ）","Reduce polygons for games (also make low-poly versions that keep the look)"),
+  monsters:T("モンスターもデザインする（設計図の敵・ボスをデザインして 3D にする。仮の箱で残さない）","Design monsters (design and model the enemies and bosses; no placeholder boxes)"),
+  unity:T("Unity に取り込む","Import into Unity"), unreal:T("Unreal Engine に取り込む","Import into Unreal Engine")};
+let OPTS = []; try { OPTS = JSON.parse(localStorage.getItem(OPT_KEY) || "[]") || []; } catch(e){}
+for (const cb of document.querySelectorAll(".opts input")) {
+  cb.checked = OPTS.includes(cb.dataset.o);
+  cb.addEventListener("change", () => {
+    OPTS = [...document.querySelectorAll(".opts input")].filter(c => c.checked).map(c => c.dataset.o);
+    try { localStorage.setItem(OPT_KEY, JSON.stringify(OPTS)); } catch(e){} renderCost(lastCredits);
+  });
+}
+const usesOpts = type => type === "make3d" || type === "build" || type === "all" || type === "assets";
+function optLine(type){   // 依頼文に足す「完成まで」と、チェックした仕上げ
+  if (!usesOpts(type)) return "";
+  const os = type === "build" ? OPTS.filter(o => o !== "monsters") : OPTS;   // 組み立てだけ：生成しないのでモンスターは作らない
+  return T("\n完成まで作ってください（仮の箱や未着手を残して終えない。作れない物は理由を書いて知らせる）。","\nPlease finish completely (no placeholders or untouched items; if something cannot be made, say why).") +
+    (os.length ? T("\n追加でやること（利用者がアプリでチェック）：","\nExtra tasks (checked by the user in the app): ") + os.map(o => OPT_NOTE[o]).join(T("／"," / ")) + T("。",".") : "");
+}
+const LIMIT_KEY = "blueprintMaker.creditLimit";
+function creditLimit(){ const v = $("#creditLimit").value.trim(), n = Number(v); return v === "" || !(n >= 0) ? null : Math.round(n); }
+try { $("#creditLimit").value = localStorage.getItem(LIMIT_KEY) || ""; } catch(e){}   // 最初は空（未設定）。数は利用者が決める
+$("#creditLimit").addEventListener("input", () => { try { localStorage.setItem(LIMIT_KEY, $("#creditLimit").value.trim()); } catch(e){} renderCost(lastCredits); });
+async function sendReq(type){
+  const pv = id => $("#" + id).value.trim();
+  const prompt = type === "art" || type === "sheet" || type === "video" ? pv("caPrompt") : type === "build" || type === "make3d" ? pv("buPrompt") : type === "all"
+    ? [["絵", "caPrompt"], ["3D", "buPrompt"]].filter(([,id]) => pv(id)).map(([n,id]) => EN ? `[${n === "絵" ? "Art" : "3D"}] ${pv(id)}` : `【${n}】${pv(id)}`).join("\n") : "";
+  const bp = type === "install" ? null : exportBlueprint();
+  const library = type === "install" ? null : libOut();
+  if (!BR){
+    const txt = T(`【ダンジョンプリントスタジオからの依頼：${REQ[type].name}】`, `[Request from Dungeon Print Studio: ${REQ[type].name}]`) + `\n${REQ[type].text + modelLine(type) + optLine(type)}\n` + (prompt ? `${T("希望：","Wishes: ")}${prompt}\n` : "") +
+      (library && library.references.length ? `${T("登録した絵（参考にする）：","Registered images (use as reference):")}\n${library.references.map(r => `- ${r.type_name}: ${r.path}`).join("\n")}\n` : "") +
+      (library && library.asset_sets.length ? `${T("既存のアセットセット（これを優先して使う）：","Existing asset sets (use these first):")}\n${library.asset_sets.map(s => `- ${s.path}`).join("\n")}\n` : "") +
+      T(`手順は、ダンジョンプリントスタジオのフォルダにある「${GUIDE_FILE}」に従ってください。\n`, `Follow "${GUIDE_FILE}" in the Dungeon Print Studio folder.\n`) + (bp ? `${T("設計図（JSON）：","Blueprint (JSON):")}\n${JSON.stringify(bp)}\n` : "");
+    toast(await copyText(txt) ? T("依頼文をコピーしました。エージェントに貼り付けてください","Request copied. Paste it to your agent") : T("コピーできませんでした","Could not copy"));
+    return;
+  }
+  const images = [];
+  if (bp){ const cs = Math.max(10, Math.floor(1000 / S.w)); S.floors.forEach((_,f) => images.push({label:fullLabel(f), data:sheet(f, cs).toDataURL("image/png")})); }
+  try { await api("/api/request", {type, lang:LANG, title:REQ[type].name, text:REQ[type].text + modelLine(type) + optLine(type), prompt, blueprint:bp, images, library, credit_limit:type === "make3d" || type === "all" ? creditLimit() : null,
+    options:usesOpts(type) ? (type === "build" ? OPTS.filter(o => o !== "monsters") : OPTS) : []}); toast(T("エージェントに依頼を送りました","Request sent to the agent")); pollState(); }
+  catch(e){ toast(T("送れませんでした。連携の黒い窓が開いたままか確かめてください","Could not send. Check that the bridge console window is still open")); }
+}
+/* ---------- 消費クレジットの表示 ---------- */
+const fmtC = v => Number(v).toLocaleString(EN ? "en-US" : "ja-JP", {maximumFractionDigits:1});
+function partKinds(){   // この設計図で要る部品の種類の数（床2・壁・扉・階段＋置物の種類）
+  const kinds = new Set(["floor_room", "wall"]);
+  S.floors.forEach((fl,f) => { if (isSide(f)) return; if (fl.cor.some(v => v)){ kinds.add("floor_corridor"); if (fl.rooms.length) kinds.add("door"); }
+    for (const o of objectsOn(f)) if (OPTS.includes("monsters") || (o.t !== "enemy" && o.t !== "boss")) kinds.add(o.t === "down" || o.t === "up" ? "stairs" : o.t); });
+  if (OPTS.includes("exterior")) ["ext_wall", "ext_roof", "ext_gate"].forEach(k => kinds.add(k));   // 外観：外壁・屋根（上端）・入口まわりの目安
+  return kinds.size;
+}
+function renderCost(cr){
+  const r = (cr && cr.rates) || {}, one = (k, unit, note) => r[k]
+    ? T(`${unit} <b>約 ${fmtC(r[k].per_unit)}</b>（前回の実績${r[k].model ? "・" + esc(r[k].model) : ""}）`, `${unit} <b>~${fmtC(r[k].per_unit)}</b> (last run${r[k].model ? ", " + esc(r[k].model) : ""})`) : `${unit} ${note}`;
+  $("#credits").innerHTML = cr && cr.balance != null
+    ? T(`💳 Tripo クレジット残り：<b>${fmtC(cr.balance)}</b>（${cr.age_sec < 90 ? "いま" : Math.round(cr.age_sec / 60) + " 分前に"}エージェントが確認）`,
+        `💳 Tripo credits left: <b>${fmtC(cr.balance)}</b> (checked by the agent ${cr.age_sec < 90 ? "just now" : Math.round(cr.age_sec / 60) + " min ago"})`)
+    : T("💳 Tripo クレジット残り：まだ分かりません（エージェントが依頼を受けると、ここに出ます）","💳 Tripo credits left: unknown (shown once an agent takes a request)");
+  const nm = T("未計測","not measured yet");
+  $("#cost2").innerHTML = T("💳 消費の目安：","💳 Estimated cost: ") + [one("art", T("コンセプトアート 1 回","concept art"), T("未計測（最初の 1 回で測って、ここに出します）","not measured yet")),
+    one("sheet", T("デザインシート 1 回","design sheet"), nm), one("video", T("動画 1 回","video"), nm)].join(T("／"," / "));
+  const n = partKinds(), per = r.model ? r.model.per_unit : 120;
+  const extra = [OPTS.includes("exterior") && T("外観","exterior"), OPTS.includes("monsters") && T("モンスター","monsters")].filter(Boolean);
+  $("#cost3").innerHTML = T("💳 消費の目安：","💳 Estimated cost: ") + one("model", T("部品 1 点","per part"), T("<b>約 120</b>（TRIPO P2・5,000 面の実績）","<b>~120</b> (measured with TRIPO P2, 5,000 faces)")) +
+    T(`<br>この設計図は部品 <b>${n}</b> 種類${extra.length ? "（" + extra.join("・") + "を含む）" : ""} → 全部を新しく作ると、およそ <b>${fmtC(n * per)}</b> クレジット（登録したアセットセット・改造で足りる分は減ります）。組み立て・面を減らす・Unity／Unreal への取り込みはクレジットを使いません。`,
+      `<br>This blueprint needs <b>${n}</b> kinds of parts${extra.length ? " (incl. " + extra.join(", ") + ")" : ""} → making all new costs about <b>${fmtC(n * per)}</b> credits (less with asset sets or modified parts). Assembly, polygon reduction and Unity / Unreal import use no credits.`) +
+    (creditLimit() != null ? T(`<br>🛡 上限 <b>${fmtC(creditLimit())}</b> クレジット${n * per > creditLimit() ? "：見込みが上限を超えています。上限の中で、優先度の高い部品から作ります" : ""}。`,
+      `<br>🛡 Limit <b>${fmtC(creditLimit())}</b> credits${n * per > creditLimit() ? ": the estimate exceeds it; high-priority parts are made first" : ""}.`) : "");
+}
+let lastState = "", lastCredits = null;
+function renderReqs(st){
+  const c = $("#conn"); c.className = "on";
+  c.innerHTML = st.agent_seen_sec != null && st.agent_seen_sec < 120
+    ? T("● エージェントが待ち受けています。ボタンを押すだけで進みます。","● An agent is watching. Just press a button.")
+    : `${T("● アプリは連携の準備OK。開いているエージェントに","● Bridge ready. Tell your running agent once:")}${T("「"," \"")}<b>${WAKE}</b>${T("」と 1 回伝えると、以後はボタンを押すだけで進みます。","\" — after that the buttons are enough.")}`;
+  lastCredits = st.credits; renderCost(lastCredits);
+  const agentOn = st.agent_seen_sec != null && st.agent_seen_sec < 120;
+  const key = JSON.stringify(st.requests) + agentOn; if (key === lastState) return;
+  if (lastState === "") for (const q of st.requests) if (q.status === "done") seenDone.add(q.id);   // 開いたときに済んでいた依頼では動かさない
+  lastState = key; stepFromRequests(st.requests);
+  const card = q => {
+    const res = (q.results || []).map(x => { if (x.kind !== "image" && x.kind !== "video") return `<div>📦 ${esc(x.label)}<br><span class="muted">${esc(x.path)}</span></div>`;
+      const src = `/api/file?id=${encodeURIComponent(q.id)}&name=${encodeURIComponent(x.name)}&t=${encodeURIComponent(BR.token)}`;
+      if (x.kind === "video") return `<video src="${src}" controls loop muted playsinline></video><div class="muted">${esc(x.label)}</div>`;
+      return `<a href="${src}" target="_blank" rel="noopener" title="クリックで大きく表示"><img src="${src}" alt="${esc(x.label)}"></a><div class="muted">${esc(x.label)}</div>` +
+        `<button data-keep="${esc(x.name)}" data-id="${esc(q.id)}" data-label="${esc(x.label)}" data-type="${q.type === "sheet" ? "sheet" : "art"}">${T("＋ この絵を登録する","＋ Register this image")}</button>`; }).join("");
+    const msg = (q.messages || []).slice(-1)[0];
+    return `<div class="req ${esc(q.status)}"><b>${esc(q.title)}</b>${T("：",": ")}${esc(STATUS[q.status] || q.status)}` +
+      (q.prompt ? `<br><span class="muted">${T("希望：","Wishes: ")}${esc(q.prompt)}</span>` : "") + (msg ? `<br>${esc(msg.text)}` : "") +
+      (q.status === "pending" && !agentOn ? `<div class="wake">${T("⚠ まだエージェントが受け取っていません。<br>開いているエージェント（Claude Code・Codex など）に、次の一言を <b>1 回だけ</b>送ってください。以後は、ボタンを押すだけで、そのエージェントがほかの作業と同時に進めます：","⚠ No agent has taken this yet.<br>Send this line <b>once</b> to your running agent (Claude Code, Codex, ...). After that the buttons are enough:")}<br><b>${WAKE}</b> <button class="wakeCopy">${T("コピー","Copy")}</button></div>` : "") +
+      (q.credits_used || q.credit_limit != null ? `<div class="cost">${T("💳 この依頼の消費：","💳 Used by this request: ")}<b>${fmtC(q.credits_used || 0)}</b>${q.credit_limit != null ? T(" ／ 上限 "," / limit ") + fmtC(q.credit_limit) : ""} ${T("クレジット","credits")}</div>` : "") + res + `</div>`;
+  };
+  // 結果は、頼んだ手順のすぐ下に出す（②の絵は②の欄、③は③、④は④。まとめての依頼と導入は上の欄）
+  const box ={art:"res2", sheet:"res2", video:"res2", assets:"res3", build:"res3", make3d:"res3"}, html = {res2:"", res3:"", reqList:""}, n = {};
+  for (const q of st.requests){ const k = box[q.type] || "reqList"; n[k] = (n[k] || 0) + 1; if (n[k] <= 3) html[k] += card(q); }
+  for (const k in html) $("#" + k).innerHTML = html[k];
+  // 新しく終わった依頼は、知らせて、その欄まで動かす
+  for (const q of st.requests) if ((q.status === "done" || q.status === "error") && !toldDone.has(q.id)){
+    toldDone.add(q.id); if (firstPoll) continue;
+    toast(q.status === "done" ? T(`「${q.title}」ができました`, `"${q.title}" is ready`) : T(`「${q.title}」はできませんでした`, `"${q.title}" failed`));
+    const el = $("#" + (box[q.type] || "reqList")); if (el) el.scrollIntoView({block:"nearest", behavior:"smooth"});
+  }
+  firstPoll = false;
+}
+let toldDone = new Set(), firstPoll = true, reloaded = false;
+async function pollState(){
+  if (!BR) return;
+  try { renderReqs(await api("/api/state")); }
+  catch(e){
+    // 連携の窓を開き直すと合言葉が変わる。1 回だけ自動で読み込み直してつなぎ直す（図は自動保存から戻る）
+    if (String(e.message) === "403" && !sessionStorage.getItem("bm.reload")){ sessionStorage.setItem("bm.reload", "1"); location.reload(); return; }
+    const c = $("#conn"); c.className = ""; c.textContent = T("○ 連携が切れました。「start-bridge.cmd」を開き直して、このページを読み込み直してください。","○ Bridge disconnected. Run start-bridge.cmd again and reload this page.");
+    return;
+  }
+  sessionStorage.removeItem("bm.reload");
+}
+/* ---------- 登録した絵とアセットセット ---------- */
+const LIB_KEY = "blueprintMaker.lib";
+let LIB = {refs:[], sets:[]};
+try { const d = JSON.parse(localStorage.getItem(LIB_KEY)); if (d && d.refs && d.sets) LIB = d; } catch(e){}
+const REF_TYPES = {art:T("コンセプトアート","Concept art"), sheet:T("デザインシート","Design sheet")};
+const saveLib = () => { try { localStorage.setItem(LIB_KEY, JSON.stringify(LIB)); } catch(e){} renderLib(); };
+const libOut = () => ({
+  references:LIB.refs.filter(r => r.on).map(r => ({type:r.type, type_name:REF_TYPES[r.type], label:r.label, path:r.path})),
+  asset_sets:LIB.sets.filter(s => s.on).map(s => ({label:s.label, path:s.path, files:s.info || null})),
+});
+function renderLib(){
+  const row = (it, kind, i) => {
+    const thumb = kind === "ref" && it.name && BR ? `<img src="/api/ref?name=${encodeURIComponent(it.name)}&t=${encodeURIComponent(BR.token)}" alt="">` : `<span class="ph">${kind === "ref" ? "🖼" : "📦"}</span>`;
+    const sel = kind === "ref" ? `<select data-a="type">${Object.entries(REF_TYPES).map(([k,v]) => `<option value="${k}" ${it.type === k ? "selected" : ""}>${v}</option>`).join("")}</select> ` : "";
+    return `<div class="lib ${it.on ? "" : "off"}" data-k="${kind}" data-i="${i}"><input type="checkbox" data-a="on" ${it.on ? "checked" : ""} title="${T("依頼に使う","Use in requests")}">${thumb}` +
+      `<span class="tx">${sel}${esc(it.label)}<br><span class="muted">${esc(it.name ? T("読み込み済み","uploaded") : it.info_text || it.path)}</span></span><button data-a="del" title="${T("登録を外す（ファイルは消えません）","Unregister (the file is not deleted)")}">✕</button></div>`;
+  };
+  $("#refList").innerHTML = LIB.refs.map((r,i) => row(r,"ref",i)).join("");
+  $("#setList").innerHTML = LIB.sets.map((s,i) => row(s,"set",i)).join("");
+  const n = LIB.sets.filter(s => s.on).length;
+  $("#reqMake").textContent = n ? T("🏗 足りない部品だけ作りながら組み立てる","🏗 Assemble, making only missing parts") : T("🏗 3Dアセットを作りながら組み立てる","🏗 Create 3D assets and assemble");
+}
+document.addEventListener("click", e => { if (!e.target.closest(".wakeCopy")) return;
+  const t = WAKE;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(T("コピーしました。エージェントに貼って送ってください","Copied. Paste it to your agent")), () => toast(T("コピーできませんでした。手で送ってください：","Could not copy. Please type: ") + t)); });
+for (const id of ["refList","setList"]) $("#" + id).addEventListener("click", e => {
+  const a = e.target.dataset.a, el = e.target.closest(".lib"); if (!a || !el || a === "type") return;
+  const list = el.dataset.k === "ref" ? LIB.refs : LIB.sets, i = +el.dataset.i;
+  if (a === "del") list.splice(i, 1); else if (a === "on") list[i].on = e.target.checked;
+  saveLib();
+});
+$("#refList").addEventListener("change", e => { if (e.target.dataset.a !== "type") return; LIB.refs[+e.target.closest(".lib").dataset.i].type = e.target.value; saveLib(); });
+const baseName = p => p.replace(/[\\/]+$/, "").split(/[\\/]/).pop() || p;
+const cleanPath = v => v.trim().replace(/^"(.*)"$/, "$1");
+const infoText = (path, sc) => sc && sc.exists ? `${path}${T("（"," (")}${sc.is_dir ? Object.entries(sc.counts).map(([k,v]) => k + " " + v).join(T("・",", ")) || T("対応するファイルなし","no supported files") : T("ファイル","file")}${T("）",")")}` : path;
+async function addPath(kind, path){
+  path = cleanPath(path); if (!path) return toast(T("パスを入れてください","Enter a path"));
+  const list = kind === "ref" ? LIB.refs : LIB.sets;
+  if (list.some(x => x.path === path)) return toast(T("もう登録してあります","Already registered"));
+  const it = {label:baseName(path), path, on:true}; if (kind === "ref") it.type = /sheet|シート|三面|設定/i.test(path) ? "sheet" : "art";
+  if (BR){
+    try { const sc = await api("/api/scan", {path, kind}); if (!sc.exists) return toast(T("その場所が見つかりません","That location was not found"));
+      if (kind === "set" && !sc.is_dir) return toast(T("アセットセットはフォルダを指定してください","An asset set must be a folder"));
+      it.info = sc.counts; it.info_text = infoText(path, sc); }
+    catch(e){ return toast(T("確かめられませんでした","Could not check")); }
+  }
+  list.push(it); saveLib(); toast(T("登録しました","Registered"));
+}
+$("#refAdd").onclick = async () => { await addPath("ref", $("#refPath").value); $("#refPath").value = ""; };
+$("#setAdd").onclick = async () => { await addPath("set", $("#setPath").value); $("#setPath").value = ""; };
+$("#setPick").onclick = async () => {
+  if (!BR) return toast(T("参照は「start-bridge.cmd」で開いたときに使えます。いまはフォルダのパスを貼って登録できます","Browsing works when opened with start-bridge.cmd. For now, paste a folder path"));
+  toast(T("フォルダを選ぶ窓を開きました（ほかの窓の後ろに出ることがあります）","Folder picker opened (it may be behind other windows)"));
+  try { const r = await api("/api/pick_folder", {}); if (r.path) await addPath("set", r.path); } catch(e){ toast(T("開けませんでした。パスを貼って登録してください","Could not open it. Paste the path instead")); }
+};
+$("#refLoad").onclick = () => BR ? $("#refFile").click() : toast(T("画像の読み込みは「start-bridge.cmd」で開いたときに使えます。いまはパスを貼って登録できます","Loading images works when opened with start-bridge.cmd. For now, paste a path"));
+$("#refFile").onchange = async e => { await uploadRefs(e.target.files); e.target.value = ""; };
+{ // ② の欄へ画像を落として登録
+  const z = document.querySelector(".steps li.s2"); let depth = 0;
+  const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes("Files");
+  z.addEventListener("dragenter", e => { if (!hasFiles(e)) return; e.preventDefault(); depth++; z.classList.add("drop"); });
+  z.addEventListener("dragover", e => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; });
+  z.addEventListener("dragleave", () => { if (--depth <= 0){ depth = 0; z.classList.remove("drop"); } });
+  z.addEventListener("drop", async e => {
+    if (!hasFiles(e)) return; e.preventDefault(); depth = 0; z.classList.remove("drop");
+    const files = [...e.dataTransfer.files].filter(f => /^image\/(png|jpeg|webp)$/.test(f.type));
+    if (!files.length) return toast(T("png / jpg / webp の画像を落としてください","Drop png / jpg / webp images"));
+    if (!BR) return toast(T("画像の登録は「start-bridge.cmd」で開いたときに使えます。いまはパスを貼って登録できます","Registering images works when opened with start-bridge.cmd. For now, paste a path"));
+    await uploadRefs(files);
+  });
+  // 欄の外に落としても、ブラウザが画像のページへ移ってしまわないように
+  for (const ev of ["dragover","drop"]) window.addEventListener(ev, e => { if (hasFiles(e)) e.preventDefault(); });
+}
+async function uploadRefs(files){
+  let n = 0;
+  for (const f of files){
+    try { const data = await new Promise((ok,ng) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = ng; fr.readAsDataURL(f); });
+      const r = await api("/api/upload_ref", {name:f.name, data});
+      LIB.refs.push({label:f.name, path:r.path, name:r.name, type:/sheet|シート|三面|設定/i.test(f.name) ? "sheet" : "art", on:true}); n++; }
+    catch(err){ toast(T(`${f.name} は読み込めませんでした`, `Could not load ${f.name}`)); }
+  }
+  saveLib(); if (n) toast(T(`${n} 枚を登録しました`, `Registered ${n} image(s)`));
+}
+document.querySelector("aside").addEventListener("click", async e => {   // エージェントが作った絵を登録に加える
+  const b = e.target.closest("button[data-keep]"); if (!b) return;
+  try { const r = await api("/api/keep_result", {id:b.dataset.id, name:b.dataset.keep});
+    if (!LIB.refs.some(x => x.name === r.name)) LIB.refs.push({label:b.dataset.label || r.name, path:r.path, name:r.name, type:b.dataset.type || "art", on:true});
+    saveLib(); toast(T("登録しました","Registered")); }
+  catch(err){ toast(T("登録できませんでした","Could not register")); }
+});
+renderLib();
+
+/* ---------- いまの手順（光らせる） ---------- */
+const STEP_OF = {art:2, sheet:2, video:2, assets:3, build:3, make3d:3, all:2};
+let curStep = 1, seenDone = new Set();
+function setStep(n){
+  curStep = n;
+  document.querySelector(".group.s1").classList.toggle("now", n === 1);
+  document.querySelectorAll(".steps li").forEach((li,i) => li.classList.toggle("now", i + 1 === n));
+}
+for (const ev of ["pointerdown","focusin"]){
+  document.querySelector(".group.s1").addEventListener(ev, () => setStep(1));
+  $("#stage").addEventListener(ev, () => setStep(1));
+  $("#tools").addEventListener(ev, () => setStep(1));
+  document.querySelectorAll(".steps li").forEach((li,i) => li.addEventListener(ev, () => setStep(i + 1)));
+}
+// 依頼が動いている間はその手順、終わったら次の手順へ
+function stepFromRequests(reqs){
+  const live = reqs.find(q => q.status === "pending" || q.status === "working");
+  if (live && STEP_OF[live.type]){ if (curStep !== STEP_OF[live.type]) setStep(STEP_OF[live.type]); return; }
+  const q = reqs[0];
+  if (q && q.status === "done" && STEP_OF[q.type] && !seenDone.has(q.id)){ seenDone.add(q.id); setStep(q.type === "art" ? 2 : 3); }   // 絵のあとはデザインシート（同じ②）、シートのあとは③
+}
+setStep(1);
+
+for (const [id,t] of [["reqVideo","video"],["reqSheet","sheet"],["reqArt","art"],["reqMake","make3d"],["reqBuild","build"],["reqAll","all"],["reqInstall","install"]]) $("#" + id).onclick = () => sendReq(t);
+/* ---------- InfHeartOS の起動確認・起動 ---------- */
+let ihTimer = null, ihLast = "";
+function showIH(st){
+  const el = $("#ihState"), s = st.state; ihLast = s;
+  const M = {
+    ready:["ok", T(`✅ InfHeartOS は起動していて、サインイン済みです${st.credits != null ? "（Tripo クレジット残り <b>" + fmtC(st.credits) + "</b>）" : ""}。このまま ②③ を頼めます。`,
+      `✅ InfHeartOS is running and signed in${st.credits != null ? " (Tripo credits left <b>" + fmtC(st.credits) + "</b>)" : ""}. ②③ are ready.`)],
+    signin:["warn", T("⚠ InfHeartOS は起動していますが、<b>サインインしていません</b>。下の「サインインのしかた」の順に進めてください（下のボタンで Blender を開いた場合は、認可のページが自動で開きます）。",
+      "⚠ InfHeartOS is running but <b>not signed in</b>. Follow \"How to sign in\" below (if you started Blender with the button below, the authorization page opens automatically).")],
+    starting:["warn", T("⏳ Blender を起動しています…（1 分ほどかかることがあります。自動で確認し直します）","⏳ Starting Blender… (may take about a minute; rechecking automatically)")],
+    stopped:["bad", T("● InfHeartOS は<b>起動していません</b>。下のボタンを押すと、Blender を開いて起動します。","● InfHeartOS is <b>not running</b>. Press the button below to open Blender and start it.")],
+    no_addon:["bad", T("● この PC の Blender に <b>InfHeartOS が入っていません</b>。下の「ダウンロード」か「エージェントに入れてもらう」で入れてください。","● <b>InfHeartOS is not installed</b> in Blender on this PC. Use \"Download\" or \"Let the agent install it\" below.")],
+    no_blender:["bad", T("● Blender が見つかりません。Blender を入れるか、場所を <code>data/settings.json</code> の <code>\"blender\"</code> に書いてください。","● Blender was not found. Install it, or set <code>\"blender\"</code> in <code>data/settings.json</code>.")],
+    none:["", T("○ 起動の確認は、「start-bridge.cmd」から開いたときに使えます。","○ The status check works when opened with start-bridge.cmd.")],
+    err:["bad", T("● 確認できませんでした。連携の黒い窓が開いたままか確かめてください。","● Could not check. Make sure the bridge console window is still open.")]
+  }[s] || ["", s];
+  el.className = "ih " + M[0]; el.innerHTML = M[1];
+  $("#ihSign").open = s === "signin";
+  $("#ihSign").hidden = !(s === "signin" || s === "starting" || s === "stopped" || s === "ready");
+  $("#ihInstall").hidden = s === "ready" || s === "signin" || s === "starting";
+  clearTimeout(ihTimer);
+  if (s === "starting" || s === "signin") ihTimer = setTimeout(checkIH, 5000);   // 起動・サインインが済むまで見に行く
+  if (s === "ready") pollState();
+}
+async function checkIH(start){
+  if (!BR) return showIH({state:"none"});
+  try { showIH(await api(start === true ? "/api/infheart_start" : "/api/infheart", {})); } catch(e){ showIH({state:"err"}); }
+}
+$("#ihCheck").onclick = () => { $("#ihState").innerHTML = T("… 確認しています","… Checking"); checkIH(true); };   // 確認して、止まっていれば起動まで
+checkIH();
+if (BR){ setInterval(pollState, 2500); pollState(); }
+else $("#conn").innerHTML = T("○ いまは連携なし（このままでも使えます）。下のボタンを押すと<b>依頼文をコピー</b>するので、エージェントに貼り付けてください。ボタンから直接送るには「start-bridge.cmd」から開きます。","○ No bridge (the app still works). The buttons below <b>copy a request</b> for you to paste to an agent. To send directly, open with start-bridge.cmd.");
+
+/* ---------- 起動 ---------- */
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.floors && d.w) S = d; } catch(e){}
+if (!S){ S = blank(41,31,1); genThis(0, "rooms", 1); }
+norm();
+A = analyze(); applyMode();
+</script>
+</body>
+</html>

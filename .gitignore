@@ -1,0 +1,11 @@
+# local data (requests, images, credits, settings) - never commit
+data/
+連携データ/
+__pycache__/
+*.pyc
+*.log
+*.blend
+*.blend1
+*.tmp
+.DS_Store
+Thumbs.db
