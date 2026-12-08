@@ -10,6 +10,7 @@ Draw or generate floor-by-floor blueprints of dungeons, towers and buildings, th
 
 - **One HTML file.** `DungeonPrintStudio.html` runs by double-click — no install, no network needed for blueprints.
 - **Generate one floor at a time**: rooms & corridors, mazes, building layouts, and side-view vertical structures. Floors are connected by stairs and portals.
+- **Angled lines and curves**: draw walls, railings and curved stairs in any direction (detailed mode). Stairs connect to the floor above.
 - **Connectivity check** shows places unreachable from the entrance.
 - **Export** PNG sheets and a JSON file you can reopen.
 - **Agent link (optional)**: buttons send requests (concept art, design sheet, video, 3D assets + assembly) to your running agent over a local bridge / MCP server, and results come back into the app.
@@ -32,7 +33,7 @@ Developed and tried on Windows 11. Other platforms are untested.
 2. Choose Dungeon / Tower / Building and press **🎲 Generate this floor**.
 3. Add floors with **⬆ Above** / **⬇ Below**. **🛠 Detailed mode** gives you drawing tools.
 
-Detailed mode keys: Move (1), Room (2), Corridor (3), Wall (4), Erase (5), Stairs (6), Ladder (7), Portal (8), Entry (9), Chest (0). Undo Ctrl+Z, redo Ctrl+Y, switch sheets with PageUp / PageDown.
+Detailed mode keys: Move (1), Room (2), Corridor (3), Wall (4), Erase (5), Stairs (6), Ladder (7), Portal (8), Entry (9), Chest (0), Line (L), Curve (C). Reshape a line with its round handles; Delete removes it. Undo Ctrl+Z, redo Ctrl+Y, switch sheets with PageUp / PageDown.
 
 ## Connecting an agent
 

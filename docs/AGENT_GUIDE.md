@@ -16,7 +16,7 @@ Request `files`:
 
 | name | content |
 |---|---|
-| `blueprint` | Blueprint JSON. `sheets[].rows` is one string per grid row (`#` rock/wall, `.` room, `,` corridor, `H` ladder), plus `rooms` and `objects` |
+| `blueprint` | Blueprint JSON. `sheets[].rows` is one string per grid row (`#` rock/wall, `.` room, `,` corridor, `H` ladder), plus `rooms`, `objects` and `shapes` (angled or curved `wall`, `rail` and `stair` lines; coordinates in cells, 4 points = cubic Bezier) |
 | `layout` | Part placement JSON made by `bridge/layout.py`: positions (m) and rotations of floors, walls, doors, stairs and objects; `counts` per kind |
 | `sheets` | One PNG per floor (with room list and legend) |
 
@@ -31,7 +31,7 @@ Request `library` (items the user registered and ticked):
 - If there are `asset_sets`, **do section 3.5 before section 3** and assemble with them.
 - Never modify registered files or folders; work on copies.
 
-Cell length is `cell_m` (1–5 m, default 2), storey height `floor_height_m` (4 m). `sheets` are ordered top floor first; floor plans have `level` (1F=0, 2F=1, B1=-1); floor height = level × storey height. Always derive part sizes from `cell_m`.
+Cell length is `cell_m` (1–5 m, default 2), storey height `floor_height_m` (4 m by default, selectable in the app). `sheets` are ordered top floor first; floor plans have `level` (1F=0, 2F=1, B1=-1); floor height = level × storey height. Always derive part sizes from `cell_m`.
 
 ## 0.5 Watching: buttons only
 

@@ -24,7 +24,7 @@ import bpy
 COLORS = {"floor_room": (.30, .42, .58, 1), "floor_corridor": (.22, .32, .46, 1), "wall": (.62, .64, .68, 1),
           "door": (.85, .62, .25, 1), "stairs": (.9, .75, .35, 1), "entry": (.35, .85, .6, 1), "chest": (1, .8, .2, 1),
           "enemy": (.95, .35, .35, 1), "trap": (1, .6, .25, 1), "pillar": (.8, .86, .95, 1), "boss": (.75, .5, 1, 1),
-          "link": (.45, .8, 1, 1)}
+          "link": (.45, .8, 1, 1), "railing": (.9, .7, .3, 1), "stairs_path": (.9, .75, .35, 1)}
 
 
 def _box(name, sx, sy, sz, z0=0.0):
@@ -45,6 +45,8 @@ def _placeholder(module, cm, fh):
         me = _box("PH_" + module, cm, cm, 0.2, -0.2)
     elif module == "wall":
         me = _box("PH_wall", t, cm, fh)
+    elif module == "railing":
+        me = _box("PH_railing", .08, cm, 1.0)
     elif module == "door":
         me = _box("PH_door", t * 1.4, cm * .7, fh * .6)
     elif module == "stairs":
@@ -57,6 +59,42 @@ def _placeholder(module, cm, fh):
         me = _box("PH_" + module, .9, .9, 1.0)
     mat = bpy.data.materials.new("PH_" + module)
     mat.diffuse_color = COLORS.get(module, (.7, .7, .7, 1))
+    me.materials.append(mat)
+    return me
+
+
+def _stair_mesh(it):
+    """曲がる階段の仮の形：中心線に沿って 17 cm ほどの段を積む"""
+    pts, w, h = it["points"], it["width"], it["height"]
+    seg = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
+    total, n = sum(seg), max(2, round(h / 0.17))
+
+    def at(d):
+        for (a, b), length in zip(zip(pts, pts[1:]), seg):
+            if d <= length + 1e-9 and length > 0:
+                t = ((b[0] - a[0]) / length, (b[1] - a[1]) / length)
+                return (a[0] + t[0] * d, a[1] + t[1] * d), t
+            d -= length
+        a, b = pts[-2], pts[-1]
+        length = math.dist(a, b) or 1
+        return tuple(b), ((b[0] - a[0]) / length, (b[1] - a[1]) / length)
+
+    verts, faces = [], []
+    for i in range(n):
+        top, base = h * (i + 1) / n, max(0.0, h * i / n - 0.4)
+        i0 = len(verts)
+        for d in (total * i / n, total * (i + 1) / n):
+            (x, y), (tx, ty) = at(d)
+            for side in (1, -1):
+                px, py = x - ty * side * w / 2, y + tx * side * w / 2
+                verts += [(px, py, base), (px, py, top)]
+        q = lambda *k: faces.append(tuple(i0 + j for j in k))
+        q(0, 2, 6, 4), q(1, 5, 7, 3), q(0, 4, 5, 1), q(2, 3, 7, 6), q(0, 1, 3, 2), q(4, 6, 7, 5)
+    me = bpy.data.meshes.new("PH_stairs_path")
+    me.from_pydata(verts, [], faces)
+    me.update()
+    mat = bpy.data.materials.get("PH_stairs_path") or bpy.data.materials.new("PH_stairs_path")
+    mat.diffuse_color = COLORS["stairs_path"]
     me.materials.append(mat)
     return me
 
@@ -85,6 +123,13 @@ def run(layout_path):
     cache, used = {}, {}
     for n, it in enumerate(lay["items"]):
         m = it["module"]
+        if m == "stairs_path":   # 形が 1 本ずつ違うので、その場で作る
+            ob = bpy.data.objects.new("%s_%04d" % (m, n), _stair_mesh(it))
+            ob.location = (0, 0, it["z"])
+            ob["module"], ob["sheet"] = m, it["sheet"]
+            levels[it["sheet"]].objects.link(ob)
+            used[m] = "generated"
+            continue
         if m not in cache:
             kit = _kit(m)
             cache[m] = ("kit", kit) if kit else ("ph", [_placeholder(m, cm, fh)])
@@ -98,6 +143,8 @@ def run(layout_path):
             ob = bpy.data.objects.new("%s_%04d" % (m, n), pick)
         ob.location = (it["x"], it["y"], it["z"])
         ob.rotation_euler = (0, 0, math.radians(it.get("rot_z", 0)))
+        if "length" in it:   # 斜め・曲線の区間は、幅（Y）を区間の長さに合わせる
+            ob.scale = (1, it["length"] / cm, 1)
         ob["module"], ob["sheet"] = m, it["sheet"]
         levels[it["sheet"]].objects.link(ob)
     print("[assemble] items", len(lay["items"]), "sources", used)
@@ -133,11 +180,11 @@ def _preview(lay_path, png):
     # 上の階の床に隠れないよう、壁は下の 1/3 だけ見えるように描く（確認の図だけ）
     for o in bpy.data.collections["ASSEMBLY"].all_objects:
         if o.get("module") == "wall":
-            o.scale = (1, 1, .3)
+            o.scale.z = .3
     bpy.ops.render.render(write_still=True)
     for o in bpy.data.collections["ASSEMBLY"].all_objects:
         if o.get("module") == "wall":
-            o.scale = (1, 1, 1)
+            o.scale.z = 1
     bpy.data.objects.remove(cam, do_unlink=True)
     bpy.data.objects.remove(look, do_unlink=True)
 

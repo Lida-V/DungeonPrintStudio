@@ -38,6 +38,7 @@ input[type=text]{background:#0b2747}
 #floors .tab.on{background:#e9a73c;color:#1b1203;border-color:#ffd38a}
 #floors .sp{flex:1}
 #stage{position:relative;overflow:hidden;background:var(--bg)}
+#shapeBar{position:absolute;left:8px;top:8px;z-index:3;display:none;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 16px);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px}
 #plan{position:absolute;left:0;top:0;touch-action:none}
 aside{grid-row:2/4;grid-column:3;background:var(--panel);border-left:1px solid var(--line);padding:10px 12px;overflow-y:auto}
 aside h3{font-size:14px;margin:14px 0 6px;color:var(--amber)}
@@ -182,6 +183,8 @@ summary{cursor:pointer;color:var(--amber)}
     <span class="sep"></span>
     <b>1マス</b>
     <select id="gCell" title="1マスの長さ。図の形はそのままで、実際の大きさが変わります"></select>
+    <b class="adv">階の高さ</b>
+    <select id="gFh" class="adv" title="1 階分の高さ。3D の配置に使います"></select>
   </div>
   <div class="group">
     <button id="undo" title="元に戻す (Ctrl+Z)">↶ 戻す</button>
@@ -204,7 +207,7 @@ summary{cursor:pointer;color:var(--amber)}
 </header>
 <nav id="tools"></nav>
 <div id="floors"></div>
-<main id="stage"><canvas id="plan"></canvas></main>
+<main id="stage"><canvas id="plan"></canvas><div id="shapeBar"><b id="shLabel"></b><select id="shKind"></select><span id="shWrap"><span id="shWLabel"></span> <select id="shW"></select></span><button id="shDel"></button><span id="shHint" class="muted"></span></div></main>
 <aside>
   <div class="adv">
     <h3 id="sheetTitle">この階</h3>
@@ -327,6 +330,8 @@ const TOOLS = [
   ["room","▭","部屋","2","ドラッグで四角い部屋をつくる"],
   ["corr","╍","通路","3","ドラッグで通路を描く（1マス＝2 m）"],
   ["wall","▦","壁","4","ドラッグで壁（通れないマス）を描く。部屋の仕切りや柱の列、縦の図では足場に"],
+  ["line","╱","斜め線","l","ドラッグで好きな向きの直線を引く（壁・手すり・階段）","plan"],
+  ["curve","◠","曲線","c","ドラッグで曲線を引き、つまみで形を直す（壁・手すり・階段）","plan"],
   ["erase","✕","消す","5","なぞって壁・通路・はしご・置物を消す。部屋はクリックで丸ごと消す（右ドラッグはいつでも消しゴム）"],
   null,
   ["down","▼","下り階段","6","平面の階で使う。下の階の同じ場所に上り階段ができる（最下階なら階が増える）","plan"],
@@ -344,6 +349,8 @@ const TOOL_EN = {
   room:["Room","Drag to draw a rectangular room"],
   corr:["Corridor","Drag to draw a corridor"],
   wall:["Wall","Drag to draw walls (blocked cells): room dividers, rows of columns, or ledges on a side view"],
+  line:["Line","Drag a straight line at any angle (wall, railing or stairs)"],
+  curve:["Curve","Drag a curve, then reshape it with the handles (wall, railing or stairs)"],
   erase:["Erase","Sweep to erase walls, corridors, ladders and objects; click a room to delete it (right-drag always erases)"],
   down:["Stairs","For floor plans. Matching up-stairs appear at the same spot one floor below (a floor is added if needed)"],
   ladder:["Ladder","For side views. Drag to draw; characters can climb up and down"],
@@ -405,7 +412,7 @@ const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const shuffle = (r,a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const inb = (x,y) => x >= 0 && y >= 0 && x < S.w && y < S.h;
 const inRoom = (q,x,y) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h;
-const newFloor = (w,h,style="rooms",view="plan") => ({name:"", style, view, rooms:[], cor:new Array(w*h).fill(0), wall:new Array(w*h).fill(0), lad:new Array(w*h).fill(0)});
+const newFloor = (w,h,style="rooms",view="plan") => ({name:"", style, view, rooms:[], cor:new Array(w*h).fill(0), wall:new Array(w*h).fill(0), lad:new Array(w*h).fill(0), shapes:[]});
 const blank = (w=41,h=31,n=1) => ({name:fixed("dungeon"), kind:"dungeon", ground:0, w, h, floors:Array.from({length:n}, () => newFloor(w,h)), objects:[]});
 const arr = (fl,k) => fl[k] || (fl[k] = new Array(S.w*S.h).fill(0));
 const isSide = f => S.floors[f].view === "side";
@@ -768,20 +775,155 @@ function regenFloor(f, style, dens, r){
   populate(f, r, dens, nextPlan(f) === -1, end && (plans === 1 || S.objects.some(o => o.t === "entry" && o.f !== f)));
 }
 
+
+/* ---------- 斜め線・曲線（壁・手すり・階段）。座標はマス単位（升目の角が整数） ---------- */
+const SHAPE_KINDS = {wall:T("壁","Wall"), rail:T("手すり","Railing"), stair:T("階段","Stairs")};
+let shapeKind = "wall", shapeW = 2, selShape = null, FLOOR_H = 4;
+const FLOOR_HS = [3, 3.5, 4, 4.5, 4.8, 5, 6];
+const shapesOf = f => S.floors[f].shapes || (S.floors[f].shapes = []);
+function cleanShapes(a){   // 開いたファイルの中身は、形の分かる物だけ使う
+  return (Array.isArray(a) ? a : []).filter(s => s && SHAPE_KINDS[s.k] && Array.isArray(s.p) && (s.p.length === 2 || s.p.length === 4)
+    && s.p.every(q => Array.isArray(q) && Number.isFinite(q[0]) && Number.isFinite(q[1])))
+    .map(s => ({k:s.k, p:s.p.map(q => [q[0], q[1]]), w:Number.isFinite(s.w) ? clamp(s.w, .5, 8) : 2}));
+}
+function shapePts(s, n = 40){   // 直線は 2 点、曲線（3次ベジェ）は 4 点
+  if (s.p.length === 2) return s.p;
+  const [a,b,c,d] = s.p;
+  return Array.from({length:n + 1}, (_,i) => { const t = i/n, u = 1 - t;
+    return [0,1].map(k => u*u*u*a[k] + 3*u*u*t*b[k] + 3*u*t*t*c[k] + t*t*t*d[k]); });
+}
+const pathLen = pts => pts.slice(1).reduce((l,p,i) => l + Math.hypot(p[0]-pts[i][0], p[1]-pts[i][1]), 0);
+function along(pts, d){   // 道のり d の点と向き
+  for (let i = 1; i < pts.length; i++){ const a = pts[i-1], b = pts[i], l = Math.hypot(b[0]-a[0], b[1]-a[1]);
+    if (d <= l || i === pts.length - 1){ const k = l ? clamp(d/l, 0, 1) : 0, tx = l ? (b[0]-a[0])/l : 1, ty = l ? (b[1]-a[1])/l : 0;
+      return {x:a[0] + (b[0]-a[0])*k, y:a[1] + (b[1]-a[1])*k, tx, ty}; }
+    d -= l; }
+}
+function distToPath(pts, x, y){
+  let best = 1e9;
+  for (let i = 1; i < pts.length; i++){ const a = pts[i-1], b = pts[i], dx = b[0]-a[0], dy = b[1]-a[1], l = dx*dx + dy*dy;
+    const k = l ? clamp(((x-a[0])*dx + (y-a[1])*dy)/l, 0, 1) : 0;
+    best = Math.min(best, Math.hypot(x - a[0] - dx*k, y - a[1] - dy*k)); }
+  return best;
+}
+function segCross(a, b, c, d){
+  const o = (p,q,r) => Math.sign((q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0]));
+  return o(a,b,c) !== o(a,b,d) && o(c,d,a) !== o(c,d,b);
+}
+const shapeAt = (f, x, y) => [...shapesOf(f)].reverse().find(s => distToPath(shapePts(s), x, y) <= (s.k === "stair" ? s.w/2 : .4));
+const cellAt = p => [clamp(Math.floor(p[0]), 0, S.w - 1), clamp(Math.floor(p[1]), 0, S.h - 1)];
+function drawShape(ctx, s, cs, ox, oy, opt = {}){
+  const pts = shapePts(s), X = p => ox + p[0]*cs, Y = p => oy + p[1]*cs;
+  const line = (a, width, color) => { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath();
+    a.forEach((p,i) => i ? ctx.lineTo(X(p), Y(p)) : ctx.moveTo(X(p), Y(p))); ctx.stroke(); };
+  const len = pathLen(pts);
+  if (s.k === "wall") line(pts, Math.max(2, cs*.22), C.wall);
+  else if (s.k === "rail"){
+    line(pts, Math.max(1.5, cs*.07), C.amber);
+    for (let d = 0; d <= len; d += .5){ const q = along(pts, d); ctx.fillStyle = C.amber; ctx.beginPath(); ctx.arc(X([q.x,q.y]), Y([q.x,q.y]), Math.max(1.5, cs*.09), 0, 7); ctx.fill(); }
+  } else {
+    const side = k => { const a = []; for (let i = 0; i <= 40; i++){ const q = along(pts, len*i/40); a.push([q.x - q.ty*k*s.w/2, q.y + q.tx*k*s.w/2]); } return a; };
+    if (opt.above) ctx.setLineDash([6,5]);
+    else { const poly = side(1).concat(side(-1).reverse()); ctx.fillStyle = "rgba(255,201,108,.16)"; ctx.beginPath(); poly.forEach((p,i) => i ? ctx.lineTo(X(p), Y(p)) : ctx.moveTo(X(p), Y(p))); ctx.fill(); }
+    line(side(1), Math.max(1.5, cs*.08), C.amber); line(side(-1), Math.max(1.5, cs*.08), C.amber);
+    const step = .3 / CELL_M;
+    for (let d = step; d < len; d += step){ const q = along(pts, d); line([[q.x - q.ty*s.w/2, q.y + q.tx*s.w/2], [q.x + q.ty*s.w/2, q.y - q.tx*s.w/2]], 1, C.amber); }
+    ctx.setLineDash([]);
+    const e = along(pts, len), h = .55;   // 矢印の先が上りの側
+    line([[e.x - e.tx*h - e.ty*h*.6, e.y - e.ty*h + e.tx*h*.6], [e.x, e.y], [e.x - e.tx*h + e.ty*h*.6, e.y - e.ty*h - e.tx*h*.6]], Math.max(2, cs*.12), C.text);
+    const m = along(pts, len*.5);
+    ctx.font = `bold ${clamp(Math.round(cs*.6), 11, 18)}px "Noto Sans JP","Yu Gothic UI",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = C.text; ctx.fillText(opt.above ? T("下り","DOWN") : T("上り","UP"), X([m.x,m.y]), Y([m.x,m.y]));
+  }
+  if (opt.sel){
+    if (s.p.length === 4){ ctx.setLineDash([4,4]); line([s.p[0], s.p[1]], 1, C.sub); line([s.p[3], s.p[2]], 1, C.sub); ctx.setLineDash([]); }
+    for (const p of s.p){ ctx.fillStyle = "#0b2747"; ctx.strokeStyle = C.amber; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(p), Y(p), 6, 0, 7); ctx.fill(); ctx.stroke(); }
+  }
+}
+function ptOf(e){   // マス単位の点。ふだんは 0.5 マスに吸い付く（Alt で 0.1）
+  const b = cv.getBoundingClientRect(), g = e.altKey ? 10 : 2;
+  return [clamp(Math.round((e.clientX - b.left - V.ox)/V.cs*g)/g, 0, S.w), clamp(Math.round((e.clientY - b.top - V.oy)/V.cs*g)/g, 0, S.h)];
+}
+function curveBetween(a, b){
+  const dx = b[0]-a[0], dy = b[1]-a[1], k = .22;
+  const at = t => [Math.round((a[0] + dx*t - dy*k)*10)/10, Math.round((a[1] + dy*t + dx*k)*10)/10];
+  return [a, at(1/3), at(2/3), b];
+}
+function shapeDown(e, t){   // 線の道具・移動・消すの押し始め。扱ったら true
+  const raw = (() => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left - V.ox)/V.cs, (e.clientY - b.top - V.oy)/V.cs]; })();
+  if (isSide(cur) || simple) return false;
+  const list = shapesOf(cur);
+  if (t === "erase"){ const s = shapeAt(cur, ...raw); if (!s) return false; list.splice(list.indexOf(s), 1); if (selShape === s) selShape = null; drag.shapeOnly = true; return true; }
+  if (t !== "select" && t !== "line" && t !== "curve") return false;
+  if (selShape && list.includes(selShape)){
+    const i = selShape.p.findIndex(p => Math.hypot(p[0]-raw[0], p[1]-raw[1])*V.cs <= 10);
+    if (i >= 0){ drag.handle = i; return true; }
+  }
+  if (t === "select"){
+    const c = cellOf(e), s = !objAt(cur, c.x, c.y) && shapeAt(cur, ...raw);
+    selShape = s || null; renderShapeBar();
+    if (!s) return false;
+    selRoom = null; drag.move = {from:ptOf(e), p:s.p.map(q => q.slice())}; return true;
+  }
+  const a = ptOf(e);
+  selShape = {k:shapeKind, p:t === "line" ? [a, a.slice()] : [a, a.slice(), a.slice(), a.slice()], w:shapeW};
+  list.push(selShape); drag.make = a; renderShapeBar(); return true;
+}
+function shapeMove(e){
+  if (!drag || (drag.handle == null && !drag.move && !drag.make)) return false;
+  const p = ptOf(e);
+  if (drag.handle != null) selShape.p[drag.handle] = p;
+  else if (drag.make) selShape.p = selShape.p.length === 2 ? [drag.make, p] : curveBetween(drag.make, p);
+  else selShape.p = drag.move.p.map(q => [Math.round((q[0] + p[0] - drag.move.from[0])*10)/10, Math.round((q[1] + p[1] - drag.move.from[1])*10)/10]);
+  A = analyze(); draw(); return true;
+}
+function deleteShape(){
+  if (!selShape || !shapesOf(cur).includes(selShape)) return false;
+  act(() => { const l = shapesOf(cur); l.splice(l.indexOf(selShape), 1); selShape = null; }); return true;
+}
+function renderShapeBar(){
+  const bar = $("#shapeBar"), sel = selShape && shapesOf(cur).includes(selShape) ? selShape : null;
+  const show = !simple && !isSide(cur) && (tool === "line" || tool === "curve" || sel);
+  bar.style.display = show ? "flex" : "none";
+  if (!show) return;
+  const k = sel ? sel.k : shapeKind, w = sel ? sel.w : shapeW;
+  $("#shKind").value = k; $("#shW").value = String(Math.round(w*2)/2); $("#shWrap").style.display = k === "stair" ? "" : "none";
+  $("#shDel").style.display = sel ? "" : "none";
+}
+function initShapeBar(){
+  $("#shKind").innerHTML = Object.entries(SHAPE_KINDS).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+  $("#shW").innerHTML = [1,1.5,2,2.5,3,4,5,6].map(v => `<option value="${v}">${v}</option>`).join("");
+  $("#shKind").onchange = e => { shapeKind = e.target.value; if (selShape && shapesOf(cur).includes(selShape)) act(() => { selShape.k = shapeKind; }); else renderShapeBar(); };
+  $("#shW").onchange = e => { shapeW = +e.target.value; if (selShape && shapesOf(cur).includes(selShape)) act(() => { selShape.w = shapeW; }); };
+  $("#shDel").onclick = deleteShape;
+  $("#shLabel").textContent = T("線の種類","Line type"); $("#shWLabel").textContent = T("幅（マス）","Width (cells)");
+  $("#shHint").textContent = T("丸いつまみで形を直せます（Alt で細かく）。階段は矢印の側が上り","Drag the round handles to reshape (Alt = fine). Stairs go up toward the arrow");
+  $("#shDel").textContent = T("この線を消す","Delete line");
+}
+
 /* ---------- つながりチェック ---------- */
 const D4 = [[1,0],[-1,0],[0,1],[0,-1]];
 function moves(G, f, x, y){
   const g = G[f], w = S.w, op = (a,b) => inb(a,b) && g[b*w+a] > 0;
-  if (!isSide(f)) return D4.map(([a,b]) => [x+a, y+b]).filter(([a,b]) => op(a,b));
+  if (!isSide(f)) return D4.map(([a,b]) => [x+a, y+b]).filter(([a,b]) => op(a,b)
+    && !BLOCK[f].some(([c,d]) => segCross([x+.5, y+.5], [a+.5, b+.5], c, d)));
   if (!supported(g, x, y)) return op(x, y+1) ? [[x, y+1]] : [];   // 支えがなければ落ちるだけ
   const out = [[x+1,y],[x-1,y],[x,y+1]].filter(([a,b]) => op(a,b));
   if ((g[y*w+x] === 3 || (inb(x,y-1) && g[(y-1)*w+x] === 3)) && op(x, y-1)) out.push([x, y-1]);
   return out;
 }
-const counts = (G, f, i) => G[f][i] && (!isSide(f) || G[f][i] === 3 || supported(G[f], i % S.w, i / S.w | 0));
+let BLOCK = [], NEAR = [];   // 斜め・曲線の壁と手すりがさえぎる線分と、線がかかるマス
+const counts = (G, f, i) => G[f][i] && (!isSide(f) ? !(NEAR[f] && NEAR[f].has(i)) : G[f][i] === 3 || supported(G[f], i % S.w, i / S.w | 0));
 function analyze(){
   const G = S.floors.map((_,f) => grid(f)), V = G.map(g => new Uint8Array(g.length));
   const entry = S.objects.find(o => o.t === "entry");
+  BLOCK = S.floors.map(() => []); NEAR = S.floors.map(() => new Set());
+  S.floors.forEach((fl,f) => { if (isSide(f)) return; for (const s of fl.shapes || []){ if (s.k === "stair") continue; const pts = shapePts(s, 24);
+    for (let i = 1; i < pts.length; i++) BLOCK[f].push([pts[i-1], pts[i]]);
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    for (let y = Math.max(0, Math.floor(Math.min(...ys)) - 1); y <= Math.min(S.h - 1, Math.max(...ys) + 1); y++)
+      for (let x = Math.max(0, Math.floor(Math.min(...xs)) - 1); x <= Math.min(S.w - 1, Math.max(...xs) + 1); x++)
+        if (distToPath(pts, x + .5, y + .5) < .75) NEAR[f].add(y*S.w + x); } });
   const res = {G, V, noEntry:!entry, bad:0, badObj:0, per:G.map(() => 0)};
   if (entry && inb(entry.x, entry.y) && G[entry.f][entry.y*S.w+entry.x]){
     const jump = new Map(), add = (a,b) => { if (!jump.has(a)) jump.set(a, []); jump.get(a).push(b); };
@@ -789,6 +931,9 @@ function analyze(){
       if (o.t === "down"){ const n = nextPlan(o.f); if (n >= 0){ add(o.f+","+o.x+","+o.y, [n,o.x,o.y]); add(n+","+o.x+","+o.y, [o.f,o.x,o.y]); } }
       if (o.t === "link") for (const p of S.objects) if (p !== o && p.t === "link" && p.k === o.k) add(o.f+","+o.x+","+o.y, [p.f,p.x,p.y]);
     }
+    S.floors.forEach((fl,f) => { const up = isSide(f) ? -1 : prevPlan(f); if (up < 0) return;   // 描いた階段は、上り口と上の階の到着点をつなぐ
+      for (const s of fl.shapes || []) if (s.k === "stair"){ const a = cellAt(s.p[0]), b = cellAt(s.p[s.p.length - 1]);
+        add(f+","+a[0]+","+a[1], [up, b[0], b[1]]); add(up+","+b[0]+","+b[1], [f, a[0], a[1]]); } });
     const q = [[entry.f, entry.x, entry.y]]; V[entry.f][entry.y*S.w+entry.x] = 1;
     while (q.length){
       const [f,x,y] = q.pop();
@@ -877,6 +1022,10 @@ function drawPlan(ctx, f, cs, ox, oy, opt = {}){
     ctx.stroke();
   }
   for (let i = 0; i < g.length; i++) if (g[i] === 3) drawLadder(ctx, ox+(i%w)*cs, oy+(i/w|0)*cs, cs);
+  if (!side){
+    if (np >= 0) for (const s of S.floors[np].shapes || []) if (s.k === "stair") drawShape(ctx, s, cs, ox, oy, {above:true});
+    for (const s of fl.shapes || []) drawShape(ctx, s, cs, ox, oy, {sel:opt.shapes && s === selShape});
+  }
   for (const o of objectsOn(f)) drawObj(ctx, o.t, ox+o.x*cs, oy+o.y*cs, cs, o.k);
   fl.rooms.forEach((q,i) => {
     const cx = ox + (q.x + q.w/2)*cs, cy = oy + (q.y + q.h/2)*cs, rad = clamp(cs*.42, 8, 16);
@@ -914,7 +1063,7 @@ function fit(){
 function draw(){
   ctx.setTransform(V.dpr,0,0,V.dpr,0,0);
   ctx.fillStyle = C.bg; ctx.fillRect(0,0,V.W,V.H);
-  drawPlan(ctx, cur, V.cs, V.ox, V.oy, {ghost:$("#ghost").checked, sel:selRoom});
+  drawPlan(ctx, cur, V.cs, V.ox, V.oy, {ghost:$("#ghost").checked, sel:selRoom, shapes:true});
   const cs = V.cs;
   if (drag && drag.t === "room"){
     const a = drag.start, b = drag.last, x0 = Math.min(a.x,b.x), y0 = Math.min(a.y,b.y), x1 = Math.max(a.x,b.x), y1 = Math.max(a.y,b.y);
@@ -923,7 +1072,7 @@ function draw(){
     ctx.fillStyle = C.amber; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
     ctx.fillText(`${(x1-x0+1)*CELL_M} × ${(y1-y0+1)*CELL_M} m`, V.ox+x0*cs, V.oy+y0*cs - 4);
   }
-  if (hover && !drag){
+  if (hover && !drag && tool !== "line" && tool !== "curve"){
     ctx.strokeStyle = tool === "erase" ? "#ff8098" : C.amber; ctx.lineWidth = 2;
     ctx.strokeRect(V.ox+hover.x*cs+1, V.oy+hover.y*cs+1, cs-2, cs-2);
     ctx.globalAlpha = .55;
@@ -985,6 +1134,8 @@ cv.addEventListener("pointerdown", e => {
   cv.setPointerCapture(e.pointerId);
   const t = e.button === 2 ? "erase" : tool;
   drag = {t, start:c, last:c, before:JSON.stringify(S)};
+  if (shapeDown(e, t)){ A = analyze(); draw(); return; }
+  if (t === "line" || t === "curve") return;
   if (t === "select"){
     const o = objAt(cur, c.x, c.y);
     if (o) drag.obj = o.src || o;
@@ -999,6 +1150,7 @@ cv.addEventListener("pointerdown", e => {
 });
 cv.addEventListener("pointermove", e => {
   const c = cellOf(e); hover = c.in ? c : null;
+  if (shapeMove(e)) return;
   if (drag && c.in && (c.x !== drag.last.x || c.y !== drag.last.y)){
     const t = drag.t;
     if (t === "corr" || t === "wall" || t === "ladder") for (const p of lineCells(drag.last, c)) paint(t, p.x, p.y);
@@ -1028,6 +1180,7 @@ cv.addEventListener("pointerup", () => {
       fl.rooms.push(r); selRoom = r;
     } else toast(T("部屋は 2×2 マス以上をドラッグしてください","Drag at least 2×2 cells for a room"));
   }
+  if (drag.make && selShape && pathLen(shapePts(selShape)) < .5){ const l = shapesOf(cur); l.splice(l.indexOf(selShape), 1); selShape = null; }
   const before = drag.before; drag = null;
   commit(before);
 });
@@ -1052,7 +1205,7 @@ function renderTools(){
     const ic = OBJ[t[0]] && isB() && B_CH[t[0]] ? B_CH[t[0]] : t[1], nm = OBJ[t[0]] ? oname(t[0]) : t[2];
     b.innerHTML = `<span class="ic" style="${col && tool !== t[0] ? "color:" + col : ""}">${ic}</span><span class="nm">${nm}</span><span class="ky">${t[3]}</span>`;
     b.className = tool === t[0] ? "on" : "";
-    b.onclick = () => { tool = t[0]; renderTools(); renderHelp(); };
+    b.onclick = () => { tool = t[0]; if (tool !== "select") selShape = null; renderTools(); renderHelp(); renderShapeBar(); draw(); };
     el.appendChild(b);
   }
 }
@@ -1125,8 +1278,9 @@ function renderPanel(){
   $("#info").textContent = T(`広さ ${S.w*CELL_M} × ${S.h*CELL_M} m`, `Area ${S.w*CELL_M} × ${S.h*CELL_M} m`);
   try { renderCost(lastCredits); } catch(e){}   // 部品の種類の数が変わるので、消費の目安も描き直す
 }
-function renderAll(){ CELL_M = S.cell || 2; $("#gCell").value = String(CELL_M); $("#dname").value = S.name; $("#undo").disabled = !undoS.length; $("#redo").disabled = !redoS.length;
-  if (cur >= S.floors.length) cur = S.floors.length - 1; renderTools(); renderHelp(); renderFloors(); renderPanel(); fit(); }
+function renderAll(){ CELL_M = S.cell || 2; FLOOR_H = S.fh || 4; $("#gCell").value = String(CELL_M); $("#gFh").value = String(FLOOR_H);
+  if (selShape && !(S.floors[cur] && shapesOf(cur).includes(selShape))) selShape = null; $("#dname").value = S.name; $("#undo").disabled = !undoS.length; $("#redo").disabled = !redoS.length;
+  if (cur >= S.floors.length) cur = S.floors.length - 1; renderTools(); renderHelp(); renderFloors(); renderPanel(); renderShapeBar(); fit(); }
 
 /* ---------- 画像に書き出す ---------- */
 function sheet(f, cs){
@@ -1161,6 +1315,12 @@ function sheet(f, cs){
   for (const k of Object.keys(OBJ)){ if ((isSide(f) && (k === "down" || k === "up")) || (isB() && B_HIDE.has(k))) continue; drawObj(x, k, sx, y - 14, 28, "A"); x.fillStyle = C.text; x.fillText(oname(k), sx + 40, y); y += 34; }
   if (isSide(f)){ drawLadder(x, sx, y - 14, 28); x.fillStyle = C.text; x.fillText(T("はしご","Ladder"), sx + 40, y); y += 34; }
   x.fillStyle = C.block; x.fillRect(sx, y - 14, 28, 28); x.fillStyle = C.text; x.fillText(T("描いた壁","Drawn wall"), sx + 40, y); y += 34;
+  const kinds = new Set((S.floors[f].shapes || []).map(s => s.k));
+  for (const k of Object.keys(SHAPE_KINDS)) if (kinds.has(k)){
+    x.strokeStyle = k === "wall" ? C.wall : C.amber; x.lineWidth = k === "wall" ? 6 : k === "rail" ? 2.5 : 2; x.beginPath();
+    if (k === "stair") for (let i = 0; i < 4; i++){ x.moveTo(sx + 4 + i*7, y - 10); x.lineTo(sx + 4 + i*7, y + 10); }
+    else { x.moveTo(sx + 2, y + 8); x.quadraticCurveTo(sx + 8, y - 12, sx + 28, y - 8); }
+    x.stroke(); x.fillStyle = C.text; x.fillText(T("斜め・曲線の","Line / curve: ") + SHAPE_KINDS[k], sx + 40, y); y += 34; }
   if (!isSide(f)){ x.strokeStyle = C.door; x.lineWidth = 4; x.beginPath(); x.moveTo(sx + 4, y); x.lineTo(sx + 24, y); x.stroke(); x.fillStyle = C.text; x.fillText(T("扉（通路と部屋の境）","Door (corridor ↔ room)"), sx + 40, y); }
   return c;
 }
@@ -1198,12 +1358,17 @@ function norm(){
       S.ground = S.floors.filter(fl => fl.view !== "side").length;
     } else S.ground = 0;
   }
-  for (const fl of S.floors){ fl.view = fl.view || "plan"; arr(fl,"wall"); arr(fl,"lad"); }
+  for (const fl of S.floors){ fl.view = fl.view || "plan"; arr(fl,"wall"); arr(fl,"lad"); fl.shapes = cleanShapes(fl.shapes); }
+  if (S.fh != null) S.fh = clamp(+S.fh || 4, 2, 10);
+  selShape = null;
   relocalize(); }
 const dens = () => +$("#gDens").value;
 const planStyle = () => { const v = $("#gStyle").value; return PLAN_STYLES[v] ? v : isB() ? "build" : "rooms"; };
 $("#genBtn").onclick = () => { act(() => genThis(cur, isSide(cur) ? "side" : planStyle(), dens())); toast(T("作りました。気に入らなければもう一度押してください（↶ で戻せます）","Done. Press again for another layout (↶ to undo)")); };
 $("#gCell").innerHTML = CELLS.map(v => `<option value="${v}">${v} m</option>`).join("");
+$("#gFh").innerHTML = FLOOR_HS.map(v => `<option value="${v}">${v} m</option>`).join("");
+$("#gFh").onchange = e => { act(() => { S.fh = +e.target.value; }); };
+initShapeBar();
 $("#gCell").onchange = e => { act(() => { S.cell = +e.target.value; }); toast(T(`1マスを ${S.cell} m にしました（全体 ${S.w*S.cell} × ${S.h*S.cell} m）`, `1 cell is now ${S.cell} m (total ${S.w*S.cell} × ${S.h*S.cell} m)`)); };
 function addFloor(up){   // up: いちばん上の平面の階の上に足す／そうでなければ、いちばん下に足す
   act(() => {
@@ -1221,7 +1386,7 @@ $("#addDown").onclick = () => addFloor(false);
 $("#gSize").onchange = e => {
   const [w,h] = SIZES[e.target.value]; if (w === S.w) return;
   toast(T("広さを変えて作り直しました（「↶ 戻す」で元に戻せます）","Rebuilt at the new size (\"↶ Undo\" brings it back)"));
-  act(() => { const n = S.name, k = S.kind; S = blank(w,h,1); S.name = n; S.kind = k; S.cell = CELL_M; S.ground = k === "dungeon" ? 0 : 1; cur = 0; selRoom = null; genThis(0, planStyle(), dens()); });
+  act(() => { const n = S.name, k = S.kind; S = blank(w,h,1); S.name = n; S.kind = k; S.cell = CELL_M; S.fh = FLOOR_H; S.ground = k === "dungeon" ? 0 : 1; cur = 0; selRoom = null; genThis(0, planStyle(), dens()); });
 };
 $("#kind").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b && b.dataset.k !== S.kind) setKind(b.dataset.k); });
 function setKind(v){
@@ -1242,9 +1407,9 @@ function applyMode(){
   tool = simple ? "select" : "room";
   renderAll();
 }
-$("#modeBtn").onclick = () => { simple = !simple; try { localStorage.setItem(MODE_KEY, simple ? "simple" : "detail"); } catch(e){} applyMode(); };
+$("#modeBtn").onclick = () => { simple = !simple; try { localStorage.setItem(MODE_KEY, simple ? "simple" : "detail"); } catch(e){} applyMode(); renderShapeBar(); draw(); };
 $("#clear").onclick = () => { toast(T("まっさらにしました（「↶ 戻す」で元に戻せます）","Cleared (\"↶ Undo\" brings it back)"));
-  act(() => { const [w,h] = SIZES[$("#gSize").value]; const n = S.name, k = S.kind; S = blank(w,h,1); S.name = n; S.kind = k; S.cell = CELL_M; S.ground = k === "dungeon" ? 0 : 1; cur = 0; selRoom = null; }); tool = "room"; renderTools(); renderHelp(); };
+  act(() => { const [w,h] = SIZES[$("#gSize").value]; const n = S.name, k = S.kind; S = blank(w,h,1); S.name = n; S.kind = k; S.cell = CELL_M; S.fh = FLOOR_H; S.ground = k === "dungeon" ? 0 : 1; cur = 0; selRoom = null; }); tool = "room"; renderTools(); renderHelp(); };
 $("#undo").onclick = () => { if (!undoS.length) return; redoS.push(JSON.stringify(S)); S = JSON.parse(undoS.pop()); selRoom = null; save(); A = analyze(); renderAll(); };
 $("#redo").onclick = () => { if (!redoS.length) return; undoS.push(JSON.stringify(S)); S = JSON.parse(redoS.pop()); selRoom = null; save(); A = analyze(); renderAll(); };
 let nameBefore = null;
@@ -1261,8 +1426,9 @@ window.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y"){ e.preventDefault(); $("#redo").click(); return; }
   if (e.key === "PageUp"){ cur = Math.max(0, cur - 1); selRoom = null; renderAll(); return; }
   if (e.key === "PageDown"){ cur = Math.min(S.floors.length - 1, cur + 1); selRoom = null; renderAll(); return; }
+  if ((e.key === "Delete" || e.key === "Backspace") && deleteShape()){ e.preventDefault(); return; }
   const t = TOOLS.find(q => q && q[3] && q[3] === e.key);
-  if (t && toolOk(t) && !simple && !(isB() && B_HIDE.has(t[0]))){ tool = t[0]; renderTools(); renderHelp(); }
+  if (t && toolOk(t) && !simple && !(isB() && B_HIDE.has(t[0]))){ tool = t[0]; if (tool !== "select") selShape = null; renderTools(); renderHelp(); renderShapeBar(); draw(); }
 });
 new ResizeObserver(fit).observe($("#stage"));
 
@@ -1283,7 +1449,7 @@ function applyEnglish(){
   txt(".group.s1 .chip", "① Blueprint"); att("#gStyle", "title", "Generator"); att("#gSize", "title", "Size"); att("#gDens", "title", "Amount of rooms and objects");
   for (const [sel, a] of [["#gSize", ["Small","Medium","Large"]], ["#gDens", ["Sparse","Normal","Dense"]]]) a.forEach((v,i) => txt(`${sel} option:nth-child(${i+1})`, v));
   att("#genBtn", "title", "Rebuild only the floor you are viewing");
-  txt(".group.s1 b:nth-of-type(1)", "Add floor"); txt(".group.s1 b:nth-of-type(2)", "1 cell"); att("#gCell", "title", "Length of one cell. The drawing stays; the real size changes");
+  txt(".group.s1 b:nth-of-type(1)", "Add floor"); txt(".group.s1 b:nth-of-type(2)", "1 cell"); txt(".group.s1 b:nth-of-type(3)", "Floor height"); att("#gFh", "title", "Height of one storey, used for the 3D layout"); att("#gCell", "title", "Length of one cell. The drawing stays; the real size changes");
   txt("#addUp", "⬆ Above"); att("#addUp", "title", "Add and generate a floor on top (connected by stairs)");
   txt("#addDown", "⬇ Below"); att("#addDown", "title", "Add and generate a floor at the bottom (connected by stairs)");
   txt("#undo", "↶ Undo"); att("#undo", "title", "Undo (Ctrl+Z)"); att("#redo", "title", "Redo (Ctrl+Y)"); txt("#clear", "Clear");
@@ -1367,7 +1533,9 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 function exportBlueprint(){
   const an = analyze(), types = {};
   for (const k of Object.keys(OBJ)) if (!(isB() && B_HIDE.has(k))) types[k] = oname(k);
-  return {format:"blueprint-maker/1", lang:LANG, name:S.name, kind:isB() ? "build" : "dungeon", start:S.kind === "tower" ? "ground" : S.kind === "build" ? "ground" : "underground", cell_m:CELL_M, floor_height_m:4, width:S.w, height:S.h,
+  return {format:"blueprint-maker/1", lang:LANG, name:S.name, kind:isB() ? "build" : "dungeon", start:S.kind === "tower" ? "ground" : S.kind === "build" ? "ground" : "underground", cell_m:CELL_M, floor_height_m:S.fh || 4, width:S.w, height:S.h,
+    shapes_note:T("sheets[].shapes は斜め・曲線の線。kind = wall / rail / stair。points はマス単位（x は東、y は南、升目の角が整数）。2 点は直線、4 点は 3 次ベジェ。stair は points の先頭が下の階の上り口、末尾が上の階の到着点、width はマス",
+                  "sheets[].shapes are angled or curved lines. kind = wall / rail / stair. points are in cells (x east, y south, cell corners are integers). 2 points = straight, 4 = cubic Bezier. For stair the first point is the foot on this floor, the last is the arrival on the floor above; width is in cells"),
     legend:EN ? {"#":"rock / wall (blocked)", ".":"room floor", ",":"corridor floor (door where it meets a room)", "H":"ladder (side views only)"} : {"#":"岩・壁（通れない）", ".":"部屋の床", ",":"通路の床（部屋との境は扉）", "H":"はしご（縦の図だけ）"},
     axes:T("plan: rows[0] が北の端、文字の並びは西→東。side: rows[0] が上、文字の並びは左→右","plan: rows[0] is the north edge, characters run west→east. side: rows[0] is the top, characters run left→right"),
     stairs:T("sheets は上の階から順。down は次の平面の階（1つ下の階）の同じマスへ下りる階段、up はその上り側","sheets are ordered top floor first. down = stairs to the same cell on the next floor plan below; up = its upper side"),
@@ -1376,6 +1544,7 @@ function exportBlueprint(){
     sheets:S.floors.map((fl,f) => { const g = grid(f); return {index:f, label:floorLabel(f), name:fl.name || "", view:fl.view, style:fl.style, ...(fl.view === "side" ? {} : {level:levelOf(f)}),
       rows:Array.from({length:S.h}, (_,y) => Array.from({length:S.w}, (_,x) => "#.,H"[g[y*S.w+x]]).join("")),
       rooms:fl.rooms.map((q,i) => ({no:i+1, name:q.name, x:q.x, y:q.y, w:q.w, h:q.h})),
+      shapes:(fl.shapes || []).map(s => ({kind:s.k, points:s.p, ...(s.k === "stair" ? {width:s.w} : {})})),
       objects:objectsOn(f).map(o => { const d = {type:o.t, x:o.x, y:o.y}; if (o.k) d.link = o.k; if (o.t === "down") d.to_sheet = nextPlan(f); return d; })}; }),
     check:{unreachable_cells:an.bad, no_entry:an.noEntry}};
 }

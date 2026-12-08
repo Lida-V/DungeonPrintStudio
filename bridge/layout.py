@@ -13,14 +13,68 @@ python -I layout.py <blueprint.json> <layout.json>
   door … 通路と部屋の境の扉
   stairs … 上下の階の同じマスをつなぐ階段（下の階の床に置く。高さ floor_height_m）
   entry / chest / enemy / trap / pillar / boss / link … 置物（マスの中心）
+斜め・曲線（sheets[].shapes）：
+  wall / railing … 線を 1 マス以下の長さに分けた区間（中点に置く。length が区間の長さ、rot_z は線の法線の向き）
+  stairs_path … 曲がる階段 1 本（points は中心線の点列 m、width は幅 m、height は上がる高さ）
 """
 import json
+import math
 import sys
 from collections import Counter
 
 OPEN = ".,H"
 # 北・東・南・西：(dx, dy(行), 辺の中点のずれ x, y(北が正), 壁の法線の向き＝床の側)
 SIDES = [(0, -1, 0.0, 0.5, 270.0), (1, 0, 0.5, 0.0, 180.0), (0, 1, 0.0, -0.5, 90.0), (-1, 0, -0.5, 0.0, 0.0)]
+
+
+def polyline(points, n=48):
+    """2 点は直線、4 点は 3 次ベジェ"""
+    if len(points) == 2:
+        return [tuple(points[0]), tuple(points[1])]
+    a, b, c, d = points
+    out = []
+    for i in range(n + 1):
+        t = i / n
+        u = 1 - t
+        out.append(tuple(u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k] for k in (0, 1)))
+    return out
+
+
+def split_path(pts, step):
+    """点列を、長さがほぼ step 以下の区間 [(始点, 終点)] に分ける"""
+    seg = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
+    total = sum(seg)
+    if total <= 0:
+        return []
+    count = max(1, math.ceil(total / step - 1e-6))
+
+    def at(d):
+        for (a, b), length in zip(zip(pts, pts[1:]), seg):
+            if d <= length and length > 0:
+                return tuple(a[k] + (b[k] - a[k]) * d / length for k in (0, 1))
+            d -= length
+        return pts[-1]
+
+    return [(at(total * i / count), at(total * (i + 1) / count)) for i in range(count)]
+
+
+def shape_items(sheet, z, cm, fh):
+    out = []
+    for s in sheet.get("shapes", []):
+        pts = [(x * cm, -y * cm) for x, y in polyline(s["points"])]
+        cell = [int(s["points"][0][0]), int(s["points"][0][1])]
+        if s["kind"] == "stair":
+            out.append({"module": "stairs_path", "sheet": sheet["index"], "x": 0.0, "y": 0.0, "z": z, "rot_z": 0.0,
+                        "points": [[round(x, 3), round(y, 3)] for x, y in pts], "width": s.get("width", 2) * cm,
+                        "height": fh, "cell": cell})
+            continue
+        for (ax, ay), (bx, by) in split_path(pts, cm):
+            out.append({"module": "wall" if s["kind"] == "wall" else "railing", "sheet": sheet["index"],
+                        "x": (ax + bx) / 2, "y": (ay + by) / 2, "z": z,
+                        "rot_z": (math.degrees(math.atan2(by - ay, bx - ax)) - 90) % 360,
+                        "length": math.hypot(bx - ax, by - ay), "height": fh if s["kind"] == "wall" else 1.0,
+                        "cell": cell})
+    return out
 
 
 def build_layout(bp):
@@ -72,6 +126,7 @@ def build_layout(bp):
                     # 部屋と部屋の間の壁 1 マスに開いた扉：両面に 1 つずつではなく、マスの中心に 1 つ
                     doors = [dict(doors[0], x=cx, y=cy)]
                 items.extend(doors)
+        items.extend(shape_items(s, z, cm, fh))
         for o in s["objects"]:
             if o["type"] in ("down", "up"):
                 continue
